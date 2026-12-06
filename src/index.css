@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rpt-topbar: #1F2937;
+  --rpt-canvas: #EAEAEA;
+  --rpt-tile: #FFFFFF;
+  --rpt-border: #D1D5DB;
+  --rpt-border-light: #E5E7EB;
+  --rpt-text: #1F2937;
+  --rpt-muted: #4B5563;
+  --rpt-subtle: #6B7280;
+  --rpt-blue: #118DFF;
+  --rpt-steel: #12239E;
+  --rpt-slate: #475569;
+  --rpt-teal: #0D9488;
+  --rpt-amber: #D97706;
+  --rpt-crimson: #C83232;
+}
+
+@layer base {
+  html {
+    font-family:
+      'Inter',
+      'Noto Sans TC',
+      'PingFang TC',
+      -apple-system,
+      BlinkMacSystemFont,
+      ui-sans-serif,
+      system-ui,
+      sans-serif;
+    color: var(--rpt-text);
+    background-color: var(--rpt-canvas);
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--rpt-canvas);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Enterprise analytics table & matrix styles */
+.rpt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  text-align: left;
+}
+
+.rpt-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #F3F4F6;
+  color: #1F2937;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-bottom: 2px solid #9CA3AF;
+  white-space: nowrap;
+}
+
+.rpt-table tbody td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #E5E7EB;
+  color: #1F2937;
+  vertical-align: middle;
+}
+
+.rpt-table tbody tr:nth-child(even) {
+  background-color: #FAFAFA;
+}
+
+.rpt-table tbody tr:hover {
+  background-color: #EFF6FF;
+}
+
+.rpt-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  background-color: #F3F4F6;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-top: 2px solid #9CA3AF;
+  color: #1F2937;
+}
+
+/* Conditional data bar cell */
+.rpt-dbar-cell {
+  position: relative;
+}
+
+.rpt-dbar-bg {
+  position: absolute;
+  left: 3px;
+  top: 4px;
+  bottom: 4px;
+  opacity: 0.2;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.rpt-dbar-val {
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth slide-over animation for Material 360 Drawer */
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0.75;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Crisp compact scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3F4F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
