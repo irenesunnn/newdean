@@ -5,7 +5,7 @@
  */
 const ENUM_REPLACEMENTS: ReadonlyArray<readonly [string, string]> = [
   ['TRUE_SHORTAGE_NEEDS_ALT_OR_EXPEDITE', '真性缺料（需替代料或催單）'],
-  ['NEEDS_REGULATORY_BIO_CHANGE', '需法規與生物相容性變更'],
+  ['NEEDS_REGULATORY_BIO_CHANGE', '等待變更申報通過'],
   ['INCOMPATIBLE_STERILIZATION', '「跨滅菌不相容阻擋」'],
   ['IQC_BOTTLENECK_RESCUABLE', 'IQC 卡關可急排解套'],
   ['STRATEGIC_SECOND_SOURCE', '中長期第二供應源'],

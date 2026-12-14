@@ -383,7 +383,7 @@ export function ActionableShortagesTable({
       count: counts.urgent,
       tone: 'danger',
     },
-    { key: 'WARNING', label: '觸及 ROP', count: counts.warn, tone: 'amber' },
+    { key: 'WARNING', label: '低於再訂購點', count: counts.warn, tone: 'amber' },
     { key: 'EXCESS_EXPIRY', label: '超儲 / 近效期', count: counts.excessExpiry },
     {
       key: 'MRB_HOLD',

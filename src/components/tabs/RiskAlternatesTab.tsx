@@ -222,14 +222,14 @@ export function RiskAlternatesTab({
         />
 
         <KpiStatCard
-          label="Tier A/B 不可替代缺口"
+          label="Tier A/B 不可替代料號"
           value={kpis.highRiskNonSub}
           unit="項"
           accent="crimson"
           trendBadge={
             kpis.highRiskNonSubUrgent > 0
-              ? `急缺重疊 ${kpis.highRiskNonSubUrgent} 項`
-              : '無急缺重疊'
+              ? `急缺物料 ${kpis.highRiskNonSubUrgent} 項`
+              : '無急缺物料'
           }
           sublabel={`滅菌不相容紅線攔截 ${kpis.sterilizationBlockedCount} 筆候選料`}
           onClick={() => handleKpiShortcut('NON_SUB')}

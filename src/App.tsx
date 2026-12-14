@@ -126,25 +126,25 @@ export default function App() {
     return [
       {
         key: 'inventory',
-        label: '總覽與待辦',
+        label: '總覽',
         countText: `${shortageCount} 急缺`,
         tone: shortageCount > 0 ? 'danger' : 'neutral',
       },
       {
         key: 'risk_alternates',
-        label: '缺料與替代料',
+        label: '物料風險',
         countText: `${mats.length} 料`,
         tone: 'neutral',
       },
       {
         key: 'iqc_triage',
-        label: 'IQC 排檢分流',
+        label: 'IQC排檢分流',
         countText: `${openLots.length} 待檢`,
         tone: loadPct >= 150 ? 'warn' : 'neutral',
       },
       {
         key: 'rework_analytics',
-        label: '重工與防呆紀錄',
+        label: '重工紀錄',
         countText: `${cases.length} 案`,
         tone: 'neutral',
       },

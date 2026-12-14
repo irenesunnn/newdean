@@ -245,7 +245,6 @@ export function InventoryOverviewTab({
           unit="項"
           accent="crimson"
           trendBadge={`影響 ${liveKpis.impactedWoCount} 工單`}
-          sublabel={`IQC 卡關可解套 ${liveKpis.iqcRescuableCount} 項 · 真性缺料 ${liveKpis.trueShortageCount} 項`}
           onClick={() =>
             shortagesRef.current?.scrollIntoView({ behavior: 'smooth' })
           }
@@ -261,7 +260,7 @@ export function InventoryOverviewTab({
         />
 
         <KpiStatCard
-          label="Tier A/B 不可替代缺口"
+          label="Tier A/B 不可替代料號"
           value={liveKpis.tierAbNonSubCount}
           unit="項"
           accent="amber"

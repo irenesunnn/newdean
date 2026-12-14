@@ -182,8 +182,8 @@ export const SUBSTITUTABILITY_META: Record<SubstitutabilityStatus, EnumMeta> = {
     description: '需完成小批試產、製程確效與電性/滅菌驗證後方可切換',
   },
   NEEDS_REGULATORY_BIO_CHANGE: {
-    label: '需法規 / 生物相容性變更',
-    shortLabel: '需法規生相',
+    label: '等待變更申報通過',
+    shortLabel: '等待變更申報通過',
     color: '#D97706',
     bgClass: 'bg-[#FEF3C7]',
     textClass: 'text-[#92400E]',
@@ -825,8 +825,8 @@ export const COMPATIBILITY_GRADE_META: Record<CompatibilityGrade, EnumMeta> = {
     dotClass: 'bg-[#D97706]',
   },
   TOOLING_OR_DESIGN_MOD: {
-    label: '需修模或設計變更',
-    shortLabel: '需修模改設',
+    label: '須變更模型設計',
+    shortLabel: '須變更模型設計',
     color: '#D97706',
     bgClass: 'bg-[#FEF3C7]',
     textClass: 'text-[#92400E]',

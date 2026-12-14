@@ -130,7 +130,7 @@ export function SubstitutabilityHeatmap({
               {SUB_STATUSES.map((st) => (
                 <th
                   key={st}
-                  className="bg-[#F8FAFC] px-2 py-2 border border-[#CBD5E1] font-bold text-center text-[#334155]"
+                  className="bg-[#F8FAFC] px-2 py-2 border border-[#CBD5E1] font-bold text-center text-[#334155] leading-snug"
                 >
                   {SUBSTITUTABILITY_META[st].shortLabel}
                 </th>
