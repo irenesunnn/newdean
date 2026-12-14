@@ -239,9 +239,9 @@ export function CrossFilterStrip({
 }) {
   if (labels.length === 0) return null;
   return (
-    <div className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-[2px] px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#1E40AF]">
+    <div className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-[2px] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#1E40AF]">
       <span>
-        <strong className="font-bold mr-1">視覺交叉篩選中：</strong>
+        <strong className="font-bold mr-1">圖表篩選中：</strong>
         {labels.join(' · ')}
       </span>
       <button
@@ -249,50 +249,8 @@ export function CrossFilterStrip({
         onClick={onClear}
         className="bg-white border border-[#93C5FD] text-[#1E40AF] hover:bg-[#DBEAFE] rounded-[2px] px-2 py-0.5 text-[11px] font-semibold transition-colors"
       >
-        清除交叉篩選
+        清除篩選
       </button>
-    </div>
-  );
-}
-
-// ============================================================================
-// DataBarCell -> Conditional Data-Bar inside Table Cells
-// ============================================================================
-
-export function DataBarCell({
-  value,
-  maxValue,
-  barColor,
-  label,
-  align = 'right',
-  valueClassName = '',
-}: {
-  value: number;
-  maxValue: number;
-  barColor: string;
-  label: string;
-  align?: 'left' | 'right';
-  valueClassName?: string;
-}) {
-  const pct = maxValue > 0 ? Math.max(0, Math.min(100, (value / maxValue) * 100)) : 0;
-  return (
-    <div
-      className={`rpt-dbar-cell px-1.5 py-0.5 min-w-[74px] ${
-        align === 'right' ? 'text-right' : 'text-left'
-      }`}
-    >
-      <div
-        className="rpt-dbar-bg"
-        style={{
-          width: `${pct.toFixed(0)}%`,
-          backgroundColor: barColor,
-        }}
-      />
-      <span
-        className={`rpt-dbar-val font-mono tabular-nums text-[11.5px] font-semibold ${valueClassName}`}
-      >
-        {label}
-      </span>
     </div>
   );
 }

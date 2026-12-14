@@ -1,8 +1,4 @@
-import type {
-  DashboardBundle,
-  DashboardTabId,
-  GlobalFilterState,
-} from './dashboard';
+import type { DashboardBundle, GlobalFilterState } from './dashboard';
 
 export type DashboardTabKey =
   | 'inventory'
@@ -13,7 +9,6 @@ export type DashboardTabKey =
 export interface NavigateTabOptions {
   highlightMaterialId?: string | null;
   highlightLotId?: string | null;
-  scenarioId?: string | null;
 }
 
 export interface TabSharedProps {
@@ -26,16 +21,4 @@ export interface TabSharedProps {
   onNavigateTab: (tab: DashboardTabKey, opts?: NavigateTabOptions) => void;
   highlightMaterialId?: string | null;
   highlightLotId?: string | null;
-  activeScenarioId?: string | null;
-}
-
-export const BUNDLE_TAB_ID_TO_KEY: Record<DashboardTabId, DashboardTabKey> = {
-  executive_overview: 'inventory',
-  risk_and_alternates: 'risk_alternates',
-  iqc_triage: 'iqc_triage',
-  rework_analytics: 'rework_analytics',
-};
-
-export function mapBundleTabIdToKey(tabId: DashboardTabId): DashboardTabKey {
-  return BUNDLE_TAB_ID_TO_KEY[tabId] ?? 'inventory';
 }

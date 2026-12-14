@@ -152,7 +152,7 @@ export function WatchpointModal({
                 <strong>本批品檢備註：</strong>
                 <span>{sanitizeProseText(lot.inspector_notes)}</span>
                 <span className="ml-2 font-mono text-[11px]">
-                  （{lot.aql_plan}，抽樣 {lot.sample_size} 件）
+                  （抽樣 {lot.sample_size} 件）
                 </span>
               </div>
             </div>

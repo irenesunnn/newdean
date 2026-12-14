@@ -175,8 +175,7 @@ export function DailyIqcLoadChart({
 
   return (
     <SectionCard
-      title="近 14 日 IQC 檢驗工時負荷 vs 日產能上限 (紅線)"
-      subtitle={`${PLANT_META[plantScope].label}｜點擊日期長條可篩選下方佇列（週二/三集中到貨高峰）`}
+      title="近 14 日 IQC 檢驗工時負荷 vs 日產能上限"
       badge={
         surgeStats.totalLots > 0 ? (
           <span className="inline-block rounded-[2px] bg-[#FEE2E2] text-[#991B1B] px-1.5 py-0.5 text-[10.5px] font-mono font-bold tabular-nums">
@@ -185,6 +184,7 @@ export function DailyIqcLoadChart({
           </span>
         ) : null
       }
+      metaRight={PLANT_META[plantScope].shortLabel}
       className="h-full"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-[11px]">

@@ -3,20 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --rpt-topbar: #1F2937;
-  --rpt-canvas: #EAEAEA;
+  --rpt-topbar: #1E293B;
+  --rpt-canvas: #F1F5F9;
   --rpt-tile: #FFFFFF;
-  --rpt-border: #D1D5DB;
-  --rpt-border-light: #E5E7EB;
-  --rpt-text: #1F2937;
-  --rpt-muted: #4B5563;
-  --rpt-subtle: #6B7280;
-  --rpt-blue: #118DFF;
-  --rpt-steel: #12239E;
-  --rpt-slate: #475569;
-  --rpt-teal: #0D9488;
-  --rpt-amber: #D97706;
-  --rpt-crimson: #C83232;
+  --rpt-border: #CBD5E1;
+  --rpt-border-light: #E2E8F0;
+  --rpt-text: #0F172A;
+  --rpt-muted: #475569;
+  --rpt-subtle: #64748B;
+  --rpt-blue: #1D4ED8;
+  --rpt-teal: #0F766E;
+  --rpt-amber: #B45309;
+  --rpt-crimson: #B91C1C;
 }
 
 @layer base {
@@ -33,7 +31,7 @@
     color: var(--rpt-text);
     background-color: var(--rpt-canvas);
     font-size: 13px;
-    line-height: 1.4;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -49,11 +47,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Enterprise analytics table & matrix styles */
+/* Enterprise internal system table styles */
 .rpt-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11.5px;
+  font-size: 12px;
   text-align: left;
 }
 
@@ -61,65 +59,40 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: #F3F4F6;
-  color: #1F2937;
+  background-color: #F8FAFC;
+  color: #334155;
   font-weight: 700;
-  padding: 6px 8px;
-  border-bottom: 2px solid #9CA3AF;
+  padding: 7px 10px;
+  border-bottom: 1px solid #CBD5E1;
   white-space: nowrap;
 }
 
 .rpt-table tbody td {
-  padding: 5px 8px;
-  border-bottom: 1px solid #E5E7EB;
-  color: #1F2937;
+  padding: 7px 10px;
+  border-bottom: 1px solid #E2E8F0;
+  color: #0F172A;
   vertical-align: middle;
 }
 
-.rpt-table tbody tr:nth-child(even) {
-  background-color: #FAFAFA;
-}
-
 .rpt-table tbody tr:hover {
-  background-color: #EFF6FF;
+  background-color: #F8FAFC;
 }
 
 .rpt-table tfoot td {
   position: sticky;
   bottom: 0;
   z-index: 10;
-  background-color: #F3F4F6;
+  background-color: #F8FAFC;
   font-weight: 700;
-  padding: 6px 8px;
-  border-top: 2px solid #9CA3AF;
-  color: #1F2937;
+  padding: 7px 10px;
+  border-top: 1px solid #CBD5E1;
+  color: #0F172A;
 }
 
-/* Conditional data bar cell */
-.rpt-dbar-cell {
-  position: relative;
-}
-
-.rpt-dbar-bg {
-  position: absolute;
-  left: 3px;
-  top: 4px;
-  bottom: 4px;
-  opacity: 0.2;
-  border-radius: 1px;
-  pointer-events: none;
-}
-
-.rpt-dbar-val {
-  position: relative;
-  z-index: 1;
-}
-
-/* Smooth slide-over animation for Material 360 Drawer */
 @keyframes drawerSlideIn {
   from {
     transform: translateX(100%);
-    opacity: 0.75;
+    opacity: 0.85;
   }
   to {
     transform: translateX(0);
@@ -131,19 +104,18 @@
   animation: drawerSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Crisp compact scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F3F4F6;
+  background: #F1F5F9;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {

@@ -32,7 +32,6 @@ export function RiskAlternatesTab({
   const [listMode, setListMode] = useState<AlternateListFilterMode>('ALL');
   const workbenchRef = useRef<HTMLDivElement | null>(null);
 
-  // GAP-08: Reset local filters when global reset fires
   useEffect(() => {
     setHeatmapFilter(null);
     setListMode('ALL');
@@ -50,7 +49,6 @@ export function RiskAlternatesTab({
     filters,
   ]);
 
-  // Cross-filtered points for live KPI synchronization (GAP-11)
   const kpiPoints = useMemo(() => {
     if (!heatmapFilter) return filteredPoints;
     return filteredPoints.filter(
@@ -64,10 +62,10 @@ export function RiskAlternatesTab({
     if (highlightMaterialId && bundle.material_360_index[highlightMaterialId]) {
       return highlightMaterialId;
     }
-    return bundle.material_360_index['MAT-002']
-      ? 'MAT-002'
-      : (bundle.risk_and_alternates_view.scatter_points[0]?.material_id ??
-          'MAT-001');
+    const sorted = [...bundle.risk_and_alternates_view.scatter_points].sort(
+      (a, b) => b.risk_score - a.risk_score,
+    );
+    return sorted[0]?.material_id ?? 'MAT-001';
   });
 
   useEffect(() => {
@@ -105,9 +103,9 @@ export function RiskAlternatesTab({
       filteredPoints.length > 0 &&
       !filteredPoints.some((p) => p.material_id === selectedMaterialId)
     ) {
-      const preferred =
-        filteredPoints.find((p) => p.material_id === 'MAT-002') ??
-        [...filteredPoints].sort((a, b) => b.risk_score - a.risk_score)[0];
+      const preferred = [...filteredPoints].sort(
+        (a, b) => b.risk_score - a.risk_score,
+      )[0];
       if (preferred) {
         setSelectedMaterialId(preferred.material_id);
       }
@@ -132,8 +130,9 @@ export function RiskAlternatesTab({
   };
 
   const kpis = useMemo(() => {
-    const total = kpiPoints.length;
-    const criticalList = kpiPoints.filter((p) => p.risk_tier === 'CRITICAL');
+    const criticalCount = kpiPoints.filter(
+      (p) => p.risk_tier === 'CRITICAL',
+    ).length;
     const tierAbList = kpiPoints.filter(
       (p) => p.risk_tier === 'CRITICAL' || p.risk_tier === 'HIGH',
     );
@@ -155,19 +154,12 @@ export function RiskAlternatesTab({
     const altsMap = bundle.risk_and_alternates_view.alternates_by_material;
     const avlDays: number[] = [];
     let immediateRescueMatCount = 0;
-    let tierAbImmediateRescueCount = 0;
     let sterilizationBlockedCount = 0;
 
     for (const p of kpiPoints) {
       const alts = altsMap[p.material_id] ?? [];
-      const hasRescue = alts.some(
-        (a) => a.switch_feasibility === 'IMMEDIATE_RESCUE',
-      );
-      if (hasRescue) {
+      if (alts.some((a) => a.switch_feasibility === 'IMMEDIATE_RESCUE')) {
         immediateRescueMatCount += 1;
-        if (p.risk_tier === 'CRITICAL' || p.risk_tier === 'HIGH') {
-          tierAbImmediateRescueCount += 1;
-        }
       }
       for (const a of alts) {
         if (
@@ -189,14 +181,11 @@ export function RiskAlternatesTab({
         : null;
 
     return {
-      total,
-      criticalCount: criticalList.length,
-      criticalSharePct: total > 0 ? (criticalList.length / total) * 100 : 0,
+      criticalCount,
       tierAbCount: tierAbList.length,
       tierAbAvlCount,
       tierAbAvlPct:
         tierAbList.length > 0 ? (tierAbAvlCount / tierAbList.length) * 100 : 0,
-      tierAbImmediateRescueCount,
       singleSourceCount,
       oemLockCount,
       highRiskNonSub,
@@ -209,41 +198,31 @@ export function RiskAlternatesTab({
 
   const crossLabels = heatmapFilter
     ? [
-        `熱力矩陣：${RISK_TIER_META[heatmapFilter.riskTier].shortLabel} × ${SUBSTITUTABILITY_META[heatmapFilter.substitutability].shortLabel}`,
+        `替代矩陣：${RISK_TIER_META[heatmapFilter.riskTier].shortLabel} × ${SUBSTITUTABILITY_META[heatmapFilter.substitutability].shortLabel}`,
       ]
     : [];
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       <CrossFilterStrip
         labels={crossLabels}
         onClear={() => setHeatmapFilter(null)}
       />
 
-      {/* Row 1: 4 Clickable Risk & Alternates KPI Cards (GAP-03 aligned) */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-2">
+      {/* Row 1: 3 Concise KPI Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <KpiStatCard
-          label="極高風險料號 (Tier A)"
-          value={kpis.criticalCount}
+          label="Tier A/B 高風險料號"
+          value={kpis.tierAbCount}
           unit="項"
-          accent="crimson"
-          trendBadge={`佔比 ${formatPct(kpis.criticalSharePct)}`}
-          sublabel={`共納管 ${kpis.total} 項 · Tier A/B 合計 ${kpis.tierAbCount} 項`}
-          onClick={() => handleKpiShortcut('HIGH_RISK')}
-        />
-
-        <KpiStatCard
-          label="單一供應源 / OEM 合約鎖定"
-          value={kpis.singleSourceCount}
-          unit="項單源"
           accent="amber"
-          trendBadge={`OEM 鎖定 ${kpis.oemLockCount} 項`}
-          sublabel={`滅菌紅線攔截 ${kpis.sterilizationBlockedCount} 筆候選案`}
+          trendBadge={`Tier A ${kpis.criticalCount} 項`}
+          sublabel={`單一供應源 ${kpis.singleSourceCount} 項 · OEM 合約鎖定 ${kpis.oemLockCount} 項`}
           onClick={() => handleKpiShortcut('HIGH_RISK')}
         />
 
         <KpiStatCard
-          label="Tier A/B 不可替代風險黑洞"
+          label="Tier A/B 不可替代缺口"
           value={kpis.highRiskNonSub}
           unit="項"
           accent="crimson"
@@ -252,26 +231,23 @@ export function RiskAlternatesTab({
               ? `急缺重疊 ${kpis.highRiskNonSubUrgent} 項`
               : '無急缺重疊'
           }
-          sublabel="點擊篩選下方不可替代料號清單"
+          sublabel={`滅菌不相容紅線攔截 ${kpis.sterilizationBlockedCount} 筆候選料`}
           onClick={() => handleKpiShortcut('NON_SUB')}
         />
 
         <KpiStatCard
-          label="AVL 合格導入天數 / 立即救援"
-          value={
-            kpis.avgAvlSwitchDays !== null
-              ? formatDays(kpis.avgAvlSwitchDays)
-              : '—'
-          }
+          label="AVL 可立即救援料號"
+          value={kpis.immediateRescueMatCount}
+          unit="料"
           accent="teal"
-          trendBadge={`立即救援 ${kpis.immediateRescueMatCount} 料`}
-          sublabel={`Tier A/B AVL 覆蓋 ${formatPct(kpis.tierAbAvlPct)} (${kpis.tierAbAvlCount}/${kpis.tierAbCount}) · 急切 ${kpis.tierAbImmediateRescueCount} 項`}
+          trendBadge={`Tier A/B AVL ${formatPct(kpis.tierAbAvlPct)}`}
+          sublabel={`AVL 平均總切換 ${kpis.avgAvlSwitchDays !== null ? formatDays(kpis.avgAvlSwitchDays) : '—'}（含驗證與採購交期）`}
           onClick={() => handleKpiShortcut('RESCUABLE')}
         />
       </div>
 
-      {/* Row 2: Risk Scatter Matrix (7 cols) + 4x4 Substitutability Heatmap (5 cols) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-2 items-stretch">
+      {/* Row 2: Kraljic 4D Risk Matrix (7 cols) + 4x4 Substitutability Matrix (5 cols) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3 items-stretch">
         <div className="xl:col-span-7 flex flex-col">
           <RiskScatterMatrix
             points={filteredPoints}
@@ -289,7 +265,7 @@ export function RiskAlternatesTab({
         </div>
       </div>
 
-      {/* Row 3: Rapid Alternate Comparison Workbench */}
+      {/* Row 3: Alternate Comparison Workbench */}
       <div ref={workbenchRef}>
         <AlternateComparisonWorkbench
           bundle={bundle}

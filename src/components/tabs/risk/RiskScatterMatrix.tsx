@@ -20,7 +20,6 @@ import {
   RISK_TIER_META,
   STERILIZATION_META,
   SUBSTITUTABILITY_META,
-  formatCompactNtd,
   formatDays,
 } from '../../../utils/formatters';
 import { EmptyState, SectionCard } from '../../shared/UiPrimitives';
@@ -53,16 +52,16 @@ function ScatterCustomTooltip({ active, payload }: ScatterTooltipProps) {
   const sterMeta = STERILIZATION_META[pt.sterilization_compatibility];
 
   return (
-    <div className="bg-[#1F2937] text-[#F9FAFB] border border-[#374151] rounded-[2px] p-2.5 text-[11.5px] min-w-[250px] max-w-[310px]">
-      <div className="flex items-start justify-between gap-2 pb-1.5 mb-1.5 border-b border-[#374151]">
+    <div className="bg-[#1E293B] text-[#F8FAFC] border border-[#334155] rounded-[2px] p-2.5 text-[11.5px] min-w-[240px] max-w-[300px]">
+      <div className="flex items-start justify-between gap-2 pb-1.5 mb-1.5 border-b border-[#334155]">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 font-mono">
             <span className="font-bold text-white">{pt.material_code}</span>
-            <span className="text-[10.5px] text-[#9CA3AF]">
+            <span className="text-[10.5px] text-[#94A3B8]">
               {pt.material_id}
             </span>
           </div>
-          <div className="font-semibold text-[#E5E7EB] mt-0.5 leading-snug">
+          <div className="font-semibold text-[#E2E8F0] mt-0.5 leading-snug">
             {pt.material_name}
           </div>
         </div>
@@ -75,42 +74,40 @@ function ScatterCustomTooltip({ active, payload }: ScatterTooltipProps) {
 
       <div className="grid grid-cols-2 gap-x-3 gap-y-1 tabular-nums text-[10.5px]">
         <div className="flex justify-between">
-          <span className="text-[#9CA3AF]">供應脆弱度 (X)</span>
+          <span className="text-[#94A3B8]">供應風險 (X)</span>
           <span className="font-mono font-bold">
             {pt.supply_vulnerability_score.toFixed(1)}
           </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[#9CA3AF]">法規品質衝擊 (Y)</span>
+          <span className="text-[#94A3B8]">法規品質 (Y)</span>
           <span className="font-mono font-bold">
             {pt.regulatory_quality_impact_score.toFixed(1)}
           </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[#9CA3AF]">影響 SKU</span>
+          <span className="text-[#94A3B8]">總風險分</span>
           <span className="font-mono font-bold text-[#93C5FD]">
-            {pt.affected_sku_count} 款
+            {pt.risk_score.toFixed(1)}
           </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[#9CA3AF]">可用 DOS</span>
+          <span className="text-[#94A3B8]">影響 SKU</span>
+          <span className="font-mono font-bold">{pt.affected_sku_count} 款</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-[#94A3B8]">可用 DOS</span>
           <span className="font-mono font-bold">
             {formatDays(pt.dos_available)}
           </span>
         </div>
         <div className="flex justify-between">
-          <span className="text-[#9CA3AF]">年採購額</span>
-          <span className="font-mono">
-            {formatCompactNtd(pt.annual_spend_ntd).replace('NT$ ', '')}
-          </span>
-        </div>
-        <div className="flex justify-between">
-          <span className="text-[#9CA3AF]">倉儲廠區</span>
+          <span className="text-[#94A3B8]">廠區</span>
           <span>{PLANT_META[pt.warehouse_plant_code].shortLabel}</span>
         </div>
       </div>
 
-      <div className="mt-1.5 pt-1.5 border-t border-[#374151] flex flex-wrap items-center gap-1">
+      <div className="mt-1.5 pt-1.5 border-t border-[#334155] flex flex-wrap items-center gap-1">
         <span
           className={`rounded-[2px] px-1.5 py-0.5 text-[10px] font-bold ${invMeta.bgClass} ${invMeta.textClass}`}
         >
@@ -121,7 +118,7 @@ function ScatterCustomTooltip({ active, payload }: ScatterTooltipProps) {
         >
           {subMeta.shortLabel}
         </span>
-        <span className="rounded-[2px] bg-[#374151] text-[#E5E7EB] px-1.5 py-0.5 text-[10px]">
+        <span className="rounded-[2px] bg-[#334155] text-[#E2E8F0] px-1.5 py-0.5 text-[10px]">
           {sterMeta.shortLabel}
         </span>
         {pt.oem_customer_lock && (
@@ -130,10 +127,6 @@ function ScatterCustomTooltip({ active, payload }: ScatterTooltipProps) {
             OEM 鎖定
           </span>
         )}
-      </div>
-
-      <div className="mt-1.5 text-[10px] text-[#93C5FD]">
-        點擊氣泡於下方工作台比對替代方案
       </div>
     </div>
   );
@@ -170,11 +163,10 @@ export function RiskScatterMatrix({
 
   return (
     <SectionCard
-      title="關鍵物料雙軸風險矩陣（供應脆弱度 × 法規品質衝擊）"
-      subtitle="氣泡大小 = 影響電燒刀筆 SKU 數；點擊任一氣泡即刻展開下方替代料對比"
+      title="Kraljic 四維風險矩陣（供應風險 × 法規與品質衝擊）"
       badge={
         <span className="inline-block rounded-[2px] bg-[#FEE2E2] text-[#991B1B] px-1.5 py-0.5 text-[10.5px] font-bold font-mono tabular-nums">
-          高危紅區 {redZoneCount} 項
+          策略紅區 {redZoneCount} 項
         </span>
       }
       action={
@@ -184,7 +176,7 @@ export function RiskScatterMatrix({
             return (
               <span
                 key={tier}
-                className="inline-flex items-center gap-1 text-[#4B5563] font-medium tabular-nums"
+                className="inline-flex items-center gap-1 text-[#475569] font-medium tabular-nums"
               >
                 <span
                   className="h-2 w-2 rounded-[1px]"
@@ -198,32 +190,16 @@ export function RiskScatterMatrix({
       }
       className="h-full"
     >
-      {/* Quadrant Guide Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-2 text-[10.5px]">
-        <div className="rounded-[2px] bg-[#FEE2E2]/70 border border-[#FCA5A5] px-2 py-0.5 text-[#991B1B] font-semibold truncate">
-          右上｜建立二源 / 防呆紅區
-        </div>
-        <div className="rounded-[2px] bg-[#FEF3C7]/70 border border-[#FCD34D] px-2 py-0.5 text-[#92400E] font-semibold truncate">
-          左上｜法規驗證瓶頸區
-        </div>
-        <div className="rounded-[2px] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 text-[#1E40AF] font-semibold truncate">
-          右下｜交期波動監控區
-        </div>
-        <div className="rounded-[2px] bg-[#F3F4F6] border border-[#D1D5DB] px-2 py-0.5 text-[#374151] font-semibold truncate">
-          左下｜常規採購區
-        </div>
-      </div>
-
       {points.length === 0 ? (
-        <div className="h-[310px] flex items-center justify-center">
+        <div className="h-[300px] flex items-center justify-center">
           <EmptyState
-            title="無符合篩選條件的風險物料"
-            description="請調整上方全域切片條件以檢視完整風險氣泡分佈。"
+            title="無符合篩選條件的物料"
+            description="請調整上方篩選條件檢視風險分佈。"
             className="w-full"
           />
         </div>
       ) : (
-        <div className="h-[310px] w-full">
+        <div className="h-[300px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <ScatterChart margin={{ top: 12, right: 16, bottom: 22, left: 4 }}>
               <ReferenceArea
@@ -232,10 +208,10 @@ export function RiskScatterMatrix({
                 y1={55}
                 y2={100}
                 fill="#FEE2E2"
-                fillOpacity={0.5}
+                fillOpacity={0.48}
                 label={{
-                  value: '第二供應商 / 防呆紅區',
-                  position: 'insideBottomRight',
+                  value: '策略關鍵區',
+                  position: 'insideTopRight',
                   fill: '#991B1B',
                   fontSize: 10,
                   fontWeight: 700,
@@ -247,9 +223,9 @@ export function RiskScatterMatrix({
                 y1={55}
                 y2={100}
                 fill="#FEF3C7"
-                fillOpacity={0.35}
+                fillOpacity={0.32}
                 label={{
-                  value: '法規驗證瓶頸區',
+                  value: '法規管控區',
                   position: 'insideTopLeft',
                   fill: '#92400E',
                   fontSize: 10,
@@ -262,9 +238,9 @@ export function RiskScatterMatrix({
                 y1={0}
                 y2={55}
                 fill="#EFF6FF"
-                fillOpacity={0.45}
+                fillOpacity={0.42}
                 label={{
-                  value: '交期波動監控區',
+                  value: '供應瓶頸區',
                   position: 'insideBottomRight',
                   fill: '#1E40AF',
                   fontSize: 10,
@@ -276,12 +252,12 @@ export function RiskScatterMatrix({
                 x2={55}
                 y1={0}
                 y2={55}
-                fill="#F9FAFB"
+                fill="#F8FAFC"
                 fillOpacity={0.6}
                 label={{
                   value: '常規採購區',
                   position: 'insideBottomLeft',
-                  fill: '#4B5563',
+                  fill: '#475569',
                   fontSize: 10,
                   fontWeight: 600,
                 }}
@@ -289,27 +265,27 @@ export function RiskScatterMatrix({
 
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="#D1D5DB"
+                stroke="#CBD5E1"
                 strokeOpacity={0.7}
               />
-              <ReferenceLine x={55} stroke="#9CA3AF" strokeDasharray="4 4" />
-              <ReferenceLine y={55} stroke="#9CA3AF" strokeDasharray="4 4" />
+              <ReferenceLine x={55} stroke="#94A3B8" strokeDasharray="4 4" />
+              <ReferenceLine y={55} stroke="#94A3B8" strokeDasharray="4 4" />
 
               <XAxis
                 type="number"
                 dataKey="supply_vulnerability_score"
-                name="供應脆弱度"
+                name="供應風險"
                 domain={[0, 100]}
                 ticks={[0, 20, 40, 55, 75, 100]}
-                tick={{ fontSize: 10.5, fill: '#4B5563' }}
-                axisLine={{ stroke: '#D1D5DB' }}
+                tick={{ fontSize: 10.5, fill: '#475569' }}
+                axisLine={{ stroke: '#CBD5E1' }}
                 tickLine={false}
                 label={{
-                  value: '供應脆弱度（單源＋交期＋波動）→',
+                  value: '供應風險（單源＋交期）→',
                   position: 'insideBottom',
                   offset: -14,
                   fontSize: 10.5,
-                  fill: '#4B5563',
+                  fill: '#475569',
                   fontWeight: 600,
                 }}
               />
@@ -319,8 +295,8 @@ export function RiskScatterMatrix({
                 name="法規品質衝擊"
                 domain={[0, 100]}
                 ticks={[0, 20, 40, 55, 75, 100]}
-                tick={{ fontSize: 10.5, fill: '#4B5563' }}
-                axisLine={{ stroke: '#D1D5DB' }}
+                tick={{ fontSize: 10.5, fill: '#475569' }}
+                axisLine={{ stroke: '#CBD5E1' }}
                 tickLine={false}
                 width={40}
                 label={{
@@ -331,7 +307,7 @@ export function RiskScatterMatrix({
                   style: {
                     textAnchor: 'middle',
                     fontSize: 10.5,
-                    fill: '#4B5563',
+                    fill: '#475569',
                     fontWeight: 600,
                   },
                 }}
@@ -339,12 +315,12 @@ export function RiskScatterMatrix({
               <ZAxis
                 type="number"
                 dataKey="affected_sku_count"
-                range={[65, 380]}
+                range={[65, 340]}
                 name="影響 SKU 數"
               />
               <Tooltip
                 content={<ScatterCustomTooltip />}
-                cursor={{ strokeDasharray: '3 3', stroke: '#118DFF' }}
+                cursor={{ strokeDasharray: '3 3', stroke: '#1D4ED8' }}
               />
 
               {(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] as RiskTier[]).map(
@@ -382,7 +358,7 @@ export function RiskScatterMatrix({
                             fillOpacity={
                               isSelected ? 1 : matchesHeatmap ? 0.8 : 0.16
                             }
-                            stroke={isSelected ? '#1F2937' : '#FFFFFF'}
+                            stroke={isSelected ? '#0F172A' : '#FFFFFF'}
                             strokeWidth={isSelected ? 2.5 : 1.2}
                           />
                         );

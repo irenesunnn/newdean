@@ -1,25 +1,21 @@
 import type {
   DailyIqcLoadPoint,
   DashboardBundle,
-  EnrichedAlternateRow,
   EnrichedIqcQueueRow,
   EnrichedReworkCaseRow,
   FifoVsSmartSummary,
   InventoryStatus,
-  MaterialCategory,
-  MaterialMasterRecord,
   PlantScopeFilter,
+  PriorityBand,
   RiskMatrixPoint,
   RiskTier,
   SupplierScorecardPoint,
   UrgentLotComparisonPoint,
 } from '../types/dashboard';
-import { CATEGORY_META } from './formatters';
 
 export interface OverviewLiveKpis {
   totalMaterials: number;
   totalInventoryValueNtd: number;
-  totalAnnualSpendNtd: number;
   criticalHighShortageCount: number;
   stockoutCount: number;
   criticalLowCount: number;
@@ -46,24 +42,7 @@ export interface OverviewLiveKpis {
   materialGapCountSharePct: number;
   materialGapCopqSharePct: number;
   iqcRescuableCount: number;
-}
-
-export interface SupplierSpendNode {
-  supplierName: string;
-  annualSpendNtd: number;
-  materialCount: number;
-  shortageCount: number;
-  sharePct: number;
-}
-
-export interface CategoryDistributionRow {
-  category: MaterialCategory;
-  label: string;
-  shortLabel: string;
-  inventoryValueNtd: number;
-  annualSpendNtd: number;
-  materialCount: number;
-  shortageCount: number;
+  trueShortageCount: number;
 }
 
 export interface TierStatusMatrixRow {
@@ -74,6 +53,12 @@ export interface TierStatusMatrixRow {
 
 const DAY1_CUTOFF_ISO = '2026-05-14T12:00:00+08:00';
 const SNAPSHOT_T0_MS = new Date('2026-05-13T13:00:00+08:00').getTime();
+
+const PRIORITY_BAND_ORDER: Record<PriorityBand, number> = {
+  P0_EMERGENCY: 0,
+  P1_HIGH: 1,
+  P2_NORMAL: 2,
+};
 
 function isOpenIqcLot(lot: EnrichedIqcQueueRow): boolean {
   return lot.queue_status === 'WAITING' || lot.queue_status === 'IN_PROGRESS';
@@ -92,7 +77,6 @@ export function computeOverviewMetrics(
 
   const totalMaterials = materials.length;
   let totalInventoryValueNtd = 0;
-  let totalAnnualSpendNtd = 0;
   let excessValueNtd = 0;
   let stockoutCount = 0;
   let criticalLowCount = 0;
@@ -103,12 +87,21 @@ export function computeOverviewMetrics(
   let tierAbNonSubCount = 0;
   let tierAbSingleSourceCount = 0;
   let iqcRescuableCount = 0;
+  let trueShortageCount = 0;
+
+  // Consistent shortage WO set derived directly from material_360_index.shortage_wo_ids
+  const impactedWoSet = new Set<string>();
 
   for (const m of materials) {
     const rec = bundle.material_360_index[m.material_id];
     const invVal = rec?.inventory.inventory_value_ntd ?? 0;
     totalInventoryValueNtd += invVal;
-    totalAnnualSpendNtd += m.annual_spend_ntd;
+
+    if (rec?.shortage_wo_ids) {
+      for (const woId of rec.shortage_wo_ids) {
+        impactedWoSet.add(woId);
+      }
+    }
 
     if (m.inventory_status === 'STOCKOUT') stockoutCount += 1;
     if (m.inventory_status === 'CRITICAL_LOW') criticalLowCount += 1;
@@ -116,6 +109,9 @@ export function computeOverviewMetrics(
     if (m.inventory_status === 'EXCESS') excessValueNtd += invVal;
     if (m.shortage_diagnosis === 'IQC_BOTTLENECK_RESCUABLE') {
       iqcRescuableCount += 1;
+    }
+    if (m.shortage_diagnosis === 'TRUE_SHORTAGE_NEEDS_ALT_OR_EXPEDITE') {
+      trueShortageCount += 1;
     }
 
     const isTierAb = m.risk_tier === 'CRITICAL' || m.risk_tier === 'HIGH';
@@ -167,12 +163,6 @@ export function computeOverviewMetrics(
   const p0p1WaitReductionPct =
     fifoP01Avg > 0 ? ((fifoP01Avg - smartP01Avg) / fifoP01Avg) * 100 : 0;
 
-  // Linked WOs in filtered open lots
-  const linkedWoSet = new Set<string>();
-  for (const lot of openLots) {
-    if (lot.linked_wo_id) linkedWoSet.add(lot.linked_wo_id);
-  }
-
   const reworkCaseCount = reworkCases.length;
   const reworkTotalCopqNtd = reworkCases.reduce(
     (s, c) => s + c.total_copq_ntd,
@@ -192,7 +182,6 @@ export function computeOverviewMetrics(
     return {
       totalMaterials: exec.total_materials,
       totalInventoryValueNtd: exec.total_inventory_value_ntd,
-      totalAnnualSpendNtd,
       criticalHighShortageCount: exec.critical_high_shortage_count,
       stockoutCount,
       criticalLowCount,
@@ -216,20 +205,20 @@ export function computeOverviewMetrics(
       reworkCaseCount: exec.rework_case_count_12m,
       reworkTotalCopqNtd: exec.rework_total_copq_12m_ntd,
       reworkTotalHours: exec.rework_total_hours_12m,
-      materialGapCountSharePct: exec.material_gap_share_pct,
-      materialGapCopqSharePct: Number(materialGapCopqSharePct.toFixed(1)),
+      materialGapCountSharePct: exec.material_gap_count_share_pct,
+      materialGapCopqSharePct: exec.material_gap_copq_share_pct,
       iqcRescuableCount,
+      trueShortageCount,
     };
   }
 
   return {
     totalMaterials,
     totalInventoryValueNtd: Math.round(totalInventoryValueNtd),
-    totalAnnualSpendNtd: Math.round(totalAnnualSpendNtd),
     criticalHighShortageCount,
     stockoutCount,
     criticalLowCount,
-    impactedWoCount: linkedWoSet.size,
+    impactedWoCount: impactedWoSet.size,
     healthyCount,
     healthyRatePct:
       totalMaterials > 0
@@ -264,90 +253,8 @@ export function computeOverviewMetrics(
     materialGapCountSharePct: Number(materialGapCountSharePct.toFixed(1)),
     materialGapCopqSharePct: Number(materialGapCopqSharePct.toFixed(1)),
     iqcRescuableCount,
+    trueShortageCount,
   };
-}
-
-export function computeSupplierConcentration(
-  materials: RiskMatrixPoint[],
-  topN = 8,
-): SupplierSpendNode[] {
-  const map = new Map<
-    string,
-    { spend: number; count: number; shortage: number }
-  >();
-  let grandTotal = 0;
-
-  for (const m of materials) {
-    grandTotal += m.annual_spend_ntd;
-    const prev = map.get(m.supplier_name) ?? {
-      spend: 0,
-      count: 0,
-      shortage: 0,
-    };
-    prev.spend += m.annual_spend_ntd;
-    prev.count += 1;
-    if (
-      m.inventory_status === 'STOCKOUT' ||
-      m.inventory_status === 'CRITICAL_LOW'
-    ) {
-      prev.shortage += 1;
-    }
-    map.set(m.supplier_name, prev);
-  }
-
-  return Array.from(map.entries())
-    .map(([supplierName, d]) => ({
-      supplierName,
-      annualSpendNtd: d.spend,
-      materialCount: d.count,
-      shortageCount: d.shortage,
-      sharePct: grandTotal > 0 ? Number(((d.spend / grandTotal) * 100).toFixed(1)) : 0,
-    }))
-    .sort((a, b) => b.annualSpendNtd - a.annualSpendNtd)
-    .slice(0, topN);
-}
-
-export function computeCategoryDistribution(
-  bundle: DashboardBundle,
-  materials: RiskMatrixPoint[],
-): CategoryDistributionRow[] {
-  const map = new Map<
-    MaterialCategory,
-    { invVal: number; spend: number; count: number; shortage: number }
-  >();
-
-  for (const m of materials) {
-    const rec = bundle.material_360_index[m.material_id];
-    const invVal = rec?.inventory.inventory_value_ntd ?? 0;
-    const prev = map.get(m.material_category) ?? {
-      invVal: 0,
-      spend: 0,
-      count: 0,
-      shortage: 0,
-    };
-    prev.invVal += invVal;
-    prev.spend += m.annual_spend_ntd;
-    prev.count += 1;
-    if (
-      m.inventory_status === 'STOCKOUT' ||
-      m.inventory_status === 'CRITICAL_LOW'
-    ) {
-      prev.shortage += 1;
-    }
-    map.set(m.material_category, prev);
-  }
-
-  return Array.from(map.entries())
-    .map(([category, d]) => ({
-      category,
-      label: CATEGORY_META[category].label,
-      shortLabel: CATEGORY_META[category].shortLabel,
-      inventoryValueNtd: Math.round(d.invVal),
-      annualSpendNtd: Math.round(d.spend),
-      materialCount: d.count,
-      shortageCount: d.shortage,
-    }))
-    .sort((a, b) => b.inventoryValueNtd - a.inventoryValueNtd);
 }
 
 export function computeTierStatusMatrix(
@@ -372,10 +279,6 @@ export function computeTierStatusMatrix(
     return { tier, counts, total };
   });
 }
-
-// ============================================================================
-// Tab 3: Live IQC Metrics, 14-Day Load & Top Urgent Comparison
-// ============================================================================
 
 export function computeIqcLiveAnalytics(
   bundle: DashboardBundle,
@@ -462,7 +365,9 @@ export function computeIqcLiveAnalytics(
         ? 100
         : 0;
 
-  const calcMaxWaitDays = (key: 'fifo_est_complete_datetime' | 'smart_est_complete_datetime') => {
+  const calcMaxWaitDays = (
+    key: 'fifo_est_complete_datetime' | 'smart_est_complete_datetime',
+  ) => {
     let maxDays = 0;
     for (const l of openLots) {
       const endIso = l[key];
@@ -497,7 +402,6 @@ export function computeIqcLiveAnalytics(
     smart_max_wait_days: calcMaxWaitDays('smart_est_complete_datetime'),
   };
 
-  // Recompute 14-day load using the exact date buckets from baseDaily
   const dateBuckets = new Map<string, DailyIqcLoadPoint>();
   for (const pt of baseDaily) {
     dateBuckets.set(pt.date, {
@@ -534,15 +438,15 @@ export function computeIqcLiveAnalytics(
         : 0,
   }));
 
-  // Derive top urgent comparison from filtered open lots
   const urgentComparison: UrgentLotComparisonPoint[] = openLots
     .filter((l) => l.fifo_wait_hours != null && l.smart_wait_hours != null)
     .sort((a, b) => {
-      if (a.is_line_down_override !== b.is_line_down_override) {
-        return a.is_line_down_override ? -1 : 1;
-      }
-      if (b.urgency_score !== a.urgency_score) {
-        return b.urgency_score - a.urgency_score;
+      const bandDiff =
+        PRIORITY_BAND_ORDER[a.priority_band] -
+        PRIORITY_BAND_ORDER[b.priority_band];
+      if (bandDiff !== 0) return bandDiff;
+      if (a.days_to_line_down !== b.days_to_line_down) {
+        return a.days_to_line_down - b.days_to_line_down;
       }
       return (b.fifo_wait_hours ?? 0) - (a.fifo_wait_hours ?? 0);
     })
@@ -555,14 +459,15 @@ export function computeIqcLiveAnalytics(
       material_name: l.material_name,
       plant_code: l.plant_code,
       priority_band: l.priority_band,
-      urgency_score: l.urgency_score,
+      days_to_line_down: l.days_to_line_down,
       linked_wo_id: l.linked_wo_id,
       fifo_wait_hours: l.fifo_wait_hours ?? 0,
       smart_wait_hours: l.smart_wait_hours ?? 0,
       wait_saved_hours: Number(
-        Math.max(0, (l.fifo_wait_hours ?? 0) - (l.smart_wait_hours ?? 0)).toFixed(
-          1,
-        ),
+        Math.max(
+          0,
+          (l.fifo_wait_hours ?? 0) - (l.smart_wait_hours ?? 0),
+        ).toFixed(1),
       ),
       fifo_causes_line_down: l.fifo_causes_line_down === true,
       smart_causes_line_down: l.smart_causes_line_down === true,
@@ -571,10 +476,6 @@ export function computeIqcLiveAnalytics(
 
   return { summary, dailyLoad, urgentComparison };
 }
-
-// ============================================================================
-// Tab 4: Global-Filter-Aware Supplier Scorecards
-// ============================================================================
 
 export function computeFilteredSupplierScorecards(
   bundle: DashboardBundle,
@@ -613,7 +514,8 @@ export function computeFilteredSupplierScorecards(
   return allScorecards
     .filter(
       (s) =>
-        matCountBySupId.has(s.supplier_id) || caseStatsBySupId.has(s.supplier_id),
+        matCountBySupId.has(s.supplier_id) ||
+        caseStatsBySupId.has(s.supplier_id),
     )
     .map((s) => {
       const cStats = caseStatsBySupId.get(s.supplier_id);
@@ -625,41 +527,4 @@ export function computeFilteredSupplierScorecards(
         total_copq_ntd: cStats?.copq ?? 0,
       };
     });
-}
-
-// ============================================================================
-// Tab 2: Alternate Economic Payback & Rescue Margin Helper
-// ============================================================================
-
-export interface AlternateEconomics {
-  annualCostDeltaNtd: number;
-  paybackMonths: number | null;
-  fasterThanPoDays: number | null;
-}
-
-export function computeAlternateEconomics(
-  primary: MaterialMasterRecord,
-  nearestPoEtaDays: number | null,
-  alt: EnrichedAlternateRow,
-): AlternateEconomics {
-  const annualCostDeltaNtd = Math.round(
-    primary.annual_spend_ntd * (alt.unit_cost_diff_pct / 100),
-  );
-  let paybackMonths: number | null = null;
-  if (annualCostDeltaNtd < 0 && alt.est_validation_cost_ntd > 0) {
-    const annualSavings = Math.abs(annualCostDeltaNtd);
-    paybackMonths = Number(
-      ((alt.est_validation_cost_ntd / annualSavings) * 12).toFixed(1),
-    );
-  }
-  const fasterThanPoDays =
-    alt.total_switch_days != null && nearestPoEtaDays != null
-      ? nearestPoEtaDays - alt.total_switch_days
-      : null;
-
-  return {
-    annualCostDeltaNtd,
-    paybackMonths,
-    fasterThanPoDays,
-  };
 }

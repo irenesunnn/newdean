@@ -6,6 +6,7 @@ import {
   BellRing,
   CheckCircle2,
   ClipboardList,
+  Clock,
   Download,
   ExternalLink,
   ShieldAlert,
@@ -28,7 +29,6 @@ import {
   formatNumber,
 } from '../../../utils/formatters';
 import {
-  DataBarCell,
   EmptyState,
   PlantBadge,
   PriorityBadge,
@@ -57,8 +57,13 @@ const PRIORITY_FILTER_ORDER: PriorityBand[] = [
   'P0_EMERGENCY',
   'P1_HIGH',
   'P2_NORMAL',
-  'P3_LOW',
 ];
+
+const BAND_RANK: Record<PriorityBand, number> = {
+  P0_EMERGENCY: 0,
+  P1_HIGH: 1,
+  P2_NORMAL: 2,
+};
 
 function isOpenStatus(status: EnrichedIqcQueueRow['queue_status']): boolean {
   return status === 'WAITING' || status === 'IN_PROGRESS';
@@ -130,7 +135,6 @@ export function IqcQueueTable({
       P0_EMERGENCY: 0,
       P1_HIGH: 0,
       P2_NORMAL: 0,
-      P3_LOW: 0,
     };
     for (const r of scopedStatusRows) {
       counts[r.priority_band] += 1;
@@ -165,18 +169,32 @@ export function IqcQueueTable({
 
       if (aOpen && bOpen) {
         if (scheduleMode === 'SMART') {
-          const rankA =
-            (isPlantSpecific ? a.smart_plant_rank : a.smart_rank) ?? 9999;
-          const rankB =
-            (isPlantSpecific ? b.smart_plant_rank : b.smart_rank) ?? 9999;
-          if (rankA !== rankB) return rankA - rankB;
-          return b.urgency_score - a.urgency_score;
+          if (isPlantSpecific) {
+            const rankA = a.smart_plant_rank ?? 9999;
+            const rankB = b.smart_plant_rank ?? 9999;
+            if (rankA !== rankB) return rankA - rankB;
+          } else {
+            if (a.aging_guard_triggered !== b.aging_guard_triggered) {
+              return a.aging_guard_triggered ? -1 : 1;
+            }
+            const bandDiff =
+              BAND_RANK[a.priority_band] - BAND_RANK[b.priority_band];
+            if (bandDiff !== 0) return bandDiff;
+            if (a.days_to_line_down !== b.days_to_line_down) {
+              return a.days_to_line_down - b.days_to_line_down;
+            }
+            if (a.est_inspection_hours !== b.est_inspection_hours) {
+              return a.est_inspection_hours - b.est_inspection_hours;
+            }
+          }
+          return (a.smart_plant_rank ?? 9999) - (b.smart_plant_rank ?? 9999);
         }
-        const rankA =
-          (isPlantSpecific ? a.fifo_plant_rank : a.fifo_rank) ?? 9999;
-        const rankB =
-          (isPlantSpecific ? b.fifo_plant_rank : b.fifo_rank) ?? 9999;
-        if (rankA !== rankB) return rankA - rankB;
+
+        if (isPlantSpecific) {
+          const rankA = a.fifo_plant_rank ?? 9999;
+          const rankB = b.fifo_plant_rank ?? 9999;
+          if (rankA !== rankB) return rankA - rankB;
+        }
         return a.arrival_datetime.localeCompare(b.arrival_datetime);
       }
 
@@ -198,28 +216,7 @@ export function IqcQueueTable({
       (r) =>
         r.fifo_causes_line_down === true && r.smart_causes_line_down === false,
     ).length;
-    const totalHours = displayedRows.reduce(
-      (s, r) => s + r.est_inspection_hours,
-      0,
-    );
-    const avgUrgency =
-      displayedRows.length > 0
-        ? displayedRows.reduce((s, r) => s + r.urgency_score, 0) /
-          displayedRows.length
-        : 0;
-    const maxHours = displayedRows.reduce(
-      (m, r) => Math.max(m, r.est_inspection_hours),
-      1,
-    );
-    return {
-      openCount: openOnly.length,
-      fifoLd,
-      smartLd,
-      rescued,
-      totalHours,
-      avgUrgency,
-      maxHours,
-    };
+    return { openCount: openOnly.length, fifoLd, smartLd, rescued };
   }, [displayedRows]);
 
   const handleExportCsv = () => {
@@ -229,7 +226,7 @@ export function IqcQueueTable({
         '排程模式',
         '廠內順位',
         '優先級',
-        '急用總分',
+        '排程依據',
         'IQC批號',
         '廠區',
         '料號',
@@ -251,7 +248,7 @@ export function IqcQueueTable({
           ? (r.smart_plant_rank ?? '')
           : (r.fifo_plant_rank ?? ''),
         PRIORITY_BAND_META[r.priority_band].shortLabel,
-        r.urgency_score,
+        r.dispatch_rule_reason,
         r.iqc_lot_id,
         PLANT_META[r.plant_code].shortLabel,
         r.material_code,
@@ -274,13 +271,12 @@ export function IqcQueueTable({
 
   return (
     <SectionCard
-      title="IQC 急料搶救與雙軌排檢佇列"
-      subtitle="即時切換 SMART 急用度排檢 vs 原始 FIFO 先到先檢，對比順位、完工時刻、斷線攔截與歷史重工防呆"
+      title="IQC 排檢佇列（智慧分流 EDD+SPT vs 原始 FIFO）"
       noPadding
       action={
-        <div className="flex items-center gap-1.5 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
           <div
-            className="inline-flex border border-[#D1D5DB] rounded-[2px] overflow-hidden text-[11px]"
+            className="inline-flex border border-[#CBD5E1] rounded-[2px] overflow-hidden text-[11px]"
             role="tablist"
             aria-label="IQC 排檢模式切換"
           >
@@ -291,12 +287,12 @@ export function IqcQueueTable({
               onClick={() => onChangeScheduleMode('SMART')}
               className={`inline-flex items-center gap-1 px-2.5 py-1 font-bold transition-colors ${
                 scheduleMode === 'SMART'
-                  ? 'bg-[#118DFF] text-white'
-                  : 'bg-[#F9FAFB] text-[#4B5563] hover:bg-[#F3F4F6]'
+                  ? 'bg-[#1D4ED8] text-white'
+                  : 'bg-white text-[#475569] hover:bg-[#F8FAFC]'
               }`}
             >
               <Zap className="h-3 w-3 shrink-0" />
-              SMART 智慧急排
+              智慧排檢 (EDD+SPT)
             </button>
             <button
               type="button"
@@ -305,19 +301,19 @@ export function IqcQueueTable({
               onClick={() => onChangeScheduleMode('FIFO')}
               className={`inline-flex items-center gap-1 px-2.5 py-1 font-bold transition-colors ${
                 scheduleMode === 'FIFO'
-                  ? 'bg-[#C83232] text-white'
-                  : 'bg-[#F9FAFB] text-[#4B5563] hover:bg-[#F3F4F6]'
+                  ? 'bg-[#B91C1C] text-white'
+                  : 'bg-white text-[#475569] hover:bg-[#F8FAFC]'
               }`}
             >
               <ClipboardList className="h-3 w-3 shrink-0" />
-              原始 FIFO 排隊
+              原始先到先檢 (FIFO)
             </button>
           </div>
           <button
             type="button"
             onClick={handleExportCsv}
             disabled={displayedRows.length === 0}
-            className="inline-flex items-center gap-1 rounded-[2px] border border-[#D1D5DB] bg-white hover:bg-[#F3F4F6] disabled:opacity-40 text-[#374151] px-2 py-1 text-[11px] font-semibold"
+            className="inline-flex items-center gap-1 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] disabled:opacity-40 text-[#334155] px-2.5 py-1 text-[11px] font-semibold"
           >
             <Download className="h-3 w-3" />
             匯出 CSV
@@ -335,11 +331,11 @@ export function IqcQueueTable({
       >
         {scheduleMode === 'SMART' ? (
           <div className="flex items-center gap-1.5 flex-wrap">
-            <CheckCircle2 className="h-3.5 w-3.5 text-[#0D9488] shrink-0" />
-            <strong>SMART 模擬中：</strong>
+            <CheckCircle2 className="h-3.5 w-3.5 text-[#0F766E] shrink-0" />
+            <strong>智慧分流模式：</strong>
             <span>
-              依「Tier 0 斷線插隊 → 5 因子急用分 → WSPT 效率」排序，目前清單解救{' '}
-              <strong className="font-mono text-[#065F46]">
+              依「老化保護 ≥5天 → P0 緊急 (EDD→SPT) → P1 急迫 (EDD→SPT) → P2 一般 (SPT→FIFO)」排序，此清單模擬避免{' '}
+              <strong className="font-mono text-[#0F766E]">
                 {summaryTotals.rescued} 筆
               </strong>{' '}
               斷線風險（剩餘斷線{' '}
@@ -348,34 +344,34 @@ export function IqcQueueTable({
           </div>
         ) : (
           <div className="flex items-center gap-1.5 flex-wrap">
-            <AlertOctagon className="h-3.5 w-3.5 text-[#C83232] shrink-0" />
-            <strong>原始 FIFO 模擬中：</strong>
+            <AlertOctagon className="h-3.5 w-3.5 text-[#B91C1C] shrink-0" />
+            <strong>原始 FIFO 模式：</strong>
             <span>
-              先到先檢致週二非急用大批量全檢佔光產能，目前清單有{' '}
+              依到廠先後排隊，此清單模擬有{' '}
               <strong className="font-mono">{summaryTotals.fifoLd} 筆</strong>{' '}
-              急料逾期釀成產線斷線！
+              急料逾期導致工單斷線。
             </span>
           </div>
         )}
-        <span className="font-mono text-[10.5px] opacity-85">
-          模擬基準 T₀：2026-05-13 13:00
+        <span className="font-mono text-[10.5px] opacity-80">
+          模擬基準：2026-05-13 13:00
         </span>
       </div>
 
       {/* Sub-filter Controls */}
-      <div className="px-3 py-2 bg-[#F9FAFB] border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2">
+      <div className="px-3 py-2 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <div className="inline-flex border border-[#D1D5DB] rounded-[2px] overflow-hidden text-[11px]">
+          <div className="inline-flex border border-[#CBD5E1] rounded-[2px] overflow-hidden text-[11px]">
             <button
               type="button"
               onClick={() => setShowCompleted(false)}
               className={`px-2 py-0.5 font-semibold tabular-nums ${
                 !showCompleted
-                  ? 'bg-[#1F2937] text-white'
-                  : 'bg-white text-[#4B5563] hover:bg-[#F3F4F6]'
+                  ? 'bg-[#1E293B] text-white'
+                  : 'bg-white text-[#475569] hover:bg-[#F8FAFC]'
               }`}
             >
-              未結案 ({openCountInFiltered}
+              待檢 ({openCountInFiltered}
               {openCountInFiltered !== totalUnfilteredOpenCount
                 ? `/${totalUnfilteredOpenCount}`
                 : ''}
@@ -386,8 +382,8 @@ export function IqcQueueTable({
               onClick={() => setShowCompleted(true)}
               className={`px-2 py-0.5 font-semibold tabular-nums ${
                 showCompleted
-                  ? 'bg-[#1F2937] text-white'
-                  : 'bg-white text-[#4B5563] hover:bg-[#F3F4F6]'
+                  ? 'bg-[#1E293B] text-white'
+                  : 'bg-white text-[#475569] hover:bg-[#F8FAFC]'
               }`}
             >
               含已結案 ({rows.length}
@@ -403,8 +399,8 @@ export function IqcQueueTable({
             onClick={() => setSelectedBand('ALL')}
             className={`rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
               selectedBand === 'ALL'
-                ? 'bg-[#118DFF] text-white border-[#118DFF]'
-                : 'bg-white text-[#4B5563] border-[#D1D5DB] hover:border-[#118DFF]'
+                ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                : 'bg-white text-[#475569] border-[#CBD5E1] hover:border-[#1D4ED8]'
             }`}
           >
             全部 ({bandCounts.ALL})
@@ -419,8 +415,8 @@ export function IqcQueueTable({
                 onClick={() => setSelectedBand(active ? 'ALL' : band)}
                 className={`rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
                   active
-                    ? 'bg-[#118DFF] text-white border-[#118DFF]'
-                    : 'bg-white text-[#4B5563] border-[#D1D5DB] hover:border-[#118DFF]'
+                    ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                    : 'bg-white text-[#475569] border-[#CBD5E1] hover:border-[#1D4ED8]'
                 }`}
               >
                 {meta.shortLabel} ({bandCounts[band]})
@@ -434,12 +430,12 @@ export function IqcQueueTable({
           onClick={() => setWatchpointOnly((prev) => !prev)}
           className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold tabular-nums transition-colors ${
             watchpointOnly
-              ? 'bg-[#D97706] text-white border-[#D97706]'
+              ? 'bg-[#B45309] text-white border-[#B45309]'
               : 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D] hover:bg-[#FDE68A]'
           }`}
         >
           <BellRing className="h-3 w-3" />
-          含重工防呆 ({watchpointMatchCount})
+          含防呆警示 ({watchpointMatchCount})
         </button>
       </div>
 
@@ -447,7 +443,7 @@ export function IqcQueueTable({
         <div className="p-4">
           <EmptyState
             title="查無符合條件的 IQC 檢驗批次"
-            description="請放寬優先級條件、切換含已結案或重置全域切片。"
+            description="請調整優先級篩選、切換「含已結案」或重設全域篩選。"
             action={
               <div className="flex items-center gap-2">
                 {(selectedBand !== 'ALL' || watchpointOnly) && (
@@ -457,7 +453,7 @@ export function IqcQueueTable({
                       setSelectedBand('ALL');
                       setWatchpointOnly(false);
                     }}
-                    className="rounded-[2px] bg-[#118DFF] text-white px-3 py-1 text-[11px] font-semibold"
+                    className="rounded-[2px] bg-[#1D4ED8] text-white px-3 py-1 text-[11px] font-semibold"
                   >
                     清除佇列篩選
                   </button>
@@ -466,7 +462,7 @@ export function IqcQueueTable({
                   <button
                     type="button"
                     onClick={onResetGlobalFilters}
-                    className="rounded-[2px] border border-[#D1D5DB] bg-white text-[#374151] px-3 py-1 text-[11px] font-semibold"
+                    className="rounded-[2px] border border-[#CBD5E1] bg-white text-[#334155] px-3 py-1 text-[11px] font-semibold"
                   >
                     重設全域篩選
                   </button>
@@ -476,19 +472,18 @@ export function IqcQueueTable({
           />
         </div>
       ) : (
-        <div className="overflow-auto max-h-[420px]">
-          <table className="rpt-table min-w-[1140px]">
+        <div className="overflow-auto max-h-[440px]">
+          <table className="rpt-table min-w-[1080px]">
             <thead>
               <tr>
-                <th>{scheduleMode === 'SMART' ? 'SMART 順位' : 'FIFO 順位'}</th>
-                <th>優先級</th>
-                <th className="text-right">急用分</th>
+                <th>{scheduleMode === 'SMART' ? '智慧順位' : 'FIFO 順位'}</th>
+                <th>優先級 / 排程依據</th>
                 <th>批號 / 料號 / 供應商</th>
                 <th>檢驗模式</th>
-                <th className="text-right">工時 (hr)</th>
-                <th>關聯工單 / 死線</th>
-                <th className="text-right">等待 (FIFO→SMART)</th>
-                <th>斷線判定</th>
+                <th className="text-right">工時</th>
+                <th>關聯工單 / 距斷線</th>
+                <th className="text-right">等待 (FIFO→智慧)</th>
+                <th>模擬結果</th>
                 <th className="text-center">防呆警示</th>
               </tr>
             </thead>
@@ -518,18 +513,6 @@ export function IqcQueueTable({
 
                 const inspMeta = INSPECTION_TYPE_META[row.inspection_type];
                 const queueMeta = QUEUE_STATUS_META[row.queue_status];
-                const urgencyColor =
-                  row.urgency_score >= 85
-                    ? '#C83232'
-                    : row.urgency_score >= 65
-                      ? '#D97706'
-                      : '#118DFF';
-
-                const urgencyTip = [
-                  `急用總分：${row.urgency_score.toFixed(1)}`,
-                  `斷線(40%): ${row.u_linedown} | 庫存(25%): ${row.u_inventory}`,
-                  `風險(15%): ${row.u_risk} | 效率(10%): ${row.u_efficiency} | 老化(10%): ${row.u_aging.toFixed(1)}`,
-                ].join('\n');
 
                 return (
                   <tr
@@ -539,9 +522,9 @@ export function IqcQueueTable({
                     }}
                     className={
                       isHighlighted
-                        ? '!bg-[#EFF6FF] ring-1 ring-inset ring-[#118DFF]'
+                        ? '!bg-[#EFF6FF] ring-1 ring-inset ring-[#1D4ED8]'
                         : fifoDanger
-                          ? '!bg-[#FEE2E2]/65'
+                          ? '!bg-[#FEE2E2]/60'
                           : ''
                     }
                   >
@@ -553,15 +536,15 @@ export function IqcQueueTable({
                             <strong
                               className={`text-[13px] ${
                                 scheduleMode === 'SMART' && activePlantRank <= 3
-                                  ? 'text-[#118DFF]'
+                                  ? 'text-[#1D4ED8]'
                                   : fifoDanger
-                                    ? 'text-[#C83232]'
-                                    : 'text-[#1F2937]'
+                                    ? 'text-[#B91C1C]'
+                                    : 'text-[#0F172A]'
                               }`}
                             >
                               #{activePlantRank}
                             </strong>
-                            <span className="text-[10px] text-[#6B7280]">
+                            <span className="text-[10.5px] text-[#64748B]">
                               {isPlantSpecific
                                 ? '廠內'
                                 : PLANT_META[row.plant_code].shortLabel}
@@ -569,71 +552,65 @@ export function IqcQueueTable({
                           </div>
                           {plantRankGain !== 0 && (
                             <span
-                              className={`inline-flex items-center gap-0.5 rounded-[2px] px-1 py-0 text-[9.5px] font-mono font-bold ${
+                              className={`inline-flex items-center gap-0.5 rounded-[2px] px-1 py-0 text-[10px] font-mono font-bold ${
                                 scheduleMode === 'SMART'
                                   ? plantRankGain > 0
                                     ? 'bg-[#D1FAE5] text-[#065F46]'
-                                    : 'bg-[#F3F4F6] text-[#6B7280]'
+                                    : 'bg-[#F1F5F9] text-[#64748B]'
                                   : plantRankGain > 0
                                     ? 'bg-[#FEE2E2] text-[#991B1B]'
-                                    : 'bg-[#F3F4F6] text-[#6B7280]'
+                                    : 'bg-[#F1F5F9] text-[#64748B]'
                               }`}
                             >
                               {scheduleMode === 'SMART' ? (
                                 plantRankGain > 0 ? (
                                   <>
                                     <ArrowUp className="h-2.5 w-2.5" />
-                                    提前{plantRankGain}
+                                    提前 {plantRankGain}
                                   </>
                                 ) : (
                                   <>
                                     <ArrowDown className="h-2.5 w-2.5" />
-                                    順延{Math.abs(plantRankGain)}
+                                    順延 {Math.abs(plantRankGain)}
                                   </>
                                 )
                               ) : plantRankGain > 0 ? (
-                                `原落後${plantRankGain}`
+                                `原落後 ${plantRankGain}`
                               ) : (
-                                `佔前${Math.abs(plantRankGain)}`
+                                `佔前 ${Math.abs(plantRankGain)}`
                               )}
                             </span>
                           )}
                         </div>
                       ) : (
                         <span
-                          className={`rounded-[2px] border px-1.5 py-0.5 text-[10px] font-bold ${queueMeta.bgClass} ${queueMeta.textClass} ${queueMeta.borderClass}`}
+                          className={`rounded-[2px] border px-1.5 py-0.5 text-[10.5px] font-bold ${queueMeta.bgClass} ${queueMeta.textClass} ${queueMeta.borderClass}`}
                         >
                           {queueMeta.shortLabel}
                         </span>
                       )}
                     </td>
 
-                    {/* Priority Band */}
-                    <td className="whitespace-nowrap">
+                    {/* Priority Band & Transparent Dispatch Reason */}
+                    <td className="max-w-[180px]">
                       <div className="flex flex-col items-start gap-1">
                         <PriorityBadge band={row.priority_band} compact />
-                        {row.is_line_down_override && open && (
-                          <span className="rounded-[2px] bg-[#FEE2E2] text-[#991B1B] px-1 py-0 text-[9.5px] font-bold">
-                            Tier 0 插隊
+                        {row.aging_guard_triggered && open && (
+                          <span className="inline-flex items-center gap-0.5 rounded-[2px] bg-[#FEF3C7] text-[#92400E] border border-[#FCD34D] px-1 py-0 text-[10px] font-bold">
+                            <Clock className="h-2.5 w-2.5" />
+                            老化保護 ({row.waiting_days.toFixed(1)}d)
                           </span>
                         )}
+                        <span className="text-[10.5px] text-[#475569] leading-snug">
+                          {row.dispatch_rule_reason}
+                        </span>
                       </div>
-                    </td>
-
-                    {/* Urgency Score with Data Bar */}
-                    <td className="text-right" title={urgencyTip}>
-                      <DataBarCell
-                        value={row.urgency_score}
-                        maxValue={100}
-                        barColor={urgencyColor}
-                        label={row.urgency_score.toFixed(1)}
-                      />
                     </td>
 
                     {/* Lot / Material / Supplier */}
                     <td className="max-w-[260px]">
                       <div className="flex items-center gap-1 flex-wrap">
-                        <span className="font-mono font-bold text-[#1F2937]">
+                        <span className="font-mono font-bold text-[#0F172A]">
                           {row.iqc_lot_id}
                         </span>
                         <PlantBadge plant={row.plant_code} compact />
@@ -646,16 +623,16 @@ export function IqcQueueTable({
                         <button
                           type="button"
                           onClick={() => onSelectMaterial(row.material_id)}
-                          className="inline-flex items-center gap-0.5 font-mono font-bold text-[#1E40AF] hover:text-[#118DFF] hover:underline shrink-0"
+                          className="inline-flex items-center gap-0.5 font-mono font-bold text-[#1D4ED8] hover:underline shrink-0"
                         >
                           {row.material_code}
                           <ExternalLink className="h-2.5 w-2.5" />
                         </button>
-                        <span className="text-[#4B5563] truncate">
+                        <span className="text-[#334155] truncate">
                           {row.material_name}
                         </span>
                       </div>
-                      <div className="text-[10px] text-[#6B7280] tabular-nums">
+                      <div className="text-[10.5px] text-[#64748B] tabular-nums">
                         {row.supplier_name.split(' ')[0]} · 到廠{' '}
                         {formatDateTime(row.arrival_datetime, 'short')} ·{' '}
                         {formatNumber(row.lot_qty)} {row.uom}
@@ -669,60 +646,48 @@ export function IqcQueueTable({
                       >
                         {inspMeta.shortLabel}
                       </span>
-                      <div className="text-[10px] text-[#6B7280] font-mono mt-0.5">
+                      <div className="text-[10.5px] text-[#64748B] font-mono mt-0.5">
                         抽 {row.sample_size} 件
                       </div>
                       {row.skip_lot_revoked_flag && (
-                        <div className="inline-flex items-center gap-0.5 text-[9.5px] font-bold text-[#991B1B] mt-0.5">
+                        <div className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#991B1B] mt-0.5">
                           <ShieldAlert className="h-2.5 w-2.5" />
                           撤銷跳批
                         </div>
                       )}
                     </td>
 
-                    {/* Inspection Hours with Data Bar */}
-                    <td className="text-right">
-                      <DataBarCell
-                        value={row.est_inspection_hours}
-                        maxValue={summaryTotals.maxHours}
-                        barColor="#475569"
-                        label={formatHours(row.est_inspection_hours)}
-                      />
+                    {/* Inspection Hours */}
+                    <td className="text-right font-mono tabular-nums font-semibold text-[#334155] whitespace-nowrap">
+                      {formatHours(row.est_inspection_hours)}
                     </td>
 
                     {/* Linked WO */}
                     <td className="whitespace-nowrap">
                       {row.linked_wo_id ? (
                         <div>
-                          <div className="font-mono font-bold text-[#1F2937]">
+                          <div className="font-mono font-bold text-[#0F172A]">
                             {row.linked_wo_id}
                             {row.linked_wo_sku_code && (
-                              <span className="ml-1 text-[10px] font-normal text-[#4B5563]">
+                              <span className="ml-1 text-[10.5px] font-normal text-[#475569]">
                                 ({row.linked_wo_sku_code})
                               </span>
                             )}
                           </div>
-                          <div className="text-[10px] font-mono text-[#6B7280]">
-                            死線{' '}
-                            {formatDateTime(
-                              row.linked_wo_deadline_datetime,
-                              'short',
-                            )}
-                          </div>
                           <div
-                            className={`text-[10px] font-mono font-bold ${
+                            className={`text-[10.5px] font-mono font-bold ${
                               row.days_to_line_down <= 0
-                                ? 'text-[#C83232]'
+                                ? 'text-[#B91C1C]'
                                 : row.days_to_line_down <= 2
-                                  ? 'text-[#D97706]'
-                                  : 'text-[#6B7280]'
+                                  ? 'text-[#B45309]'
+                                  : 'text-[#64748B]'
                             }`}
                           >
                             距斷線 {formatDays(row.days_to_line_down)}
                           </div>
                         </div>
                       ) : (
-                        <span className="text-[10.5px] text-[#9CA3AF]">
+                        <span className="text-[11px] text-[#64748B] font-mono">
                           常規補貨 ({formatDays(row.days_to_line_down)})
                         </span>
                       )}
@@ -733,23 +698,23 @@ export function IqcQueueTable({
                       {open ? (
                         <div>
                           <div>
-                            <span className="text-[#6B7280]">
+                            <span className="text-[#64748B]">
                               {(row.fifo_wait_hours ?? 0).toFixed(0)}h →{' '}
                             </span>
                             <strong
                               className={
                                 smartRescued
-                                  ? 'text-[#0D9488]'
+                                  ? 'text-[#0F766E]'
                                   : fifoDanger
-                                    ? 'text-[#C83232]'
-                                    : 'text-[#1F2937]'
+                                    ? 'text-[#B91C1C]'
+                                    : 'text-[#0F172A]'
                               }
                             >
                               {(row.smart_wait_hours ?? 0).toFixed(1)}h
                             </strong>
                           </div>
-                          <div className="text-[10px] text-[#6B7280]">
-                            完檢{' '}
+                          <div className="text-[10px] text-[#64748B]">
+                            預計{' '}
                             {formatDateTime(
                               scheduleMode === 'SMART'
                                 ? row.smart_est_complete_datetime
@@ -759,8 +724,12 @@ export function IqcQueueTable({
                           </div>
                         </div>
                       ) : (
-                        <span className="text-[10.5px] text-[#6B7280]">
-                          結案 {formatDateTime(row.actual_completed_datetime, 'short')}
+                        <span className="text-[10.5px] text-[#64748B]">
+                          結案{' '}
+                          {formatDateTime(
+                            row.actual_completed_datetime,
+                            'short',
+                          )}
                         </span>
                       )}
                     </td>
@@ -768,27 +737,29 @@ export function IqcQueueTable({
                     {/* Line-Down Verdict */}
                     <td className="whitespace-nowrap">
                       {!open ? (
-                        <span className="text-[10.5px] text-[#9CA3AF]">已結案</span>
+                        <span className="text-[10.5px] text-[#94A3B8]">
+                          已結案
+                        </span>
                       ) : scheduleMode === 'FIFO' ? (
                         fifoLineDown ? (
-                          <span className="inline-block rounded-[2px] bg-[#C83232] text-white px-1.5 py-0.5 text-[10.5px] font-bold">
-                            會釀斷線
+                          <span className="inline-block rounded-[2px] bg-[#B91C1C] text-white px-1.5 py-0.5 text-[10.5px] font-bold">
+                            模擬斷線
                           </span>
                         ) : (
-                          <span className="inline-block rounded-[2px] bg-[#E5E7EB] text-[#374151] px-1.5 py-0.5 text-[10.5px]">
-                            安全
+                          <span className="inline-block rounded-[2px] bg-[#E2E8F0] text-[#334155] px-1.5 py-0.5 text-[10.5px]">
+                            正常
                           </span>
                         )
                       ) : smartLineDown ? (
-                        <span className="inline-block rounded-[2px] bg-[#C83232] text-white px-1.5 py-0.5 text-[10.5px] font-bold">
+                        <span className="inline-block rounded-[2px] bg-[#B91C1C] text-white px-1.5 py-0.5 text-[10.5px] font-bold">
                           仍會斷線
                         </span>
                       ) : smartRescued ? (
-                        <span className="inline-block rounded-[2px] bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0] px-1.5 py-0.5 text-[10.5px] font-bold">
-                          FIFO斷→免斷線
+                        <span className="inline-block rounded-[2px] bg-[#D1FAE5] text-[#065F46] border border-[#99F6E4] px-1.5 py-0.5 text-[10.5px] font-bold">
+                          避免斷線
                         </span>
                       ) : (
-                        <span className="inline-block rounded-[2px] bg-[#F3F4F6] text-[#4B5563] px-1.5 py-0.5 text-[10.5px]">
+                        <span className="inline-block rounded-[2px] bg-[#F1F5F9] text-[#475569] px-1.5 py-0.5 text-[10.5px]">
                           準時排檢
                         </span>
                       )}
@@ -800,38 +771,19 @@ export function IqcQueueTable({
                         <button
                           type="button"
                           onClick={() => onOpenWatchpoints(row)}
-                          className="inline-flex items-center gap-1 rounded-[2px] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#FCD34D] text-[#92400E] px-2 py-0.5 text-[10.5px] font-bold transition-colors"
-                          title="開啟歷史重工防呆警示清單"
+                          className="inline-flex items-center gap-1 rounded-[2px] bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#FCD34D] text-[#92400E] px-2 py-0.5 text-[11px] font-bold transition-colors"
                         >
-                          <BellRing className="h-3 w-3 shrink-0" />
+                          <BellRing className="h-3 w-3" />
                           {row.rework_watchpoint_count} 條
                         </button>
                       ) : (
-                        <span className="text-[10.5px] text-[#9CA3AF]">—</span>
+                        <span className="text-[11px] text-[#94A3B8]">—</span>
                       )}
                     </td>
                   </tr>
                 );
               })}
             </tbody>
-            <tfoot>
-              <tr>
-                <td colSpan={2}>合計 / 平均（{displayedRows.length} 批）</td>
-                <td className="text-right font-mono tabular-nums">
-                  均 {summaryTotals.avgUrgency.toFixed(1)}
-                </td>
-                <td colSpan={2} className="text-[10.5px] font-normal text-[#4B5563]">
-                  未結案 {summaryTotals.openCount} 批
-                </td>
-                <td className="text-right font-mono tabular-nums">
-                  {formatHours(summaryTotals.totalHours)}
-                </td>
-                <td colSpan={4} className="text-right font-mono text-[11px]">
-                  FIFO 斷線 {summaryTotals.fifoLd} → SMART 斷線{' '}
-                  {summaryTotals.smartLd}（解救 {summaryTotals.rescued} 筆）
-                </td>
-              </tr>
-            </tfoot>
           </table>
         </div>
       )}

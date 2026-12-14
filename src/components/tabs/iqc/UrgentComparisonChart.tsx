@@ -17,7 +17,6 @@ import type {
 import {
   PLANT_META,
   PRIORITY_BAND_META,
-  formatDateTime,
   formatHours,
 } from '../../../utils/formatters';
 import { EmptyState, SectionCard } from '../../shared/UiPrimitives';
@@ -85,15 +84,11 @@ function CustomComparisonTooltip({
           </span>
         </div>
         <div className="flex justify-between gap-3">
-          <span className="text-[#9CA3AF]">關聯工單 / 死線</span>
+          <span className="text-[#9CA3AF]">關聯工單 / 距斷線</span>
           <span className="font-mono text-right">
             {item.linked_wo_id
-              ? `${item.linked_wo_id}${
-                  item.linked_wo_deadline_datetime
-                    ? ` · ${formatDateTime(item.linked_wo_deadline_datetime, 'short')}`
-                    : ''
-                }`
-              : '常規庫存回補'}
+              ? `${item.linked_wo_id} · 距斷線 ${item.days_to_line_down.toFixed(1)} 天`
+              : `常規補貨 (${item.days_to_line_down.toFixed(1)} 天)`}
           </span>
         </div>
 
@@ -161,12 +156,11 @@ export function UrgentComparisonChart({
 
   return (
     <SectionCard
-      title={`Top ${chartData.length} 急料等待時數對比：FIFO vs SMART`}
-      subtitle="點擊任一長條於下方佇列鎖定/取消該批號"
+      title={`Top ${chartData.length} 急料等待時數對比：FIFO vs 智慧排檢`}
       badge={
         rescuedCount > 0 ? (
           <span className="inline-block rounded-[2px] bg-[#D1FAE5] text-[#065F46] px-1.5 py-0.5 text-[10.5px] font-mono font-bold tabular-nums">
-            解救 {rescuedCount} 筆斷線
+            模擬避免 {rescuedCount} 筆斷線
           </span>
         ) : null
       }

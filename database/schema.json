@@ -1,0 +1,2768 @@
+{
+  "schema_version": "2.0.0",
+  "project_metadata": {
+    "company_name_zh": "大瓏企業股份有限公司",
+    "company_name_en": "New Deantronics Ltd. / New Deantronics Taiwan, Ltd.",
+    "website": "https://www.newdean.com.tw/",
+    "product_domain": "Electrosurgical Unit Pencil (ESU Pencil) & Smoke Evacuation Accessories",
+    "peer_reference_note": "大鎰企業股份有限公司 (Shining World Health Care Co., Ltd. / SHINMED) 列為台灣電燒醫材同業標竿參考，非本專案主體",
+    "frontend_tech_stack": [
+      "React",
+      "Tailwind CSS",
+      "Recharts"
+    ],
+    "dual_plant_architecture": {
+      "TU_CHENG": {
+        "name_zh": "新北土城廠",
+        "name_en": "Tucheng Plant (New Taipei)",
+        "primary_sterilization": "STERILE_R",
+        "sterilization_standard": "ISO 11137 (Gamma / E-Beam)",
+        "iqc_inspectors": 3,
+        "daily_iqc_capacity_hours": 22.5
+      },
+      "CHIAYI_MACHOUHOU": {
+        "name_zh": "嘉義馬稠後廠 (NDSS)",
+        "name_en": "Chiayi Machouhou Plant (NDSS EO Center)",
+        "primary_sterilization": "STERILE_EO",
+        "sterilization_standard": "ISO 11135 (Ethylene Oxide)",
+        "iqc_inspectors": 1,
+        "daily_iqc_capacity_hours": 7.5
+      }
+    },
+    "verified_tfda_licenses": [
+      "衛部醫器製字第008347號",
+      "衛部醫器製字第007073號",
+      "衛部醫器製字第006685號",
+      "衛部醫器製字第008688號",
+      "衛署醫器製字第002634號",
+      "衛署醫器製字第002784號"
+    ],
+    "total_target_rows": {
+      "min": 1200,
+      "target": 1359,
+      "max": 1600
+    },
+    "simulation_disclaimer": "本系統所有數據皆為作業管理課程專題展示用模擬資料，非大瓏企業實際營運數據。"
+  },
+  "simulation_clock": {
+    "timezone": "+08:00",
+    "snapshot_date": "2026-05-13",
+    "snapshot_weekday": "Wednesday",
+    "snapshot_datetime": "2026-05-13T13:00:00+08:00",
+    "open_iqc_max_arrival_datetime": "2026-05-13T12:30:00+08:00",
+    "day1_throughput_cutoff_datetime": "2026-05-14T12:00:00+08:00",
+    "rework_start_date": "2025-05-14",
+    "rework_end_date": "2026-05-12",
+    "iqc_surge_dates": [
+      "2026-05-12",
+      "2026-05-13"
+    ],
+    "work_schedule": {
+      "workdays": [
+        "MON",
+        "TUE",
+        "WED",
+        "THU",
+        "FRI"
+      ],
+      "morning_shift": {
+        "start": "08:30",
+        "end": "12:00",
+        "hours": 3.5
+      },
+      "afternoon_shift": {
+        "start": "13:00",
+        "end": "17:00",
+        "hours": 4.0
+      },
+      "hours_per_inspector_per_workday": 7.5
+    },
+    "plant_iqc_capacity": {
+      "TU_CHENG": {
+        "inspectors": 3,
+        "daily_hours": 22.5
+      },
+      "CHIAYI_MACHOUHOU": {
+        "inspectors": 1,
+        "daily_hours": 7.5
+      },
+      "ALL": {
+        "inspectors": 4,
+        "daily_hours": 30.0
+      }
+    }
+  },
+  "enums": {
+    "plant_code": {
+      "values": [
+        "TU_CHENG",
+        "CHIAYI_MACHOUHOU"
+      ],
+      "labels_zh": {
+        "TU_CHENG": "新北土城廠",
+        "CHIAYI_MACHOUHOU": "嘉義馬稠後廠"
+      }
+    },
+    "primary_plant_code": {
+      "values": [
+        "TU_CHENG",
+        "CHIAYI_MACHOUHOU",
+        "BOTH"
+      ],
+      "labels_zh": {
+        "TU_CHENG": "新北土城廠",
+        "CHIAYI_MACHOUHOU": "嘉義馬稠後廠",
+        "BOTH": "雙廠共用"
+      }
+    },
+    "sterilization_method": {
+      "values": [
+        "STERILE_R",
+        "STERILE_EO",
+        "NON_STERILE"
+      ],
+      "labels_zh": {
+        "STERILE_R": "輻射滅菌 (STERILE R)",
+        "STERILE_EO": "環氧乙烷滅菌 (STERILE EO)",
+        "NON_STERILE": "非無菌"
+      }
+    },
+    "sterilization_compatibility": {
+      "values": [
+        "STERILE_R_ONLY",
+        "STERILE_EO_ONLY",
+        "BOTH_R_AND_EO",
+        "AUTOCLAVE_134C",
+        "NON_STERILE"
+      ],
+      "labels_zh": {
+        "STERILE_R_ONLY": "僅限輻射滅菌 (STERILE R)",
+        "STERILE_EO_ONLY": "僅限 EO 滅菌 (STERILE EO)",
+        "BOTH_R_AND_EO": "輻射與 EO 雙相容",
+        "AUTOCLAVE_134C": "可重複 134°C 高壓蒸氣滅菌",
+        "NON_STERILE": "非滅菌二階/輔助件"
+      }
+    },
+    "oem_customer_group": {
+      "values": [
+        "MEDTRONIC_VALLEYLAB",
+        "ETHICON_MEGADYNE",
+        "E_SURGICAL",
+        "NEW_DEANTRONICS"
+      ],
+      "labels_zh": {
+        "MEDTRONIC_VALLEYLAB": "Covidien / Medtronic Valleylab",
+        "ETHICON_MEGADYNE": "Ethicon (J&J) / Megadyne™",
+        "E_SURGICAL": "壹誠 E Surgical",
+        "NEW_DEANTRONICS": "大瓏自有 New Deantronics"
+      }
+    },
+    "product_family": {
+      "values": [
+        "SMOKE_EVAC_PENCIL",
+        "SMOKE_EVAC_SHROUD",
+        "STANDARD_HAND_PENCIL",
+        "FOOT_CONTROL_PENCIL",
+        "REUSABLE_CORD_HYBRID"
+      ],
+      "labels_zh": {
+        "SMOKE_EVAC_PENCIL": "排煙電燒刀筆",
+        "SMOKE_EVAC_SHROUD": "排煙套管配件",
+        "STANDARD_HAND_PENCIL": "標準手控電燒筆",
+        "FOOT_CONTROL_PENCIL": "腳控精密電燒筆",
+        "REUSABLE_CORD_HYBRID": "環保分離式電燒筆 (E Green™)"
+      }
+    },
+    "supplier_tier": {
+      "values": [
+        "OEM_DIRECTED",
+        "TIER1_COMPONENT",
+        "TIER2_RAW_MATERIAL",
+        "PACKAGING_STERILE"
+      ]
+    },
+    "avl_status": {
+      "values": [
+        "APPROVED",
+        "CONDITIONAL",
+        "PENDING_QUALIFICATION",
+        "PEER_BENCHMARK_ONLY"
+      ]
+    },
+    "avl_grade": {
+      "values": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "material_category": {
+      "values": [
+        "ELECTRODE_AND_COATING",
+        "MEDICAL_POLYMER_AND_HOUSING",
+        "SWITCH_AND_ELECTRONICS",
+        "CABLE_HEATSHRINK_AND_PLUG",
+        "SMOKE_EVAC_COMPONENTS",
+        "STERILE_BARRIER_PACKAGING",
+        "ADHESIVES_AND_CHEMICALS",
+        "SECONDARY_PACKAGING_AND_ACC"
+      ],
+      "labels_zh": {
+        "ELECTRODE_AND_COATING": "電極與不沾黏塗層",
+        "MEDICAL_POLYMER_AND_HOUSING": "醫用塑膠粒與筆身殼體",
+        "SWITCH_AND_ELECTRONICS": "開關與電子組件",
+        "CABLE_HEATSHRINK_AND_PLUG": "導線、熱縮套管與三腳插頭",
+        "SMOKE_EVAC_COMPONENTS": "排煙管、旋轉接頭與轉接件",
+        "STERILE_BARRIER_PACKAGING": "無菌屏障包材與滅菌指示",
+        "ADHESIVES_AND_CHEMICALS": "醫用膠材與色母化學品",
+        "SECONDARY_PACKAGING_AND_ACC": "二階外包材與臨床配件"
+      }
+    },
+    "procurement_type": {
+      "values": [
+        "PURCHASED",
+        "IN_HOUSE_MOLDED",
+        "SUBCONTRACTED"
+      ]
+    },
+    "patient_contact_level": {
+      "values": [
+        "DIRECT_TISSUE_BLOOD",
+        "INDIRECT_BARRIER_OR_GAS",
+        "OPERATOR_HANDHELD",
+        "NON_CONTACT"
+      ]
+    },
+    "risk_tier": {
+      "values": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "labels_zh": {
+        "CRITICAL": "Tier A 關鍵高風險",
+        "HIGH": "Tier B 中高風險",
+        "MEDIUM": "Tier C 中度風險",
+        "LOW": "Tier D 低度風險"
+      }
+    },
+    "substitutability_status": {
+      "values": [
+        "AVL_APPROVED",
+        "NEEDS_PQ_VALIDATION",
+        "NEEDS_REGULATORY_BIO_CHANGE",
+        "NON_SUBSTITUTABLE"
+      ],
+      "labels_zh": {
+        "AVL_APPROVED": "AVL 已驗證可直接切換",
+        "NEEDS_PQ_VALIDATION": "需工程試產 PQ 驗證",
+        "NEEDS_REGULATORY_BIO_CHANGE": "需生物相容性/法規變更",
+        "NON_SUBSTITUTABLE": "不可替代（高度鎖定）"
+      }
+    },
+    "compatibility_grade": {
+      "values": [
+        "EXACT_DROP_IN",
+        "MINOR_PARAM_TUNING",
+        "TOOLING_OR_DESIGN_MOD",
+        "INCOMPATIBLE"
+      ]
+    },
+    "regulatory_impact": {
+      "values": [
+        "NONE",
+        "INTERNAL_ECN",
+        "FDA_LETTER_TO_FILE",
+        "TFDA_ADMIN_CHANGE",
+        "NEW_510K_OR_MDR_SIGNIFICANT"
+      ]
+    },
+    "switch_feasibility": {
+      "values": [
+        "IMMEDIATE_RESCUE",
+        "CONDITIONAL_BRIDGE",
+        "STRATEGIC_SECOND_SOURCE",
+        "BLOCKED"
+      ],
+      "labels_zh": {
+        "IMMEDIATE_RESCUE": "可立即救援",
+        "CONDITIONAL_BRIDGE": "可專案搶通 (PQ)",
+        "STRATEGIC_SECOND_SOURCE": "中長期雙源備案",
+        "BLOCKED": "不可切換 / 攔截鎖定"
+      }
+    },
+    "block_reason": {
+      "values": [
+        "NONE",
+        "INCOMPATIBLE_STERILIZATION",
+        "OEM_CONTRACT_LOCK",
+        "PATENT_SINGLE_SOURCE"
+      ],
+      "labels_zh": {
+        "NONE": "無阻擋",
+        "INCOMPATIBLE_STERILIZATION": "跨滅菌路線不相容（嚴禁混用）",
+        "OEM_CONTRACT_LOCK": "國際 OEM 客戶合約鎖定",
+        "PATENT_SINGLE_SOURCE": "獨家專利 / 客製單源"
+      }
+    },
+    "bom_parent_type": {
+      "values": [
+        "PRODUCT",
+        "MATERIAL"
+      ]
+    },
+    "module_code": {
+      "values": [
+        "M1_HOUSING",
+        "M2_ELECTRONICS",
+        "M3_ELECTRODE",
+        "M4_CABLE_PLUG",
+        "M5_SMOKE_EVAC",
+        "M6_ADHESIVE",
+        "M7_ACCESSORY",
+        "M8_PACKAGING"
+      ]
+    },
+    "inspection_type": {
+      "values": [
+        "FULL_100",
+        "AQL_TIGHTENED",
+        "AQL_NORMAL",
+        "SKIP_LOT_DTS"
+      ],
+      "labels_zh": {
+        "FULL_100": "100% 全檢",
+        "AQL_TIGHTENED": "AQL 加嚴抽檢",
+        "AQL_NORMAL": "AQL 正常抽檢",
+        "SKIP_LOT_DTS": "Skip-Lot 跳批放行"
+      }
+    },
+    "priority_band": {
+      "values": [
+        "P0_EMERGENCY",
+        "P1_HIGH",
+        "P2_NORMAL"
+      ],
+      "labels_zh": {
+        "P0_EMERGENCY": "P0 緊急搶檢",
+        "P1_HIGH": "P1 高優先",
+        "P2_NORMAL": "P2 一般補貨"
+      }
+    },
+    "queue_status": {
+      "values": [
+        "WAITING",
+        "IN_PROGRESS",
+        "COMPLETED_PASS",
+        "COMPLETED_REJECT"
+      ]
+    },
+    "inventory_status": {
+      "values": [
+        "STOCKOUT",
+        "CRITICAL_LOW",
+        "WARNING",
+        "HEALTHY",
+        "EXCESS"
+      ],
+      "labels_zh": {
+        "STOCKOUT": "斷料 / 立即斷線",
+        "CRITICAL_LOW": "急缺 / 跌破安全庫存",
+        "WARNING": "警戒 / 觸及 ROP",
+        "HEALTHY": "健康水位",
+        "EXCESS": "超儲 / 呆滯近效期"
+      }
+    },
+    "shortage_diagnosis": {
+      "values": [
+        "NONE",
+        "IQC_BOTTLENECK_RESCUABLE",
+        "TRUE_SHORTAGE_NEEDS_ALT_OR_EXPEDITE",
+        "REORDER_TRIGGERED",
+        "EXCESS_OR_EXPIRY_RISK"
+      ],
+      "labels_zh": {
+        "NONE": "正常無異常",
+        "IQC_BOTTLENECK_RESCUABLE": "假性缺料（IQC 急排可解套）",
+        "TRUE_SHORTAGE_NEEDS_ALT_OR_EXPEDITE": "真性缺料（啟動替代料或催單）",
+        "REORDER_TRIGGERED": "觸發補貨點（檢核請購）",
+        "EXCESS_OR_EXPIRY_RISK": "超儲或近效期呆滯風險"
+      }
+    },
+    "po_status": {
+      "values": [
+        "OPEN",
+        "IN_TRANSIT",
+        "DELAYED",
+        "PARTIAL_RECEIVED",
+        "ARRIVED_IN_IQC",
+        "CLOSED_RECEIVED"
+      ]
+    },
+    "wo_priority": {
+      "values": [
+        "P0_OEM_RUSH",
+        "P1_HIGH",
+        "P2_STANDARD"
+      ]
+    },
+    "wo_status": {
+      "values": [
+        "COMPLETED",
+        "IN_PROGRESS",
+        "RELEASED",
+        "PLANNED",
+        "MATERIAL_SHORTAGE"
+      ]
+    },
+    "need_status": {
+      "values": [
+        "FULFILLED",
+        "PARTIAL_ALLOCATED",
+        "SHORTAGE_IN_IQC",
+        "SHORTAGE_TRUE"
+      ]
+    },
+    "detection_stage": {
+      "values": [
+        "IQC",
+        "IN_PROCESS_ASSEMBLY",
+        "FINAL_ELECTRICAL_TEST",
+        "PACKAGING_STERILIZATION",
+        "CUSTOMER_COMPLAINT"
+      ]
+    },
+    "failure_mode_category": {
+      "values": [
+        "COATING_DEFECT",
+        "SWITCH_ACTUATION",
+        "HOUSING_MOLDING_WELD",
+        "CABLE_DIELECTRIC_SR",
+        "ELECTRODE_DIMENSION",
+        "STERILE_PACKAGING_SEAL",
+        "ADHESIVE_CURING"
+      ],
+      "labels_zh": {
+        "COATING_DEFECT": "電極不沾黏塗層不良",
+        "SWITCH_ACTUATION": "按鍵/翹板卡滯或誤觸發",
+        "HOUSING_MOLDING_WELD": "外殼射出變形 / Gamma 黃變脆裂",
+        "CABLE_DIELECTRIC_SR": "導線絕緣擊穿 / 套管與 SR 異常",
+        "ELECTRODE_DIMENSION": "電極公差干涉 / CMR 標示違規",
+        "STERILE_PACKAGING_SEAL": "無菌包裝封口滲漏 / 跨滅菌誤用",
+        "ADHESIVE_CURING": "灌封膠/UV 膠固化與氣密異常"
+      }
+    },
+    "root_cause_category": {
+      "values": [
+        "MATERIAL_PROPERTY_DRIFT",
+        "UNVERIFIED_SUB_TIER_CHANGE",
+        "IMPROPER_ALTERNATE_SWITCH",
+        "STORAGE_HANDLING_SHELF_LIFE",
+        "INCOMING_SPEC_GAP",
+        "SUPPLIER_PROCESS_DEFECT",
+        "INTERNAL_PROCESS_PARAMETER"
+      ],
+      "labels_zh": {
+        "MATERIAL_PROPERTY_DRIFT": "材料批性/物性漂移未掌握",
+        "UNVERIFIED_SUB_TIER_CHANGE": "供應商未通報私換二階原料",
+        "IMPROPER_ALTERNATE_SWITCH": "緊急換料未完成試產調校",
+        "STORAGE_HANDLING_SHELF_LIFE": "儲運吸濕/超溫/近效期變質",
+        "INCOMING_SPEC_GAP": "進料檢驗 CTQ 規格盲區",
+        "SUPPLIER_PROCESS_DEFECT": "供應商模具或製程不良",
+        "INTERNAL_PROCESS_PARAMETER": "廠內組裝/熔接/封口參數偏差"
+      },
+      "material_mastery_gap_subset": [
+        "MATERIAL_PROPERTY_DRIFT",
+        "UNVERIFIED_SUB_TIER_CHANGE",
+        "IMPROPER_ALTERNATE_SWITCH",
+        "STORAGE_HANDLING_SHELF_LIFE",
+        "INCOMING_SPEC_GAP"
+      ]
+    },
+    "mrb_disposition": {
+      "values": [
+        "REWORK",
+        "SORT_AND_REWORK",
+        "SCRAP",
+        "RTV",
+        "ACCEPT_AS_IS"
+      ]
+    },
+    "capa_status": {
+      "values": [
+        "OPEN",
+        "IN_PROGRESS",
+        "VERIFIED_CLOSED"
+      ]
+    }
+  },
+  "canonical_product_seeds": [
+    {
+      "product_id": "PRD-251010J",
+      "sku_code": "251010J",
+      "oem_customer_group": "ETHICON_MEGADYNE",
+      "plant_code": "TU_CHENG",
+      "sterilization_method": "STERILE_R",
+      "tfda_license_no": "衛部醫器製字第008347號",
+      "max_rf_voltage_vp": 5500,
+      "cmr_cobalt_nickel_disclosure": false
+    },
+    {
+      "product_id": "PRD-251015J",
+      "sku_code": "251015J",
+      "oem_customer_group": "ETHICON_MEGADYNE",
+      "plant_code": "TU_CHENG",
+      "sterilization_method": "STERILE_R",
+      "tfda_license_no": "衛部醫器製字第008347號",
+      "max_rf_voltage_vp": 5500,
+      "cmr_cobalt_nickel_disclosure": false
+    },
+    {
+      "product_id": "PRD-SEP5000",
+      "sku_code": "SEP5000",
+      "oem_customer_group": "MEDTRONIC_VALLEYLAB",
+      "plant_code": "TU_CHENG",
+      "sterilization_method": "STERILE_R",
+      "tfda_license_no": "衛部醫器製字第006685號",
+      "max_rf_voltage_vp": 5550,
+      "cmr_cobalt_nickel_disclosure": false
+    },
+    {
+      "product_id": "PRD-SEP6015",
+      "sku_code": "SEP6015",
+      "oem_customer_group": "MEDTRONIC_VALLEYLAB",
+      "plant_code": "TU_CHENG",
+      "sterilization_method": "STERILE_R",
+      "tfda_license_no": "衛部醫器製字第006685號",
+      "max_rf_voltage_vp": 5550,
+      "cmr_cobalt_nickel_disclosure": false
+    },
+    {
+      "product_id": "PRD-E3810",
+      "sku_code": "E3810",
+      "oem_customer_group": "MEDTRONIC_VALLEYLAB",
+      "plant_code": "TU_CHENG",
+      "sterilization_method": "STERILE_R",
+      "tfda_license_no": "衛部醫器製字第007073號",
+      "max_rf_voltage_vp": null,
+      "cmr_cobalt_nickel_disclosure": false
+    },
+    {
+      "product_id": "PRD-VSMP10",
+      "sku_code": "VSMP10",
+      "oem_customer_group": "MEDTRONIC_VALLEYLAB",
+      "plant_code": "CHIAYI_MACHOUHOU",
+      "sterilization_method": "STERILE_EO",
+      "tfda_license_no": "衛部醫器製字第008688號",
+      "max_rf_voltage_vp": 4500,
+      "cmr_cobalt_nickel_disclosure": true
+    },
+    {
+      "product_id": "PRD-VSMP15",
+      "sku_code": "VSMP15",
+      "oem_customer_group": "MEDTRONIC_VALLEYLAB",
+      "plant_code": "CHIAYI_MACHOUHOU",
+      "sterilization_method": "STERILE_EO",
+      "tfda_license_no": "衛部醫器製字第008688號",
+      "max_rf_voltage_vp": 4500,
+      "cmr_cobalt_nickel_disclosure": true
+    },
+    {
+      "product_id": "PRD-EPEN01",
+      "sku_code": "EPEN01",
+      "oem_customer_group": "E_SURGICAL",
+      "plant_code": "TU_CHENG",
+      "sterilization_method": "STERILE_R",
+      "tfda_license_no": "衛署醫器製字第002784號",
+      "max_rf_voltage_vp": 4600,
+      "cmr_cobalt_nickel_disclosure": false
+    },
+    {
+      "product_id": "PRD-PEN05M",
+      "sku_code": "PEN05M",
+      "oem_customer_group": "NEW_DEANTRONICS",
+      "plant_code": "TU_CHENG",
+      "sterilization_method": "STERILE_R",
+      "tfda_license_no": "衛署醫器製字第002634號",
+      "max_rf_voltage_vp": 4600,
+      "cmr_cobalt_nickel_disclosure": false
+    },
+    {
+      "product_id": "PRD-EGRN300",
+      "sku_code": "EGRN-300",
+      "oem_customer_group": "NEW_DEANTRONICS",
+      "plant_code": "TU_CHENG",
+      "sterilization_method": "STERILE_R",
+      "tfda_license_no": "FDA 510(k) K170161",
+      "max_rf_voltage_vp": 4600,
+      "cmr_cobalt_nickel_disclosure": false
+    }
+  ],
+  "tables": [
+    {
+      "name": "products",
+      "owner_agent": "bom-cataloger",
+      "description": "大瓏企業代表電燒刀筆與排煙配件成品主檔，對齊 6 張實證 TFDA 許可證與 FDA K170161",
+      "primary_key": "product_id",
+      "unique_constraints": [
+        [
+          "sku_code"
+        ]
+      ],
+      "target_row_count": {
+        "min": 8,
+        "target": 10,
+        "max": 10
+      },
+      "columns": [
+        {
+          "name": "product_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "primary_key": true,
+          "pattern": "^PRD-[A-Z0-9]+$"
+        },
+        {
+          "name": "sku_code",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "unique": true
+        },
+        {
+          "name": "product_name",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "oem_customer_group",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "oem_customer_group"
+        },
+        {
+          "name": "oem_customer_name",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "plant_code",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "plant_code"
+        },
+        {
+          "name": "sterilization_method",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "sterilization_method"
+        },
+        {
+          "name": "tfda_license_no",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "max_rf_voltage_vp",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": true,
+          "min": 1000,
+          "max": 8000
+        },
+        {
+          "name": "shelf_life_years",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 1,
+          "max": 7
+        },
+        {
+          "name": "cmr_cobalt_nickel_disclosure",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "key_engineering_specs",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "annual_forecast_volume_pcs",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 1000
+        }
+      ]
+    },
+    {
+      "name": "suppliers",
+      "owner_agent": "bom-cataloger",
+      "description": "國內外醫材級供應商、AVL 資格評級與近 12 個月品質/準交績效主檔",
+      "primary_key": "supplier_id",
+      "unique_constraints": [],
+      "target_row_count": {
+        "min": 32,
+        "target": 36,
+        "max": 40
+      },
+      "columns": [
+        {
+          "name": "supplier_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "primary_key": true,
+          "pattern": "^SUP-[0-9]{3}$"
+        },
+        {
+          "name": "supplier_name",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "country_region",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "supplier_tier",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "supplier_tier"
+        },
+        {
+          "name": "avl_status",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "avl_status"
+        },
+        {
+          "name": "avl_grade",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "avl_grade"
+        },
+        {
+          "name": "iso13485_certified",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "otd_rate_12m_pct",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 50.0,
+          "max": 100.0
+        },
+        {
+          "name": "dppm_12m",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "max": 20000
+        },
+        {
+          "name": "consecutive_accepted_lots",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "max": 500
+        },
+        {
+          "name": "skip_lot_eligible",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "derived": true,
+          "formula_ref": "supplier_skip_lot_rule"
+        },
+        {
+          "name": "scar_active_count",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "name": "materials",
+      "owner_agent": "bom-cataloger",
+      "final_recalc_owner": "ops-simulator",
+      "description": "電燒刀筆全階層物料主檔（一階零組件 + 二階上游原物料），含法規/滅菌/CMR 標記、交期檢驗基準與 5 維風險評分",
+      "primary_key": "material_id",
+      "unique_constraints": [
+        [
+          "material_code"
+        ]
+      ],
+      "target_row_count": {
+        "min": 100,
+        "target": 108,
+        "max": 120
+      },
+      "distribution_targets": {
+        "bom_level_1_ratio": [
+          0.4,
+          0.5
+        ],
+        "bom_level_2_ratio": [
+          0.5,
+          0.6
+        ],
+        "risk_tier_ratios": {
+          "CRITICAL": [
+            0.15,
+            0.28
+          ],
+          "HIGH": [
+            0.18,
+            0.32
+          ],
+          "MEDIUM": [
+            0.28,
+            0.4
+          ],
+          "LOW": [
+            0.15,
+            0.26
+          ]
+        }
+      },
+      "columns": [
+        {
+          "name": "material_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "primary_key": true,
+          "pattern": "^MAT-[0-9]{3}$"
+        },
+        {
+          "name": "material_code",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "unique": true
+        },
+        {
+          "name": "material_name",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "material_category",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "material_category"
+        },
+        {
+          "name": "bom_level",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "allowed_values": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "uom",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "primary_plant_code",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "primary_plant_code"
+        },
+        {
+          "name": "sterilization_compatibility",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "sterilization_compatibility"
+        },
+        {
+          "name": "oem_customer_lock",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "is_single_source",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "iso10993_required",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "cmr_cobalt_nickel_flag",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "pfas_regulated_flag",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "critical_spec_tolerance",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "shelf_life_months",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": true,
+          "min": 3,
+          "max": 84
+        },
+        {
+          "name": "primary_supplier_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "suppliers",
+            "column": "supplier_id"
+          }
+        },
+        {
+          "name": "unit_cost_ntd",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.01
+        },
+        {
+          "name": "moq",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 1
+        },
+        {
+          "name": "lead_time_days",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 1,
+          "max": 240
+        },
+        {
+          "name": "lead_time_std_days",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "max": 60.0
+        },
+        {
+          "name": "std_iqc_turnaround_days",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 1,
+          "max": 7
+        },
+        {
+          "name": "std_inspection_type",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "inspection_type"
+        },
+        {
+          "name": "std_inspection_hours",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.25,
+          "max": 8.0
+        },
+        {
+          "name": "dppm_12m",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "max": 20000
+        },
+        {
+          "name": "rework_case_count_12m",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "derived": true,
+          "formula_ref": "rework_count_sync"
+        },
+        {
+          "name": "score_sourcing",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "allowed_values": [
+            15,
+            45,
+            75,
+            100
+          ]
+        },
+        {
+          "name": "score_regulatory",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "allowed_values": [
+            15,
+            45,
+            75,
+            100
+          ]
+        },
+        {
+          "name": "score_leadtime",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "max": 100,
+          "derived": true,
+          "formula_ref": "risk_scoring"
+        },
+        {
+          "name": "score_quality",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "max": 100,
+          "derived": true,
+          "formula_ref": "risk_scoring"
+        },
+        {
+          "name": "risk_score",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "max": 100.0,
+          "derived": true,
+          "formula_ref": "risk_scoring"
+        },
+        {
+          "name": "risk_tier_override_flag",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "derived": true,
+          "formula_ref": "risk_scoring"
+        },
+        {
+          "name": "risk_tier",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "risk_tier",
+          "derived": true,
+          "formula_ref": "risk_scoring"
+        },
+        {
+          "name": "supply_vulnerability_score",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "max": 100.0,
+          "derived": true,
+          "formula_ref": "risk_scoring"
+        },
+        {
+          "name": "regulatory_quality_impact_score",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "max": 100.0,
+          "derived": true,
+          "formula_ref": "risk_scoring"
+        },
+        {
+          "name": "substitutability_status",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "substitutability_status",
+          "derived": true,
+          "formula_ref": "substitutability_and_hard_gate"
+        },
+        {
+          "name": "affected_sku_count",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "derived": true,
+          "formula_ref": "bom_where_used_count"
+        }
+      ]
+    },
+    {
+      "name": "bom_items",
+      "owner_agent": "bom-cataloger",
+      "description": "成品 → 一階組件 → 二階上游原物料三階層 BOM 展開明細",
+      "primary_key": "bom_item_id",
+      "unique_constraints": [],
+      "target_row_count": {
+        "min": 200,
+        "target": 230,
+        "max": 260
+      },
+      "columns": [
+        {
+          "name": "bom_item_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "primary_key": true,
+          "pattern": "^BOM-[0-9]{3,4}$"
+        },
+        {
+          "name": "bom_level",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "allowed_values": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "parent_type",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "bom_parent_type"
+        },
+        {
+          "name": "parent_product_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true,
+          "foreign_key": {
+            "table": "products",
+            "column": "product_id"
+          }
+        },
+        {
+          "name": "parent_material_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true,
+          "foreign_key": {
+            "table": "materials",
+            "column": "material_id"
+          }
+        },
+        {
+          "name": "child_material_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "materials",
+            "column": "material_id"
+          }
+        },
+        {
+          "name": "module_code",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "module_code"
+        },
+        {
+          "name": "qty_per_parent",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0001
+        },
+        {
+          "name": "uom",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "scrap_rate_pct",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "max": 20.0
+        },
+        {
+          "name": "effective_qty_per_parent",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "derived": true,
+          "formula_ref": "bom_effective_qty"
+        }
+      ],
+      "table_level_checks": [
+        "If parent_type == 'PRODUCT' then bom_level == 1 and parent_product_id IS NOT NULL and parent_material_id IS NULL",
+        "If parent_type == 'MATERIAL' then bom_level == 2 and parent_product_id IS NULL and parent_material_id IS NOT NULL",
+        "parent_material_id != child_material_id"
+      ]
+    },
+    {
+      "name": "alternate_materials",
+      "owner_agent": "bom-cataloger",
+      "final_recalc_owner": "ops-simulator",
+      "description": "替代料與同業替代選項庫，含滅菌硬性防呆閘門、法規驗證缺口與動態切換可行性判定",
+      "primary_key": "alternate_id",
+      "unique_constraints": [],
+      "target_row_count": {
+        "min": 140,
+        "target": 160,
+        "max": 180
+      },
+      "distribution_targets": {
+        "alternate_status_ratios": {
+          "AVL_APPROVED": [
+            0.25,
+            0.35
+          ],
+          "NEEDS_PQ_VALIDATION": [
+            0.3,
+            0.4
+          ],
+          "NEEDS_REGULATORY_BIO_CHANGE": [
+            0.15,
+            0.25
+          ],
+          "NON_SUBSTITUTABLE": [
+            0.1,
+            0.2
+          ]
+        },
+        "peer_benchmark_ratio": [
+          0.35,
+          0.5
+        ],
+        "sterilization_blocked_min_count": 4
+      },
+      "columns": [
+        {
+          "name": "alternate_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "primary_key": true,
+          "pattern": "^ALT-[0-9]{3}$"
+        },
+        {
+          "name": "primary_material_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "materials",
+            "column": "material_id"
+          }
+        },
+        {
+          "name": "alt_material_code",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "alt_material_name",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "alt_supplier_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "suppliers",
+            "column": "supplier_id"
+          }
+        },
+        {
+          "name": "peer_reference_oem",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "alternate_status",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "substitutability_status"
+        },
+        {
+          "name": "sterilization_compatibility",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "sterilization_compatibility"
+        },
+        {
+          "name": "is_sterilization_compatible",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "derived": true,
+          "formula_ref": "substitutability_and_hard_gate"
+        },
+        {
+          "name": "oem_customer_lock_blocked",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "cmr_cobalt_nickel_change",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "switch_lead_time_days",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": true,
+          "min": 0,
+          "max": 365
+        },
+        {
+          "name": "alt_procurement_lt_days",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "max": 240
+        },
+        {
+          "name": "total_switch_days",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": true,
+          "derived": true,
+          "formula_ref": "substitutability_and_hard_gate"
+        },
+        {
+          "name": "moq",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 1
+        },
+        {
+          "name": "unit_cost_ntd",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.01
+        },
+        {
+          "name": "unit_cost_diff_pct",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "derived": true,
+          "formula_ref": "substitutability_and_hard_gate"
+        },
+        {
+          "name": "est_validation_cost_ntd",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0
+        },
+        {
+          "name": "compatibility_grade",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "compatibility_grade"
+        },
+        {
+          "name": "compatibility_notes",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "regulatory_impact",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "regulatory_impact"
+        },
+        {
+          "name": "validation_gaps",
+          "json_type": "array_string",
+          "sqlite_type": "TEXT",
+          "csv_delimiter": "|",
+          "nullable": false
+        },
+        {
+          "name": "block_reason",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "block_reason",
+          "derived": true,
+          "formula_ref": "substitutability_and_hard_gate"
+        },
+        {
+          "name": "switch_feasibility",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "switch_feasibility",
+          "derived": true,
+          "formula_ref": "substitutability_and_hard_gate"
+        }
+      ]
+    },
+    {
+      "name": "inventory_levels",
+      "owner_agent": "ops-simulator",
+      "description": "2026-05-13 全物料 1:1 庫存水位評估快照（嚴格區隔良品/保留/待檢/隔離/在途與雙口徑 DOS）",
+      "primary_key": "material_id",
+      "unique_constraints": [],
+      "target_row_count": {
+        "min": 100,
+        "target": 108,
+        "max": 120,
+        "equals_table": "materials"
+      },
+      "distribution_targets": {
+        "inventory_status_ratios": {
+          "STOCKOUT": [
+            0.05,
+            0.1
+          ],
+          "CRITICAL_LOW": [
+            0.1,
+            0.18
+          ],
+          "WARNING": [
+            0.16,
+            0.25
+          ],
+          "HEALTHY": [
+            0.4,
+            0.54
+          ],
+          "EXCESS": [
+            0.1,
+            0.18
+          ]
+        },
+        "iqc_bottleneck_rescuable_min_count": 4
+      },
+      "columns": [
+        {
+          "name": "material_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": {
+            "table": "materials",
+            "column": "material_id"
+          }
+        },
+        {
+          "name": "snapshot_date",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "const": "2026-05-13"
+        },
+        {
+          "name": "warehouse_plant_code",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "plant_code"
+        },
+        {
+          "name": "on_hand_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0
+        },
+        {
+          "name": "allocated_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "derived": true,
+          "formula_ref": "inv_allocated_sync"
+        },
+        {
+          "name": "available_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        },
+        {
+          "name": "in_iqc_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "derived": true,
+          "formula_ref": "inv_iqc_sync"
+        },
+        {
+          "name": "quarantine_ncr_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0
+        },
+        {
+          "name": "on_order_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "derived": true,
+          "formula_ref": "inv_on_order_sync"
+        },
+        {
+          "name": "nearest_po_eta_days",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": true,
+          "derived": true,
+          "formula_ref": "inv_nearest_po_eta"
+        },
+        {
+          "name": "adu_hist_60d",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0
+        },
+        {
+          "name": "adu_forecast_30d",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0
+        },
+        {
+          "name": "avg_daily_usage",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.01,
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        },
+        {
+          "name": "daily_usage_std",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0
+        },
+        {
+          "name": "effective_lt_days",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 2,
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        },
+        {
+          "name": "safety_stock_qty",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 1,
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        },
+        {
+          "name": "safety_stock_days",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.1,
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        },
+        {
+          "name": "rop_qty",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 1,
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        },
+        {
+          "name": "max_stock_qty",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 1,
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        },
+        {
+          "name": "dos_available",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        },
+        {
+          "name": "dos_with_iqc",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        },
+        {
+          "name": "min_remaining_shelf_life_days",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": true,
+          "min": 1
+        },
+        {
+          "name": "inventory_status",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "inventory_status",
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        },
+        {
+          "name": "shortage_diagnosis",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "shortage_diagnosis",
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        },
+        {
+          "name": "inventory_value_ntd",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "derived": true,
+          "formula_ref": "inventory_water_level_and_dos"
+        }
+      ]
+    },
+    {
+      "name": "purchase_orders",
+      "owner_agent": "ops-simulator",
+      "description": "近 90 天採購單與在途交期明細（含延遲標記與到廠追蹤）",
+      "primary_key": "po_id",
+      "unique_constraints": [],
+      "target_row_count": {
+        "min": 130,
+        "target": 145,
+        "max": 160
+      },
+      "distribution_targets": {
+        "delayed_ratio": [
+          0.12,
+          0.22
+        ]
+      },
+      "columns": [
+        {
+          "name": "po_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "primary_key": true,
+          "pattern": "^PO-2026-[0-9]{4}$"
+        },
+        {
+          "name": "material_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "materials",
+            "column": "material_id"
+          }
+        },
+        {
+          "name": "supplier_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "suppliers",
+            "column": "supplier_id"
+          }
+        },
+        {
+          "name": "plant_code",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "plant_code"
+        },
+        {
+          "name": "original_eta_date",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "expected_delivery_date",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "actual_arrival_date",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "order_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.01
+        },
+        {
+          "name": "received_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0
+        },
+        {
+          "name": "open_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "derived": true
+        },
+        {
+          "name": "po_amount_ntd",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "derived": true
+        },
+        {
+          "name": "po_status",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "po_status"
+        },
+        {
+          "name": "is_delayed",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "derived": true
+        },
+        {
+          "name": "delay_days",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "derived": true
+        },
+        {
+          "name": "delay_reason",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true
+        }
+      ],
+      "table_level_checks": [
+        "If po_status IN ('ARRIVED_IN_IQC', 'CLOSED_RECEIVED') then open_qty == 0 and actual_arrival_date IS NOT NULL",
+        "If po_status IN ('OPEN', 'IN_TRANSIT', 'DELAYED', 'PARTIAL_RECEIVED') then open_qty > 0"
+      ]
+    },
+    {
+      "name": "production_work_orders",
+      "owner_agent": "ops-simulator",
+      "description": "雙廠區生產工單排程、開工死線與齊套狀態",
+      "primary_key": "wo_id",
+      "unique_constraints": [],
+      "target_row_count": {
+        "min": 48,
+        "target": 54,
+        "max": 60
+      },
+      "columns": [
+        {
+          "name": "wo_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "primary_key": true,
+          "pattern": "^WO-2026-[0-9]{3}$"
+        },
+        {
+          "name": "product_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "products",
+            "column": "product_id"
+          }
+        },
+        {
+          "name": "plant_code",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "plant_code"
+        },
+        {
+          "name": "oem_customer_group",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "oem_customer_group"
+        },
+        {
+          "name": "order_qty_pcs",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 100
+        },
+        {
+          "name": "wo_priority",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "wo_priority"
+        },
+        {
+          "name": "planned_start_date",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "planned_start_datetime",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "wo_status",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "wo_status"
+        },
+        {
+          "name": "kitting_readiness_pct",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "max": 100.0,
+          "derived": true
+        }
+      ]
+    },
+    {
+      "name": "work_order_material_needs",
+      "owner_agent": "ops-simulator",
+      "description": "工單關鍵物料需求與配賦缺口明細（驅動保留量與 IQC 斷線急迫度）",
+      "primary_key": "need_id",
+      "unique_constraints": [
+        [
+          "wo_id",
+          "material_id"
+        ]
+      ],
+      "target_row_count": {
+        "min": 280,
+        "target": 340,
+        "max": 400
+      },
+      "columns": [
+        {
+          "name": "need_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "primary_key": true,
+          "pattern": "^WOM-[0-9]{4}$"
+        },
+        {
+          "name": "wo_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "production_work_orders",
+            "column": "wo_id"
+          }
+        },
+        {
+          "name": "material_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "materials",
+            "column": "material_id"
+          }
+        },
+        {
+          "name": "required_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.01
+        },
+        {
+          "name": "allocated_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0
+        },
+        {
+          "name": "shortage_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "derived": true
+        },
+        {
+          "name": "need_date",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "table_level_checks": [
+        "allocated_qty <= required_qty",
+        "shortage_qty == round(max(0, required_qty - allocated_qty), 2) for active WOs"
+      ]
+    },
+    {
+      "name": "iqc_inspection_queue",
+      "owner_agent": "ops-simulator",
+      "description": "雙廠區集中到廠進料檢驗佇列，含 5 因子急用度公式與 FIFO vs SMART 雙軌離散事件模擬結果",
+      "primary_key": "iqc_lot_id",
+      "unique_constraints": [
+        [
+          "lot_no"
+        ]
+      ],
+      "target_row_count": {
+        "min": 80,
+        "target": 90,
+        "max": 100
+      },
+      "distribution_targets": {
+        "open_backlog_count": [
+          48,
+          60
+        ],
+        "completed_count": [
+          30,
+          42
+        ],
+        "surge_day_open_hours_min": 85.0,
+        "fifo_line_downs_min": 6,
+        "smart_line_downs_max": 1,
+        "p0p1_wait_reduction_pct_min": 70.0,
+        "day1_throughput_lift_pct_min": 30.0,
+        "watchpoint_linked_lots_min": 15
+      },
+      "columns": [
+        {
+          "name": "iqc_lot_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "primary_key": true,
+          "pattern": "^IQC-2026-[0-9]{3}$"
+        },
+        {
+          "name": "lot_no",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "unique": true
+        },
+        {
+          "name": "po_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "purchase_orders",
+            "column": "po_id"
+          }
+        },
+        {
+          "name": "material_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "materials",
+            "column": "material_id"
+          }
+        },
+        {
+          "name": "supplier_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "suppliers",
+            "column": "supplier_id"
+          }
+        },
+        {
+          "name": "plant_code",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "plant_code"
+        },
+        {
+          "name": "arrival_date",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "arrival_datetime",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "lot_qty",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.01
+        },
+        {
+          "name": "uom",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "inspection_type",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "inspection_type"
+        },
+        {
+          "name": "sample_size",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0
+        },
+        {
+          "name": "est_inspection_hours",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.25,
+          "max": 8.0
+        },
+        {
+          "name": "skip_lot_revoked_flag",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "rework_watchpoint_count",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "derived": true
+        },
+        {
+          "name": "linked_wo_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true,
+          "foreign_key": {
+            "table": "production_work_orders",
+            "column": "wo_id"
+          }
+        },
+        {
+          "name": "linked_wo_deadline_datetime",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "days_to_line_down",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "derived": true,
+          "formula_ref": "iqc_urgency_and_dual_track_sim"
+        },
+        {
+          "name": "waiting_days",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0,
+          "derived": true,
+          "formula_ref": "iqc_urgency_and_dual_track_sim"
+        },
+        {
+          "name": "aging_guard_triggered",
+          "sqlite_type": "INTEGER",
+          "json_type": "boolean",
+          "nullable": false,
+          "derived": true,
+          "description": "等待天數 >= 5 天觸發防飢餓保護旗標"
+        },
+        {
+          "name": "dispatch_rule_reason",
+          "sqlite_type": "TEXT",
+          "json_type": "string",
+          "nullable": false,
+          "derived": true,
+          "description": "智慧排檢（分級 EDD + SPT + 防飢餓）派工依據說明"
+        },
+        {
+          "name": "priority_band",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "priority_band",
+          "derived": true,
+          "formula_ref": "iqc_urgency_and_dual_track_sim"
+        },
+        {
+          "name": "queue_status",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "queue_status"
+        },
+        {
+          "name": "fifo_plant_rank",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": true,
+          "min": 1,
+          "derived": true,
+          "formula_ref": "iqc_urgency_and_dual_track_sim"
+        },
+        {
+          "name": "fifo_est_complete_datetime",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true,
+          "derived": true,
+          "formula_ref": "iqc_urgency_and_dual_track_sim"
+        },
+        {
+          "name": "fifo_wait_hours",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": true,
+          "min": 0.0,
+          "derived": true,
+          "formula_ref": "iqc_urgency_and_dual_track_sim"
+        },
+        {
+          "name": "fifo_causes_line_down",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": true,
+          "derived": true,
+          "formula_ref": "iqc_urgency_and_dual_track_sim"
+        },
+        {
+          "name": "smart_plant_rank",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": true,
+          "min": 1,
+          "derived": true,
+          "formula_ref": "iqc_urgency_and_dual_track_sim"
+        },
+        {
+          "name": "smart_est_complete_datetime",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true,
+          "derived": true,
+          "formula_ref": "iqc_urgency_and_dual_track_sim"
+        },
+        {
+          "name": "smart_wait_hours",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": true,
+          "min": 0.0,
+          "derived": true,
+          "formula_ref": "iqc_urgency_and_dual_track_sim"
+        },
+        {
+          "name": "smart_causes_line_down",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": true,
+          "derived": true,
+          "formula_ref": "iqc_urgency_and_dual_track_sim"
+        },
+        {
+          "name": "actual_completed_datetime",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "inspector_notes",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true
+        }
+      ],
+      "table_level_checks": [
+        "If queue_status IN ('WAITING', 'IN_PROGRESS') then arrival_datetime <= '2026-05-13T12:30:00+08:00' and fifo_rank IS NOT NULL and smart_rank IS NOT NULL and actual_completed_datetime IS NULL",
+        "If queue_status IN ('COMPLETED_PASS', 'COMPLETED_REJECT') then actual_completed_datetime IS NOT NULL and fifo_rank IS NULL and smart_rank IS NULL"
+      ]
+    },
+    {
+      "name": "rework_cases",
+      "owner_agent": "ops-simulator",
+      "description": "近 12 個月歷史重工 / NCR / CAPA 案例資料庫與進料/產線防呆檢核知識庫",
+      "primary_key": "case_id",
+      "unique_constraints": [
+        [
+          "ncr_no"
+        ]
+      ],
+      "target_row_count": {
+        "min": 60,
+        "target": 64,
+        "max": 72
+      },
+      "distribution_targets": {
+        "material_mastery_gap_ratio": [
+          0.62,
+          0.75
+        ],
+        "top3_failure_modes_copq_share_min": 0.65
+      },
+      "columns": [
+        {
+          "name": "case_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "primary_key": true,
+          "pattern": "^RWK-202[56]-[0-9]{3}$"
+        },
+        {
+          "name": "ncr_no",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "unique": true
+        },
+        {
+          "name": "capa_scar_no",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "occurred_date",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "plant_code",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "plant_code"
+        },
+        {
+          "name": "sterilization_method",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "sterilization_method"
+        },
+        {
+          "name": "material_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "materials",
+            "column": "material_id"
+          }
+        },
+        {
+          "name": "lot_no",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "supplier_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "suppliers",
+            "column": "supplier_id"
+          }
+        },
+        {
+          "name": "affected_product_id",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "foreign_key": {
+            "table": "products",
+            "column": "product_id"
+          }
+        },
+        {
+          "name": "detection_stage",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "detection_stage"
+        },
+        {
+          "name": "failure_mode_category",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "failure_mode_category"
+        },
+        {
+          "name": "failure_description",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "root_cause_category",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "root_cause_category"
+        },
+        {
+          "name": "is_material_mastery_gap",
+          "json_type": "boolean",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "derived": true,
+          "formula_ref": "rework_copq_and_pareto"
+        },
+        {
+          "name": "mrb_disposition",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "mrb_disposition"
+        },
+        {
+          "name": "capa_status",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false,
+          "enum_ref": "capa_status"
+        },
+        {
+          "name": "scrapped_qty",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0
+        },
+        {
+          "name": "rework_hours",
+          "json_type": "number",
+          "sqlite_type": "REAL",
+          "nullable": false,
+          "min": 0.0
+        },
+        {
+          "name": "rework_labor_and_test_cost_ntd",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0
+        },
+        {
+          "name": "scrap_cost_ntd",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0
+        },
+        {
+          "name": "total_copq_ntd",
+          "json_type": "integer",
+          "sqlite_type": "INTEGER",
+          "nullable": false,
+          "min": 0,
+          "derived": true,
+          "formula_ref": "rework_copq_and_pareto"
+        },
+        {
+          "name": "material_spec_sensitivity",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "iqc_watchpoint",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "production_watchpoint",
+          "json_type": "string",
+          "sqlite_type": "TEXT",
+          "nullable": false
+        }
+      ],
+      "table_level_checks": [
+        "reworked_qty + scrapped_qty <= affected_qty",
+        "occurred_date >= '2025-05-14' and occurred_date <= '2026-05-12'",
+        "occurred_month == occurred_date[0:7]"
+      ]
+    }
+  ],
+  "formulas": {
+    "material_risk_4d_kraljic": {
+      "theory_reference": "Kraljic (1983) Purchasing Portfolio Matrix + ISO 14971 risk prioritization",
+      "supply_vulnerability_score": "round((score_sourcing + score_leadtime) / 2.0, 1)",
+      "regulatory_quality_impact_score": "round((score_regulatory + score_quality) / 2.0, 1)",
+      "risk_score": "round(0.25 * (score_sourcing + score_leadtime + score_regulatory + score_quality), 1)",
+      "override_rule": "score_sourcing == 100 and score_regulatory == 100 -> CRITICAL",
+      "tier_thresholds": {
+        "CRITICAL": ">= 75.0",
+        "HIGH": "55.0..74.9",
+        "MEDIUM": "35.0..54.9",
+        "LOW": "< 35.0"
+      }
+    },
+    "substitutability_and_hard_gate": {
+      "hard_gates": [
+        "not is_sterilization_compatible -> BLOCKED (INCOMPATIBLE_STERILIZATION)",
+        "oem_customer_lock_blocked -> BLOCKED (OEM_CONTRACT_LOCK)",
+        "alternate_status == NON_SUBSTITUTABLE -> BLOCKED (PATENT_SINGLE_SOURCE)"
+      ],
+      "timing_rules": [
+        "AVL_APPROVED and (total_switch_days < nearest_po_eta or total_switch_days <= dos_available) -> IMMEDIATE_RESCUE",
+        "AVL_APPROVED -> CONDITIONAL_BRIDGE",
+        "NEEDS_PQ_VALIDATION and total_switch_days < nearest_po_eta -> CONDITIONAL_BRIDGE",
+        "else -> STRATEGIC_SECOND_SOURCE"
+      ]
+    },
+    "inventory_ss_rop_dual_dos": {
+      "theory_reference": "Continuous-review (Q, R) model with stochastic demand and lead time (Heizer et al.; Silver et al.)",
+      "available_qty": "max(0, on_hand_qty - allocated_qty)",
+      "avg_daily_usage": "max(0.01, round(0.4 * adu_hist_60d + 0.6 * adu_forecast_30d, 2))",
+      "effective_lt_days": "lead_time_days + std_iqc_turnaround_days",
+      "safety_stock_qty": "max(1, ceil(Z_tier * sqrt(effective_lt_days * sigma_d^2 + adu^2 * sigma_lt^2)))",
+      "z_by_tier": {
+        "CRITICAL": 2.33,
+        "HIGH": 1.96,
+        "MEDIUM": 1.65,
+        "LOW": 1.28
+      },
+      "rop_qty": "max(1, ceil(adu * effective_lt_days + safety_stock_qty))",
+      "max_stock_qty": "rop_qty + max(moq, ceil(adu * 45))",
+      "dos_available": "round(available_qty / adu, 1)",
+      "dos_with_iqc": "round((available_qty + in_iqc_qty) / adu, 1)",
+      "status_precedence": [
+        "STOCKOUT: available_qty <= 0 or dos_available <= 3.0",
+        "CRITICAL_LOW: available_qty < safety_stock_qty or dos_available < safety_stock_days",
+        "WARNING: available_qty <= rop_qty",
+        "EXCESS: available_qty > max_stock_qty or (min_remaining_shelf_life_days is not None and min_remaining_shelf_life_days < 180)",
+        "HEALTHY: otherwise"
+      ]
+    },
+    "iqc_dispatching_edd_spt": {
+      "theory_reference": "Tiered EDD (Jackson 1955) + SPT (Smith 1956) + Aging Guard vs FCFS/FIFO; ISO 2859-3 Skip-Lot",
+      "tiers": [
+        "Tier 0 (Aging Guard / P0_EMERGENCY): waiting_days >= 5.0 -> FIFO",
+        "Tier 1 (P0_EMERGENCY): days_to_line_down <= 2.0 or inventory_status == STOCKOUT -> EDD (days_to_line_down ASC), then SPT (est_inspection_hours ASC), then FIFO",
+        "Tier 2 (P1_HIGH): days_to_line_down <= 7.0 or inventory_status == CRITICAL_LOW -> EDD, then SPT, then FIFO",
+        "Tier 3 (P2_NORMAL): otherwise -> SPT (est_inspection_hours ASC), then FIFO"
+      ],
+      "skip_lot_eligibility": "avl_grade == 'A' and consecutive_accepted_lots >= 10 and scar_active_count == 0"
+    },
+    "rework_copq_pareto": {
+      "theory_reference": "Juran Cost of Poor Quality (COPQ) & Pareto 80/20 Principle; ISO 13485 Clause 8.3.4",
+      "total_copq_ntd": "rework_labor_and_test_cost_ntd + scrap_cost_ntd",
+      "material_mastery_gap_causes": [
+        "MATERIAL_PROPERTY_DRIFT",
+        "UNVERIFIED_SUB_TIER_CHANGE",
+        "IMPROPER_ALTERNATE_SWITCH",
+        "STORAGE_HANDLING_SHELF_LIFE",
+        "INCOMING_SPEC_GAP"
+      ]
+    }
+  },
+  "cross_table_invariants": [
+    {
+      "id": "INV-01",
+      "name": "inventory_levels_1to1_materials",
+      "rule": "Set of inventory_levels.material_id == Set of materials.material_id"
+    },
+    {
+      "id": "INV-02",
+      "name": "allocated_qty_exact_sync",
+      "rule": "For every material_id, inventory_levels.allocated_qty == SUM(work_order_material_needs.allocated_qty WHERE parent WO.wo_status IN ('RELEASED', 'IN_PROGRESS', 'MATERIAL_SHORTAGE'))"
+    },
+    {
+      "id": "INV-03",
+      "name": "in_iqc_qty_exact_sync",
+      "rule": "For every material_id, inventory_levels.in_iqc_qty == SUM(iqc_inspection_queue.lot_qty WHERE queue_status IN ('WAITING', 'IN_PROGRESS'))"
+    },
+    {
+      "id": "INV-04",
+      "name": "on_order_qty_exact_sync",
+      "rule": "For every material_id, inventory_levels.on_order_qty == SUM(purchase_orders.open_qty WHERE po_status IN ('OPEN', 'IN_TRANSIT', 'DELAYED', 'PARTIAL_RECEIVED'))"
+    },
+    {
+      "id": "INV-06",
+      "name": "rework_count_and_watchpoint_sync",
+      "rule": "For every material_id, materials.rework_case_count_12m == COUNT(rework_cases WHERE material_id == m and occurred_date >= '2025-05-14'), and iqc_inspection_queue.rework_watchpoint_count == materials.rework_case_count_12m"
+    },
+    {
+      "id": "INV-07",
+      "name": "bom_hierarchy_and_where_used",
+      "rule": "Level-1 BOM links PRODUCT -> L1 material; Level-2 BOM links L1 material -> L2 material; materials.affected_sku_count equals distinct product_id reachable upward via bom_items"
+    },
+    {
+      "id": "INV-08",
+      "name": "bom_dual_sterilization_purity",
+      "rule": "No STERILE_R product BOM tree references a STERILE_EO_ONLY material, and no STERILE_EO product BOM tree references a STERILE_R_ONLY material"
+    }
+  ],
+  "deliverables": {
+    "normalized_csv_dir": "data/csv",
+    "csv_encoding": "utf-8-sig",
+    "normalized_json_dir": "data/json",
+    "sqlite_db_path": "data/dalong_materials.db",
+    "excel_workbook_path": "data/dalong_materials_database.xlsx",
+    "frontend_bundle_path": "data/dashboard_bundle.json",
+    "frontend_types_path": "data/dashboard_types.ts"
+  },
+  "frontend_bundle_contract": {
+    "target_file": "data/dashboard_bundle.json",
+    "typescript_types_file": "data/dashboard_types.ts",
+    "top_level_sections": {
+      "meta": {
+        "required_fields": [
+          "schema_version",
+          "company_name_zh",
+          "company_name_en",
+          "is_simulated_data",
+          "simulation_notice_zh",
+          "snapshot_date",
+          "snapshot_datetime",
+          "plant_iqc_capacity_hours",
+          "filters"
+        ]
+      },
+      "executive_summary": {
+        "scoped_keys": [
+          "ALL",
+          "TU_CHENG",
+          "CHIAYI_MACHOUHOU"
+        ]
+      },
+      "inventory_view": {
+        "required_fields": [
+          "risk_status_matrix",
+          "actionable_shortages"
+        ]
+      },
+      "risk_and_alternates_view": {
+        "required_fields": [
+          "scatter_points",
+          "substitutability_heatmap",
+          "alternates_by_material"
+        ]
+      },
+      "iqc_triage_view": {
+        "required_fields": [
+          "daily_load_14d",
+          "fifo_vs_smart_summary",
+          "top_urgent_comparison",
+          "queue_items"
+        ]
+      },
+      "rework_analytics_view": {
+        "required_fields": [
+          "pareto_by_failure_mode",
+          "pareto_by_root_cause",
+          "supplier_scorecards",
+          "cases"
+        ]
+      },
+      "material_360_index": {
+        "keyed_by": "material_id",
+        "required_fields_per_material": [
+          "material",
+          "supplier_name",
+          "risk_4d_breakdown",
+          "where_used_products",
+          "parent_components",
+          "child_raw_materials",
+          "inventory",
+          "open_pos",
+          "active_iqc_lots",
+          "alternates",
+          "rework_history",
+          "filter_tags"
+        ]
+      }
+    },
+    "required_ts_exports": [
+      "PlantCode",
+      "MaterialPlantScope",
+      "SterilizationMethod",
+      "SterilizationCompatibility",
+      "OemCustomerGroup",
+      "MaterialCategory",
+      "RiskTier",
+      "SubstitutabilityStatus",
+      "SwitchFeasibility",
+      "BlockReason",
+      "InspectionType",
+      "PriorityBand",
+      "InventoryStatus",
+      "ShortageDiagnosis",
+      "FailureModeCategory",
+      "RootCauseCategory",
+      "QueueStatus",
+      "FilterOption",
+      "DashboardMeta",
+      "ExecutiveKpiSet",
+      "RiskStatusBarPoint",
+      "ActionableShortageRow",
+      "RiskMatrixPoint",
+      "SubstitutabilityHeatmapCell",
+      "EnrichedAlternateRow",
+      "DailyIqcLoadPoint",
+      "FifoVsSmartSummary",
+      "UrgentLotComparisonPoint",
+      "WatchpointSummary",
+      "EnrichedIqcQueueRow",
+      "ParetoPoint",
+      "SupplierScorecardPoint",
+      "EnrichedReworkCaseRow",
+      "RiskFactorItem",
+      "BomWhereUsedItem",
+      "Material360Record",
+      "GlobalFilterState",
+      "DashboardBundle"
+    ]
+  }
+}

@@ -33,7 +33,6 @@ export function IqcTriageTab({
     null,
   );
 
-  // GAP-08: Reset local visual cross-filters when global reset triggers
   useEffect(() => {
     setSelectedArrivalDate(null);
     setChartSelectedLotId(null);
@@ -57,7 +56,6 @@ export function IqcTriageTab({
     return map;
   }, [bundle.iqc_triage_view.queue_items]);
 
-  // Base filtered lots (matching global slicers)
   const baseQueueRows = useMemo(() => {
     return bundle.iqc_triage_view.queue_items.filter((lot) =>
       matchesGlobalFilters(lot, filters, {
@@ -66,7 +64,6 @@ export function IqcTriageTab({
     );
   }, [bundle.iqc_triage_view.queue_items, bundle.material_360_index, filters]);
 
-  // Cross-filtered lots (date bar or urgent lot click)
   const effectiveQueueRows = useMemo(() => {
     return baseQueueRows.filter((lot) => {
       if (selectedArrivalDate && lot.arrival_date !== selectedArrivalDate) {
@@ -81,7 +78,6 @@ export function IqcTriageTab({
 
   const hasVisualCross = Boolean(selectedArrivalDate || chartSelectedLotId);
 
-  // GAP-05: Live recomputation for KPIs, 14-day load, and Top Urgent Comparison
   const baseAnalytics = useMemo(
     () =>
       computeIqcLiveAnalytics(
@@ -130,7 +126,7 @@ export function IqcTriageTab({
     if (chartSelectedLotId) {
       const lot = queueByLotId[chartSelectedLotId];
       arr.push(
-        `急料鎖定：${chartSelectedLotId}${lot ? ` (${lot.material_code})` : ''}`,
+        `檢驗批次：${chartSelectedLotId}${lot ? ` (${lot.material_code})` : ''}`,
       );
     }
     return arr;
@@ -142,88 +138,52 @@ export function IqcTriageTab({
   };
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       <CrossFilterStrip labels={crossLabels} onClear={clearCross} />
 
-      {/* Row 1: 4 Crisp Enterprise KPI Cards */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-2">
+      {/* Row 1: 4 Clean KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
         <KpiStatCard
-          label="IQC 未結案塞車批次"
+          label="未結案待檢批數與負荷"
           value={summary.open_lot_count}
           unit="批"
-          accent="crimson"
+          accent={summary.load_ratio_pct >= 150 ? 'crimson' : 'blue'}
           trendBadge={`負荷 ${formatPct(summary.load_ratio_pct)}`}
           sublabel={`積壓 ${formatHours(summary.total_backlog_hours)} / 日產能 ${formatHours(summary.daily_capacity_hours)}`}
-          footer={
-            <div className="flex justify-between font-mono tabular-nums">
-              <span className="font-sans text-[#6B7280]">防飢餓最長 SLA</span>
-              <span className="font-bold text-[#1F2937]">
-                {formatDays(summary.smart_max_wait_days)}
-              </span>
-            </div>
-          }
         />
 
         <KpiStatCard
-          label="P0 緊急斷線搶檢"
-          value={summary.p0_emergency_lot_count}
-          unit="批"
-          accent="amber"
-          trendBadge={`首日 ${summary.fifo_day1_released_lots} → ${summary.smart_day1_released_lots} 批`}
-          sublabel={`首日吞吐提升 ${formatPct(summary.day1_throughput_lift_pct, 1, true)}`}
-          footer={
-            <div className="flex justify-between font-mono tabular-nums">
-              <span className="font-sans text-[#6B7280]">檢驗人力配置</span>
-              <span className="font-semibold text-[#374151]">
-                {plantScope === 'TU_CHENG'
-                  ? '土城 3 人 · 22.5h'
-                  : plantScope === 'CHIAYI_MACHOUHOU'
-                    ? '嘉義 1 人 · 7.5h'
-                    : '土城 3 + 嘉義 1 · 30h'}
-              </span>
-            </div>
-          }
-        />
-
-        <KpiStatCard
-          label="SMART 防斷線模擬成效"
+          label="模擬斷線工單數（FIFO → 智慧）"
           value={`${summary.fifo_line_downs} → ${summary.smart_line_downs}`}
           unit="工單"
           accent="teal"
-          trendBadge={`清零 ${summary.line_downs_prevented} 筆`}
-          sublabel="FIFO 原斷線工單透過急用度排檢全數保住"
-          footer={
-            <div className="flex justify-between">
-              <span className="text-[#6B7280]">目前佇列模式</span>
-              <span className="font-mono font-bold text-[#118DFF]">
-                {scheduleMode === 'SMART' ? 'SMART 智慧排檢' : '原始 FIFO'}
-              </span>
-            </div>
-          }
+          trendBadge={`避免 ${summary.line_downs_prevented} 筆`}
+          sublabel={`P0 緊急批 ${summary.p0_emergency_lot_count} 批 · 點擊切換佇列模式`}
           onClick={() =>
             setScheduleMode((m) => (m === 'SMART' ? 'FIFO' : 'SMART'))
           }
         />
 
         <KpiStatCard
-          label="P0 / P1 急料平均等待縮減"
+          label="P0/P1 急料平均等待縮減"
           value={`-${summary.p0p1_wait_reduction_pct.toFixed(1)}%`}
           accent="blue"
           trendBadge={`省 ${formatHours(waitSavedHours)}`}
-          sublabel={`FIFO ${formatHours(summary.fifo_p0p1_avg_wait_hours)} → SMART ${formatHours(summary.smart_p0p1_avg_wait_hours)}`}
-          footer={
-            <div className="flex justify-between font-mono tabular-nums">
-              <span className="font-sans text-[#6B7280]">模擬基準 T₀</span>
-              <span className="font-semibold text-[#374151]">
-                2026-05-13 13:00
-              </span>
-            </div>
-          }
+          sublabel={`FIFO ${formatHours(summary.fifo_p0p1_avg_wait_hours)} → 智慧 ${formatHours(summary.smart_p0p1_avg_wait_hours)}`}
+        />
+
+        <KpiStatCard
+          label="首日放行批數 / 最長等待"
+          value={`${summary.fifo_day1_released_lots} → ${summary.smart_day1_released_lots}`}
+          unit="批"
+          accent="slate"
+          trendBadge={formatPct(summary.day1_throughput_lift_pct, 0, true)}
+          sublabel={`智慧最長等待 ${formatDays(summary.smart_max_wait_days)}（含老化保護）`}
         />
       </div>
 
-      {/* Row 2: 14-Day IQC Load Bar Chart (7 cols) + FIFO vs SMART Top Urgent Bar Chart (5 cols) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-2 items-stretch">
+      {/* Row 2: 14-Day Load Chart + FIFO vs SMART Comparison */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3 items-stretch">
         <div className="xl:col-span-7 flex flex-col">
           <DailyIqcLoadChart
             data={baseAnalytics.dailyLoad}
@@ -247,7 +207,7 @@ export function IqcTriageTab({
         </div>
       </div>
 
-      {/* Row 3: Interactive Dual-Track Priority Queue Table */}
+      {/* Row 3: Interactive Queue Table */}
       <IqcQueueTable
         rows={effectiveQueueRows}
         totalUnfilteredOpenCount={plantScopedTotals.openCount}
@@ -263,7 +223,6 @@ export function IqcTriageTab({
         onResetGlobalFilters={onResetFilters}
       />
 
-      {/* Watchpoint Modal */}
       <WatchpointModal
         lot={activeWatchpointLot}
         onClose={() => setActiveWatchpointLot(null)}

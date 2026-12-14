@@ -9,21 +9,6 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
 import type { DashboardBundle } from '../../types/dashboard';
 import type { DashboardTabKey, NavigateTabOptions } from '../../types/viewProps';
 import {
@@ -35,16 +20,13 @@ import {
   INSPECTION_TYPE_META,
   MODULE_CODE_META,
   OEM_META,
-  PATIENT_CONTACT_META,
   PO_STATUS_META,
-  PROCUREMENT_TYPE_META,
   QUEUE_STATUS_META,
   REGULATORY_IMPACT_META,
   ROOT_CAUSE_META,
   formatCompactNtd,
   formatCountryZh,
   formatDateTime,
-  formatDays,
   formatHours,
   formatNtd,
   formatNumber,
@@ -78,9 +60,6 @@ export function Material360Drawer({
   onNavigateTab,
 }: Material360DrawerProps) {
   const record = materialId ? bundle.material_360_index[materialId] : null;
-  const history60d = materialId
-    ? bundle.inventory_view.history_60d_by_material[materialId] ?? null
-    : null;
 
   useEffect(() => {
     if (!materialId) return;
@@ -101,7 +80,7 @@ export function Material360Drawer({
   const {
     material,
     supplier_name,
-    radar_5d_data,
+    risk_4d_breakdown,
     where_used_products,
     parent_components,
     child_raw_materials,
@@ -112,149 +91,79 @@ export function Material360Drawer({
     rework_history,
   } = record;
 
-  const totalEffectiveLt =
-    material.lead_time_days + material.std_iqc_turnaround_days;
-
-  const radarShortLabels: Record<string, string> = {
-    sourcing: '供應集中',
-    regulatory: '法規滅菌',
-    leadtime: '交期 OTD',
-    quality: '品質重工',
-    volatility: '價格波動',
-  };
-  const radarDisplayData = radar_5d_data.map((pt) => ({
-    ...pt,
-    short_label: radarShortLabels[pt.axis] ?? pt.label_zh,
-  }));
-
-  const historySeriesMax = history60d
-    ? history60d.reduce((acc, pt) => Math.max(acc, pt.available_qty), 0)
-    : 0;
-  const historyYMax = Math.ceil(
-    Math.max(
-      historySeriesMax,
-      inventory.safety_stock_qty,
-      inventory.rop_qty,
-      1,
-    ) * 1.12,
-  );
-
-  const toleranceHighlights: string[] = [];
-  if (material.critical_spec_tolerance.includes('2.38')) {
-    toleranceHighlights.push('公差 2.38 ±0.02 mm');
-  }
-  if (material.critical_spec_tolerance.includes('3.15')) {
-    toleranceHighlights.push('套管外徑 3.15 ±0.1 mm');
-  }
-  if (/5\.?55?\s*kVp|5550\s*Vp/i.test(material.critical_spec_tolerance)) {
-    toleranceHighlights.push('IEC 60601-2-2 高頻耐壓');
-  }
-
-  const maxBarRef = Math.max(
-    inventory.max_stock_qty,
-    inventory.available_qty + inventory.in_iqc_qty,
-    inventory.rop_qty * 1.15,
-    1,
-  );
-  const availPct = Math.min(100, (inventory.available_qty / maxBarRef) * 100);
-  const iqcPct = Math.min(
-    100 - availPct,
-    (inventory.in_iqc_qty / maxBarRef) * 100,
-  );
-  const ssMarkerPct = Math.min(
-    98,
-    (inventory.safety_stock_qty / maxBarRef) * 100,
-  );
-  const ropMarkerPct = Math.min(98, (inventory.rop_qty / maxBarRef) * 100);
-
   const isNearExpiry =
     inventory.min_remaining_shelf_life_days != null &&
     inventory.min_remaining_shelf_life_days < 180;
-  const mrbValueNtd = Math.round(
-    inventory.quarantine_ncr_qty * material.unit_cost_ntd,
-  );
 
   return (
     <div
       className="fixed inset-0 z-50 flex justify-end"
       role="dialog"
       aria-modal="true"
-      aria-label={`物料 360° 全景詳情：${material.material_code}`}
+      aria-label={`物料明細檔案：${material.material_code}`}
     >
-      <div
-        className="fixed inset-0 bg-[#111827]/50"
-        onClick={onClose}
-      />
+      <div className="fixed inset-0 bg-[#0F172A]/45" onClick={onClose} />
 
-      <aside className="relative z-10 w-full max-w-2xl bg-[#EAEAEA] h-full shadow-drawer border-l border-[#9CA3AF] flex flex-col animate-drawer-in">
-        {/* Top Dark Service Bar */}
-        <div className="bg-[#1F2937] text-[#F9FAFB] px-4 py-2.5 border-b border-[#111827] flex items-center justify-between gap-3 shrink-0">
+      <aside className="relative z-10 w-full max-w-2xl bg-[#F1F5F9] h-full shadow-2xl border-l border-[#94A3B8] flex flex-col animate-drawer-in">
+        {/* Top Bar */}
+        <div className="bg-[#1E293B] text-[#F8FAFC] px-4 py-2.5 border-b border-[#0F172A] flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="rounded-[2px] bg-[#118DFF] px-1.5 py-0.5 text-[10.5px] font-mono font-bold text-white shrink-0">
+            <span className="rounded-[2px] bg-[#2563EB] px-1.5 py-0.5 text-[10.5px] font-mono font-bold text-white shrink-0">
               {material.material_id}
             </span>
-            <span className="font-mono text-[12.5px] font-bold truncate">
+            <span className="font-mono text-[13px] font-bold truncate">
               {material.material_code}
             </span>
-            <span className="text-[11px] text-[#9CA3AF] hidden sm:inline">
-              物料 360° 全景分析檔案
+            <span className="text-[11px] text-[#94A3B8] hidden sm:inline">
+              物料明細檔案
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="關閉物料 360° 抽屜"
-            className="rounded-[2px] p-1 text-[#9CA3AF] hover:text-white hover:bg-[#374151] shrink-0"
+            aria-label="關閉物料明細"
+            className="rounded-[2px] p-1 text-[#94A3B8] hover:text-white hover:bg-[#334155] shrink-0"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Sticky White Header Summary */}
-        <div className="bg-white border-b border-[#D1D5DB] px-4 py-3 shrink-0 space-y-2">
+        <div className="bg-white border-b border-[#CBD5E1] px-4 py-3 shrink-0 space-y-2">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="rounded-[2px] bg-[#F3F4F6] border border-[#D1D5DB] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#374151]">
+            <span className="rounded-[2px] bg-[#F1F5F9] border border-[#CBD5E1] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#334155]">
               BOM 第 {material.bom_level} 階
             </span>
             <RiskBadge tier={material.risk_tier} compact />
             <StatusBadge status={inventory.inventory_status} compact />
             <PlantBadge plant={inventory.warehouse_plant_code} compact />
-            <SterilizationBadge value={material.sterilization_compatibility} compact />
+            <SterilizationBadge
+              value={material.sterilization_compatibility}
+              compact
+            />
             {isNearExpiry && (
               <span className="rounded-[2px] bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] px-1.5 py-0.5 text-[10.5px] font-bold font-mono">
-                近效期 {inventory.min_remaining_shelf_life_days}d (FEFO)
+                餘效 {inventory.min_remaining_shelf_life_days}d (FEFO)
               </span>
             )}
           </div>
 
           <div>
-            <h2 className="text-[14.5px] font-bold text-[#1F2937] leading-snug">
+            <h2 className="text-[14.5px] font-bold text-[#0F172A] leading-snug">
               {material.material_name}
             </h2>
-            <p className="text-[11px] text-[#6B7280] mt-0.5">
-              {material.material_name_en} ｜ 主供應商：
-              <strong className="text-[#1F2937]">{supplier_name}</strong> ｜{' '}
-              {CATEGORY_META[material.material_category].label}
+            <p className="text-[11.5px] text-[#64748B] mt-0.5">
+              主供應商：<strong className="text-[#0F172A]">{supplier_name}</strong>{' '}
+              ｜ {CATEGORY_META[material.material_category].label}
             </p>
           </div>
 
-          {/* Compliance & Tolerance Chips */}
-          <div className="flex items-center gap-1 flex-wrap">
-            {toleranceHighlights.map((hl) => (
-              <span
-                key={hl}
-                className="rounded-[2px] bg-[#1F2937] text-white px-1.5 py-0.5 text-[10.5px] font-mono font-bold"
-              >
-                {hl}
-              </span>
-            ))}
+          {/* Compliance Chips */}
+          <div className="flex items-center gap-1.5 flex-wrap">
             {material.oem_customer_lock && (
               <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] px-1.5 py-0.5 text-[10.5px] font-bold">
                 <Lock className="h-3 w-3" />
-                OEM 鎖定
-                {material.oem_locked_customer
-                  ? ` (${OEM_META[material.oem_locked_customer].shortLabel})`
-                  : ''}
+                OEM 合約鎖定
               </span>
             )}
             {material.is_single_source && (
@@ -266,193 +175,218 @@ export function Material360Drawer({
             {material.cmr_cobalt_nickel_flag && (
               <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] px-1.5 py-0.5 text-[10.5px] font-bold">
                 <ShieldAlert className="h-3 w-3" />
-                Co/Ni CMR 管制 (EU MDR)
+                Co/Ni CMR (EU MDR)
               </span>
             )}
             {material.pfas_regulated_flag && (
-              <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] px-1.5 py-0.5 text-[10.5px] font-bold">
-                PFAS 法規預警
-              </span>
-            )}
-            {material.latex_free_certified && (
-              <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#D1FAE5] border border-[#A7F3D0] text-[#065F46] px-1.5 py-0.5 text-[10.5px] font-semibold">
-                <CheckCircle2 className="h-3 w-3" />
-                Latex-Free
+              <span className="rounded-[2px] bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] px-1.5 py-0.5 text-[10.5px] font-bold">
+                PFAS 管制預警
               </span>
             )}
             {material.iso10993_required && (
               <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#DBEAFE] border border-[#93C5FD] text-[#1E40AF] px-1.5 py-0.5 text-[10.5px] font-semibold">
                 <ShieldCheck className="h-3 w-3" />
-                ISO 10993
+                ISO 10993 生物相容性
               </span>
             )}
           </div>
 
-          <div className="rounded-[2px] bg-[#F9FAFB] border border-[#E5E7EB] px-2.5 py-1.5 text-[11px] text-[#374151] leading-relaxed">
-            <strong className="text-[#1F2937] mr-1">關鍵規格 CTQ：</strong>
+          <div className="rounded-[2px] bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1.5 text-[11.5px] text-[#334155] leading-relaxed">
+            <strong className="text-[#0F172A] mr-1">關鍵規格 (CTQ)：</strong>
             {sanitizeDisplayText(material.critical_spec_tolerance)}
           </div>
         </div>
 
-        {/* Scrollable Enterprise Report Canvas */}
-        <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
-          {/* 1. 4-Card Telemetry Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div className="bg-white rounded-[2px] border border-[#D1D5DB] border-t-[3px] border-t-[#118DFF] p-2.5">
-              <div className="text-[10.5px] font-semibold text-[#6B7280]">
-                可用 / 含待檢 DOS
-              </div>
-              <div className="mt-0.5 font-mono text-[16px] font-bold tabular-nums">
-                <span
-                  className={
-                    inventory.dos_available <= 3
-                      ? 'text-[#C83232]'
-                      : inventory.dos_available < inventory.safety_stock_days
-                        ? 'text-[#D97706]'
-                        : 'text-[#1F2937]'
-                  }
-                >
-                  {formatNumber(inventory.dos_available, 1)}d
-                </span>
-                <span className="text-[11px] text-[#0D9488] ml-1">
-                  ({formatNumber(inventory.dos_with_iqc, 1)}d)
-                </span>
-              </div>
-              <div className="text-[10px] text-[#6B7280] font-mono">
-                安全基準 {formatNumber(inventory.safety_stock_days, 1)}d
-              </div>
+        {/* Scrollable Content */}
+        <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
+          {/* 1. Inventory Accounting (ISO 13485 Segregated) */}
+          <div className="bg-white rounded-[2px] border border-[#CBD5E1] p-3 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E2E8F0]">
+              <h3 className="text-[12.5px] font-bold text-[#0F172A]">
+                庫存隔離帳務與安全水位 ({material.uom})
+              </h3>
+              <ShortageDiagnosisBadge
+                diagnosis={inventory.shortage_diagnosis}
+                compact
+              />
             </div>
 
-            <div className="bg-white rounded-[2px] border border-[#D1D5DB] border-t-[3px] border-t-[#12239E] p-2.5">
-              <div className="text-[10.5px] font-semibold text-[#6B7280]">
-                年採購規模 / 單價
-              </div>
-              <div className="mt-0.5 font-mono text-[15px] font-bold text-[#1F2937] tabular-nums">
-                {formatCompactNtd(material.annual_spend_ntd).replace('NT$ ', '')}
-              </div>
-              <div className="text-[10px] text-[#6B7280] font-mono">
-                NT$ {formatNumber(material.unit_cost_ntd, 2)}/{material.uom}
-              </div>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              <MetricMini
+                label="現有良品"
+                value={formatNumber(inventory.on_hand_qty)}
+              />
+              <MetricMini
+                label="工單保留"
+                value={formatNumber(inventory.allocated_qty)}
+              />
+              <MetricMini
+                label="即時可用"
+                value={formatNumber(inventory.available_qty)}
+                tone="blue"
+              />
+              <MetricMini
+                label="待檢 In-IQC"
+                value={formatNumber(inventory.in_iqc_qty)}
+                tone={inventory.in_iqc_qty > 0 ? 'teal' : undefined}
+              />
+              <MetricMini
+                label="MRB 隔離"
+                value={formatNumber(inventory.quarantine_ncr_qty)}
+                tone={inventory.quarantine_ncr_qty > 0 ? 'crimson' : undefined}
+              />
+              <MetricMini
+                label="在途 PO"
+                value={formatNumber(inventory.on_order_qty)}
+              />
             </div>
 
-            <div className="bg-white rounded-[2px] border border-[#D1D5DB] border-t-[3px] border-t-[#475569] p-2.5">
-              <div className="text-[10.5px] font-semibold text-[#6B7280]">
-                有效交期 / MOQ
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px] font-mono tabular-nums">
+              <div className="rounded-[2px] bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-1.5">
+                <div className="font-sans text-[10px] text-[#64748B]">
+                  可用 / 含待檢 DOS
+                </div>
+                <div className="font-bold mt-0.5">
+                  <span
+                    className={
+                      inventory.dos_available <= 3
+                        ? 'text-[#B91C1C]'
+                        : inventory.dos_available < inventory.safety_stock_days
+                          ? 'text-[#B45309]'
+                          : 'text-[#0F172A]'
+                    }
+                  >
+                    {inventory.dos_available.toFixed(1)}d
+                  </span>{' '}
+                  /{' '}
+                  <span className="text-[#0F766E]">
+                    {inventory.dos_with_iqc.toFixed(1)}d
+                  </span>
+                </div>
               </div>
-              <div className="mt-0.5 font-mono text-[16px] font-bold text-[#1F2937] tabular-nums">
-                {totalEffectiveLt} 天
+              <div className="rounded-[2px] bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-1.5">
+                <div className="font-sans text-[10px] text-[#64748B]">
+                  安全庫存 SS / 天數
+                </div>
+                <div className="font-bold text-[#0F172A] mt-0.5">
+                  {formatNumber(inventory.safety_stock_qty)} ({inventory.safety_stock_days.toFixed(1)}d)
+                </div>
               </div>
-              <div className="text-[10px] text-[#6B7280] font-mono">
-                採{material.lead_time_days}+檢{material.std_iqc_turnaround_days} · MOQ{' '}
-                {formatNumber(material.moq)}
+              <div className="rounded-[2px] bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-1.5">
+                <div className="font-sans text-[10px] text-[#64748B]">
+                  再訂購點 ROP
+                </div>
+                <div className="font-bold text-[#0F172A] mt-0.5">
+                  {formatNumber(inventory.rop_qty)}
+                </div>
               </div>
-            </div>
-
-            <div className="bg-white rounded-[2px] border border-[#D1D5DB] border-t-[3px] border-t-[#D97706] p-2.5">
-              <div className="text-[10.5px] font-semibold text-[#6B7280]">
-                12M 品質 DPPM
-              </div>
-              <div
-                className={`mt-0.5 font-mono text-[16px] font-bold tabular-nums ${
-                  material.dppm_12m >= 1000
-                    ? 'text-[#C83232]'
-                    : material.dppm_12m >= 500
-                      ? 'text-[#D97706]'
-                      : 'text-[#0D9488]'
-                }`}
-              >
-                {formatNumber(material.dppm_12m)}
-              </div>
-              <div className="text-[10px] text-[#6B7280] font-mono">
-                重工 {material.rework_case_count_12m} 案 · 價波{' '}
-                {formatPct(material.price_volatility_12m_pct, 1)}
+              <div className="rounded-[2px] bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-1.5">
+                <div className="font-sans text-[10px] text-[#64748B]">
+                  日均耗用 ADU / 在庫值
+                </div>
+                <div className="font-bold text-[#0F172A] mt-0.5">
+                  {formatNumber(inventory.avg_daily_usage, 1)} ·{' '}
+                  {formatCompactNtd(inventory.inventory_value_ntd).replace(
+                    'NT$ ',
+                    '',
+                  )}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* 2. 5-Axis Risk Radar + Spec Parameters */}
-          <div className="bg-white rounded-[2px] border border-[#D1D5DB] p-3">
-            <div className="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-[#E5E7EB]">
-              <h3 className="text-[12.5px] font-bold text-[#1F2937]">
-                5 維風險評估雷達與採購檢驗參數
+          {/* 2. Transparent 4D Kraljic Risk Breakdown + Key Specs */}
+          <div className="bg-white rounded-[2px] border border-[#CBD5E1] p-3 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E2E8F0]">
+              <h3 className="text-[12.5px] font-bold text-[#0F172A]">
+                四維 Kraljic 風險評分拆解與採購參數
               </h3>
               <div className="flex items-center gap-1.5">
                 {material.risk_tier_override_flag && (
                   <span className="rounded-[2px] bg-[#FEE2E2] text-[#991B1B] px-1.5 py-0.5 text-[10px] font-bold">
-                    單源+法規強制 Tier A
+                    單源＋高法規強制 Tier A
                   </span>
                 )}
-                <span className="rounded-[2px] bg-[#1F2937] text-white px-2 py-0.5 text-[11px] font-mono font-bold tabular-nums">
-                  總分 {formatNumber(material.risk_score, 1)}
+                <span className="rounded-[2px] bg-[#1E293B] text-white px-2 py-0.5 text-[11px] font-mono font-bold tabular-nums">
+                  總分 {material.risk_score.toFixed(1)}
                 </span>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
-              <div className="h-[210px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <RadarChart
-                    cx="50%"
-                    cy="50%"
-                    outerRadius="64%"
-                    margin={{ top: 10, right: 26, bottom: 10, left: 26 }}
-                    data={radarDisplayData}
-                  >
-                    <PolarGrid stroke="#D1D5DB" />
-                    <PolarAngleAxis
-                      dataKey="short_label"
-                      tick={{ fontSize: 10.5, fill: '#374151', fontWeight: 600 }}
-                    />
-                    <PolarRadiusAxis
-                      angle={90}
-                      domain={[0, 100]}
-                      tick={{ fontSize: 9.5, fill: '#6B7280' }}
-                      tickCount={5}
-                    />
-                    <Radar
-                      name="風險評分"
-                      dataKey="score"
-                      stroke="#118DFF"
-                      strokeWidth={2}
-                      fill="#118DFF"
-                      fillOpacity={0.22}
-                    />
-                    <Tooltip
-                      labelFormatter={(_label, payload) => {
-                        const row = payload?.[0]?.payload as
-                          | { label_zh?: string }
-                          | undefined;
-                        return row?.label_zh ?? String(_label);
-                      }}
-                      formatter={(val: number) => [`${val} / 100`, '維度分數']}
-                      contentStyle={{
-                        borderRadius: '2px',
-                        border: '1px solid #374151',
-                        backgroundColor: '#1F2937',
-                        color: '#F9FAFB',
-                        fontSize: '11.5px',
-                      }}
-                    />
-                  </RadarChart>
-                </ResponsiveContainer>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {/* Transparent 4-Factor Table */}
+              <div>
+                <table className="w-full border-collapse text-[11.5px]">
+                  <thead>
+                    <tr className="bg-[#F8FAFC]">
+                      <th className="px-2 py-1 border border-[#E2E8F0] text-left text-[#475569]">
+                        構面
+                      </th>
+                      <th className="px-2 py-1 border border-[#E2E8F0] text-center text-[#475569]">
+                        軸向
+                      </th>
+                      <th className="px-2 py-1 border border-[#E2E8F0] text-right text-[#475569]">
+                        權重
+                      </th>
+                      <th className="px-2 py-1 border border-[#E2E8F0] text-right text-[#475569]">
+                        分數
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {risk_4d_breakdown.map((item) => (
+                      <tr key={item.key}>
+                        <td className="px-2 py-1.5 border border-[#E2E8F0] font-medium text-[#0F172A]">
+                          {item.label_zh}
+                        </td>
+                        <td className="px-2 py-1.5 border border-[#E2E8F0] text-center font-mono text-[#475569]">
+                          {item.axis} 軸
+                        </td>
+                        <td className="px-2 py-1.5 border border-[#E2E8F0] text-right font-mono text-[#64748B]">
+                          {item.weight_pct}%
+                        </td>
+                        <td className="px-2 py-1.5 border border-[#E2E8F0] text-right font-mono font-bold text-[#0F172A]">
+                          {item.score}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr className="bg-[#F8FAFC] font-mono text-[11px]">
+                      <td
+                        colSpan={4}
+                        className="px-2 py-1.5 border border-[#E2E8F0] text-[#334155]"
+                      >
+                        X 供應 {material.supply_vulnerability_score.toFixed(1)} ·
+                        Y 法規品質{' '}
+                        {material.regulatory_quality_impact_score.toFixed(1)} ·
+                        平均總分 {material.risk_score.toFixed(1)}
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
               </div>
 
-              <div className="space-y-1.5 text-[11.5px]">
+              {/* Core Procurement & IQC Parameters */}
+              <div className="space-y-1 text-[11.5px]">
                 <SpecRow
-                  label="採購 / 製造模式"
-                  value={PROCUREMENT_TYPE_META[material.procurement_type].label}
+                  label="單價 / MOQ"
+                  value={`NT$ ${formatNumber(material.unit_cost_ntd, 2)} / ${formatNumber(material.moq)} ${material.uom}`}
                 />
                 <SpecRow
-                  label="人體接觸等級"
-                  value={PATIENT_CONTACT_META[material.patient_contact_level].label}
+                  label="有效交期 (採購＋檢驗)"
+                  value={`${inventory.effective_lt_days} 天（${material.lead_time_days}＋${material.std_iqc_turnaround_days}）`}
                 />
                 <SpecRow
                   label="標準檢驗模式"
-                  value={`${INSPECTION_TYPE_META[material.std_inspection_type].shortLabel} (${formatHours(material.std_inspection_hours)})`}
+                  value={`${INSPECTION_TYPE_META[material.std_inspection_type].shortLabel}（${formatHours(material.std_inspection_hours)}）`}
                 />
-                <SpecRow label="AQL 抽樣標準" value={material.std_aql_level} />
                 <SpecRow
-                  label="可替代就緒度"
+                  label="12M 品質 DPPM / 重工"
+                  value={`${formatNumber(material.dppm_12m)} DPPM · ${material.rework_case_count_12m} 案`}
+                />
+                <SpecRow
+                  label="替代就緒度"
                   value={
                     <SubstitutabilityBadge
                       status={material.substitutability_status}
@@ -461,7 +395,7 @@ export function Material360Drawer({
                   }
                 />
                 <SpecRow
-                  label="儲運保存期限"
+                  label="保存期限"
                   value={
                     material.shelf_life_months
                       ? `${material.shelf_life_months} 個月${
@@ -476,215 +410,14 @@ export function Material360Drawer({
             </div>
           </div>
 
-          {/* 3. Inventory Water-Level + GAP-07 MRB Hold & Net Balance + 60-Day Mini Trend */}
-          <div className="bg-white rounded-[2px] border border-[#D1D5DB] p-3 space-y-2.5">
-            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E5E7EB]">
-              <h3 className="text-[12.5px] font-bold text-[#1F2937]">
-                即時庫存帳務隔離與近 60 日水位軌跡
-              </h3>
-              <ShortageDiagnosisBadge
-                diagnosis={inventory.shortage_diagnosis}
-                compact
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="relative h-3 w-full rounded-[1px] bg-[#F3F4F6] overflow-hidden border border-[#D1D5DB]">
-                <div
-                  className="absolute inset-y-0 left-0 bg-[#118DFF]"
-                  style={{ width: `${availPct}%` }}
-                  title={`可用量：${formatNumber(inventory.available_qty)} ${material.uom}`}
-                />
-                {iqcPct > 0 && (
-                  <div
-                    className="absolute inset-y-0 bg-[#0D9488]/80"
-                    style={{ left: `${availPct}%`, width: `${iqcPct}%` }}
-                    title={`待檢量 In-IQC：${formatNumber(inventory.in_iqc_qty)} ${material.uom}`}
-                  />
-                )}
-                <div
-                  className="absolute inset-y-0 w-0.5 bg-[#C83232] z-10"
-                  style={{ left: `${ssMarkerPct}%` }}
-                  title={`安全庫存 SS：${formatNumber(inventory.safety_stock_qty)}`}
-                />
-                <div
-                  className="absolute inset-y-0 w-0.5 bg-[#D97706] z-10"
-                  style={{ left: `${ropMarkerPct}%` }}
-                  title={`再訂購點 ROP：${formatNumber(inventory.rop_qty)}`}
-                />
-              </div>
-
-              {/* GAP-07: 8-cell ISO 13485 compliant inventory grid including MRB Quarantine & Net Balance */}
-              <div className="grid grid-cols-4 gap-1.5 text-[10.5px]">
-                <MetricMini
-                  label="現有良品"
-                  value={formatNumber(inventory.on_hand_qty)}
-                />
-                <MetricMini
-                  label="工單保留"
-                  value={formatNumber(inventory.allocated_qty)}
-                />
-                <MetricMini
-                  label="即時可用"
-                  value={formatNumber(inventory.available_qty)}
-                  tone="blue"
-                />
-                <MetricMini
-                  label="淨平衡 / 缺口"
-                  value={formatNumber(inventory.net_balance_qty)}
-                  tone={inventory.net_balance_qty < 0 ? 'crimson' : undefined}
-                />
-                <MetricMini
-                  label="待檢 In-IQC"
-                  value={formatNumber(inventory.in_iqc_qty)}
-                  tone={inventory.in_iqc_qty > 0 ? 'teal' : undefined}
-                />
-                <MetricMini
-                  label="MRB 異常隔離"
-                  value={
-                    inventory.quarantine_ncr_qty > 0
-                      ? `${formatNumber(inventory.quarantine_ncr_qty)} (${formatCompactNtd(mrbValueNtd).replace('NT$ ', '')})`
-                      : '0'
-                  }
-                  tone={inventory.quarantine_ncr_qty > 0 ? 'crimson' : undefined}
-                />
-                <MetricMini
-                  label="在途 On-Order"
-                  value={formatNumber(inventory.on_order_qty)}
-                />
-                <MetricMini
-                  label="日均耗用 ADU"
-                  value={formatNumber(inventory.avg_daily_usage, 1)}
-                />
-              </div>
-
-              <div className="flex items-center justify-between text-[10.5px] text-[#6B7280] flex-wrap gap-1 pt-1 border-t border-[#E5E7EB] font-mono tabular-nums">
-                <span>
-                  SS {formatNumber(inventory.safety_stock_qty)} ｜ ROP{' '}
-                  {formatNumber(inventory.rop_qty)} {material.uom}
-                </span>
-                <span>
-                  預估斷料日：
-                  <strong className="text-[#1F2937]">
-                    {inventory.estimated_stockout_date}
-                  </strong>
-                  ｜在庫 {formatCompactNtd(inventory.inventory_value_ntd)}
-                </span>
-              </div>
-            </div>
-
-            {history60d && history60d.length > 0 ? (
-              <div className="pt-1">
-                <div className="text-[10.5px] font-semibold text-[#6B7280] mb-1">
-                  近 60 日可用水位軌跡（安全庫存紅虛線 / ROP 橘虛線）
-                </div>
-                <div className="h-[175px] w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart
-                      data={history60d}
-                      margin={{ top: 12, right: 12, left: 0, bottom: 0 }}
-                    >
-                      <defs>
-                        <linearGradient
-                          id="drawerAvailGrad"
-                          x1="0"
-                          y1="0"
-                          x2="0"
-                          y2="1"
-                        >
-                          <stop
-                            offset="5%"
-                            stopColor="#118DFF"
-                            stopOpacity={0.28}
-                          />
-                          <stop
-                            offset="95%"
-                            stopColor="#118DFF"
-                            stopOpacity={0.03}
-                          />
-                        </linearGradient>
-                      </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-                      <XAxis
-                        dataKey="record_date"
-                        tick={{ fontSize: 10, fill: '#6B7280' }}
-                        tickFormatter={(d: string) => d.slice(5)}
-                        minTickGap={22}
-                      />
-                      <YAxis
-                        domain={[0, historyYMax]}
-                        tick={{ fontSize: 10, fill: '#6B7280' }}
-                        width={50}
-                        tickFormatter={(v: number) =>
-                          v >= 1_000_000
-                            ? `${(v / 1_000_000).toFixed(1)}M`
-                            : v >= 1000
-                              ? `${Math.round(v / 1000)}k`
-                              : String(v)
-                        }
-                      />
-                      <Tooltip
-                        content={({ active, payload }) => {
-                          if (!active || !payload?.length) return null;
-                          const pt = payload[0].payload as (typeof history60d)[number];
-                          return (
-                            <div className="rounded-[2px] bg-[#1F2937] text-[#F9FAFB] border border-[#374151] p-2 text-[11px] space-y-0.5">
-                              <div className="font-mono font-bold">
-                                {pt.record_date}
-                              </div>
-                              <div className="text-[#93C5FD] font-mono">
-                                可用：{formatNumber(pt.available_qty)}{' '}
-                                {material.uom} ({formatDays(pt.dos_available)})
-                              </div>
-                              <div className="text-[#5EEAD4] font-mono">
-                                含待檢：{formatNumber(pt.available_plus_iqc)}{' '}
-                                {material.uom}
-                              </div>
-                              {pt.event_annotation && (
-                                <div className="text-[#FDE68A] pt-1 border-t border-[#374151]">
-                                  {sanitizeDisplayText(pt.event_annotation)}
-                                </div>
-                              )}
-                            </div>
-                          );
-                        }}
-                      />
-                      <ReferenceLine
-                        y={inventory.safety_stock_qty}
-                        stroke="#C83232"
-                        strokeDasharray="4 4"
-                      />
-                      <ReferenceLine
-                        y={inventory.rop_qty}
-                        stroke="#D97706"
-                        strokeDasharray="3 3"
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="available_qty"
-                        stroke="#118DFF"
-                        strokeWidth={2}
-                        fill="url(#drawerAvailGrad)"
-                      />
-                    </AreaChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-            ) : (
-              <div className="rounded-[2px] bg-[#F9FAFB] border border-[#E5E7EB] px-2.5 py-1.5 text-[11px] text-[#6B7280]">
-                此料號屬常規監控項目，僅顯示當日水位快照（60 日逐日趨勢涵蓋 45 項高動態核心料號）。
-              </div>
-            )}
-          </div>
-
-          {/* 4. BOM Where-Used Products & Up/Downstream BOM */}
-          <div className="bg-white rounded-[2px] border border-[#D1D5DB] p-3 space-y-2.5">
-            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E5E7EB]">
-              <h3 className="text-[12.5px] font-bold text-[#1F2937]">
-                影響電燒刀筆 SKU、TFDA 許可證與上下階 BOM
+          {/* 3. BOM Where-Used Products & Relations */}
+          <div className="bg-white rounded-[2px] border border-[#CBD5E1] p-3 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E2E8F0]">
+              <h3 className="text-[12.5px] font-bold text-[#0F172A]">
+                影響成品 SKU、TFDA 許可證與上下階 BOM
               </h3>
               <span className="rounded-[2px] bg-[#DBEAFE] text-[#1E40AF] px-1.5 py-0.5 text-[10.5px] font-mono font-bold">
-                影響 {where_used_products.length} 款 SKU
+                {where_used_products.length} 款 SKU
               </span>
             </div>
 
@@ -693,14 +426,14 @@ export function Material360Drawer({
                 {where_used_products.map((prod) => (
                   <div
                     key={prod.product_id}
-                    className="rounded-[2px] border border-[#E5E7EB] bg-[#FAFAFA] px-2.5 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
+                    className="rounded-[2px] border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-mono text-[11.5px] font-bold text-[#1F2937]">
+                        <span className="font-mono text-[11.5px] font-bold text-[#0F172A]">
                           {prod.sku_code}
                         </span>
-                        <span className="text-[10.5px] font-semibold text-[#4B5563]">
+                        <span className="text-[10.5px] font-semibold text-[#475569]">
                           {OEM_META[prod.oem_customer_group].shortLabel}
                         </span>
                         <PlantBadge plant={prod.plant_code} compact />
@@ -709,26 +442,26 @@ export function Material360Drawer({
                           compact
                         />
                       </div>
-                      <div className="text-[11px] text-[#4B5563] mt-0.5 truncate">
+                      <div className="text-[11px] text-[#475569] mt-0.5 truncate">
                         {prod.product_name}
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-[2px] bg-white border border-[#D1D5DB] px-1.5 py-0.5 text-[10.5px] font-mono text-[#374151] shrink-0">
-                      <FileCheck2 className="h-3 w-3 text-[#118DFF]" />
+                    <span className="inline-flex items-center gap-1 rounded-[2px] bg-white border border-[#CBD5E1] px-1.5 py-0.5 text-[10.5px] font-mono text-[#334155] shrink-0">
+                      <FileCheck2 className="h-3 w-3 text-[#1D4ED8]" />
                       {prod.tfda_license_no}
                     </span>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="text-[11px] text-[#6B7280]">無直接關聯成品 SKU。</div>
+              <div className="text-[11.5px] text-[#64748B]">無直接關聯成品 SKU。</div>
             )}
 
             {(parent_components.length > 0 ||
               child_raw_materials.length > 0) && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-[#E5E7EB]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-[#E2E8F0]">
                 <div>
-                  <div className="text-[11px] font-bold text-[#374151] mb-1.5">
+                  <div className="text-[11px] font-bold text-[#334155] mb-1">
                     上階應用組件 ({parent_components.length})
                   </div>
                   {parent_components.length > 0 ? (
@@ -738,30 +471,30 @@ export function Material360Drawer({
                           key={rel.material_id}
                           type="button"
                           onClick={() => onSelectMaterial(rel.material_id)}
-                          className="w-full text-left rounded-[2px] border border-[#D1D5DB] bg-white hover:border-[#118DFF] hover:bg-[#EFF6FF] px-2 py-1 transition-colors"
+                          className="w-full text-left rounded-[2px] border border-[#CBD5E1] bg-white hover:border-[#1D4ED8] hover:bg-[#EFF6FF] px-2 py-1 transition-colors"
                         >
                           <div className="flex items-center justify-between gap-1 font-mono text-[10.5px]">
-                            <strong className="text-[#1E40AF]">
+                            <strong className="text-[#1D4ED8]">
                               {rel.material_code}
                             </strong>
-                            <span className="text-[#6B7280]">
+                            <span className="text-[#64748B]">
                               {MODULE_CODE_META[rel.module_code].shortLabel}
                             </span>
                           </div>
-                          <div className="text-[11px] text-[#374151] truncate">
+                          <div className="text-[11px] text-[#334155] truncate">
                             {rel.material_name}
                           </div>
                         </button>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-[11px] text-[#6B7280]">一階直接裝配組件</p>
+                    <p className="text-[11px] text-[#64748B]">一階直接裝配組件</p>
                   )}
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-bold text-[#374151] mb-1.5">
-                    下階上游原物料 ({child_raw_materials.length})
+                  <div className="text-[11px] font-bold text-[#334155] mb-1">
+                    下階上游原料 ({child_raw_materials.length})
                   </div>
                   {child_raw_materials.length > 0 ? (
                     <div className="space-y-1">
@@ -770,38 +503,36 @@ export function Material360Drawer({
                           key={rel.material_id}
                           type="button"
                           onClick={() => onSelectMaterial(rel.material_id)}
-                          className="w-full text-left rounded-[2px] border border-[#D1D5DB] bg-white hover:border-[#118DFF] hover:bg-[#EFF6FF] px-2 py-1 transition-colors"
+                          className="w-full text-left rounded-[2px] border border-[#CBD5E1] bg-white hover:border-[#1D4ED8] hover:bg-[#EFF6FF] px-2 py-1 transition-colors"
                         >
                           <div className="flex items-center justify-between gap-1 font-mono text-[10.5px]">
-                            <strong className="text-[#1E40AF]">
+                            <strong className="text-[#1D4ED8]">
                               {rel.material_code}
                             </strong>
-                            <span className="text-[#6B7280]">
+                            <span className="text-[#64748B]">
                               {rel.qty_per_parent} {rel.uom}
                             </span>
                           </div>
-                          <div className="text-[11px] text-[#374151] truncate">
+                          <div className="text-[11px] text-[#334155] truncate">
                             {rel.material_name}
                           </div>
                         </button>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-[11px] text-[#6B7280]">二階基礎原物料</p>
+                    <p className="text-[11px] text-[#64748B]">二階基礎原物料</p>
                   )}
                 </div>
               </div>
             )}
           </div>
 
-          {/* 5. Open POs & Active IQC Lots */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            <div className="bg-white rounded-[2px] border border-[#D1D5DB] p-3 space-y-2">
-              <div className="pb-1.5 border-b border-[#E5E7EB]">
-                <h3 className="text-[12.5px] font-bold text-[#1F2937]">
-                  在途採購單 ({open_pos.length})
-                </h3>
-              </div>
+          {/* 4. Open POs & Active IQC Lots */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="bg-white rounded-[2px] border border-[#CBD5E1] p-3 space-y-2">
+              <h3 className="text-[12.5px] font-bold text-[#0F172A] pb-1.5 border-b border-[#E2E8F0]">
+                在途採購單 ({open_pos.length})
+              </h3>
               {open_pos.length > 0 ? (
                 <div className="space-y-1.5">
                   {open_pos.map((po) => {
@@ -811,12 +542,12 @@ export function Material360Drawer({
                         key={po.po_id}
                         className={`rounded-[2px] border p-2 text-[11px] space-y-1 ${
                           po.is_delayed
-                            ? 'bg-[#FEE2E2]/50 border-[#FCA5A5]'
-                            : 'bg-[#FAFAFA] border-[#E5E7EB]'
+                            ? 'bg-[#FEE2E2]/45 border-[#FCA5A5]'
+                            : 'bg-[#F8FAFC] border-[#E2E8F0]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1.5">
-                          <span className="font-mono font-bold text-[#1F2937]">
+                          <span className="font-mono font-bold text-[#0F172A]">
                             {po.po_id}
                           </span>
                           <span
@@ -826,14 +557,11 @@ export function Material360Drawer({
                             {po.is_delayed ? ` +${po.delay_days}d` : ''}
                           </span>
                         </div>
-                        <div className="flex justify-between font-mono text-[#4B5563]">
+                        <div className="flex justify-between font-mono text-[#475569]">
                           <span>
                             未交 {formatNumber(po.open_qty)} {material.uom}
                           </span>
                           <span>ETA {po.expected_delivery_date}</span>
-                        </div>
-                        <div className="text-[10.5px] font-mono text-[#6B7280]">
-                          金額 {formatCompactNtd(po.po_amount_ntd)}
                         </div>
                         {po.delay_reason && (
                           <div className="text-[10.5px] text-[#991B1B] font-semibold pt-1 border-t border-[#FCA5A5]">
@@ -845,16 +573,14 @@ export function Material360Drawer({
                   })}
                 </div>
               ) : (
-                <p className="text-[11px] text-[#6B7280]">目前無在途採購單</p>
+                <p className="text-[11px] text-[#64748B]">目前無在途採購單</p>
               )}
             </div>
 
-            <div className="bg-white rounded-[2px] border border-[#D1D5DB] p-3 space-y-2">
-              <div className="pb-1.5 border-b border-[#E5E7EB]">
-                <h3 className="text-[12.5px] font-bold text-[#1F2937]">
-                  待檢 IQC 批次 ({active_iqc_lots.length})
-                </h3>
-              </div>
+            <div className="bg-white rounded-[2px] border border-[#CBD5E1] p-3 space-y-2">
+              <h3 className="text-[12.5px] font-bold text-[#0F172A] pb-1.5 border-b border-[#E2E8F0]">
+                待檢 IQC 批次 ({active_iqc_lots.length})
+              </h3>
               {active_iqc_lots.length > 0 ? (
                 <div className="space-y-1.5">
                   {active_iqc_lots.map((lot) => {
@@ -862,10 +588,10 @@ export function Material360Drawer({
                     return (
                       <div
                         key={lot.iqc_lot_id}
-                        className="rounded-[2px] border border-[#E5E7EB] bg-[#FAFAFA] p-2 text-[11px] space-y-1"
+                        className="rounded-[2px] border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-[11px] space-y-1"
                       >
                         <div className="flex items-center justify-between gap-1 flex-wrap">
-                          <span className="font-mono font-bold text-[#1F2937]">
+                          <span className="font-mono font-bold text-[#0F172A]">
                             {lot.iqc_lot_id}
                           </span>
                           <div className="flex items-center gap-1">
@@ -877,20 +603,17 @@ export function Material360Drawer({
                             </span>
                           </div>
                         </div>
-                        <div className="flex justify-between font-mono text-[10.5px] text-[#4B5563]">
-                          <span>
-                            {INSPECTION_TYPE_META[lot.inspection_type].shortLabel}{' '}
-                            · {formatHours(lot.est_inspection_hours)}
-                          </span>
-                          <span>急用分 {lot.urgency_score}</span>
+                        <div className="text-[10.5px] text-[#475569]">
+                          {INSPECTION_TYPE_META[lot.inspection_type].shortLabel}{' '}
+                          ({formatHours(lot.est_inspection_hours)}) ·{' '}
+                          {lot.dispatch_rule_reason}
                         </div>
                         <div className="flex justify-between font-mono text-[10.5px]">
-                          <span className="text-[#6B7280]">
+                          <span className="text-[#64748B]">
                             FIFO {formatHours(lot.fifo_wait_hours)}
-                            {lot.fifo_causes_line_down ? ' (斷線)' : ''}
                           </span>
-                          <span className="text-[#0D9488] font-bold">
-                            SMART {formatHours(lot.smart_wait_hours)}
+                          <span className="text-[#0F766E] font-bold">
+                            智慧 {formatHours(lot.smart_wait_hours)}
                             {lot.smart_est_complete_datetime
                               ? ` (${formatDateTime(lot.smart_est_complete_datetime, 'short')})`
                               : ''}
@@ -905,9 +628,9 @@ export function Material360Drawer({
                               highlightMaterialId: material.material_id,
                             });
                           }}
-                          className="w-full mt-1 inline-flex items-center justify-center gap-1 rounded-[2px] bg-white border border-[#93C5FD] hover:bg-[#EFF6FF] text-[#1E40AF] text-[10.5px] font-semibold py-1"
+                          className="w-full mt-1 inline-flex items-center justify-center gap-1 rounded-[2px] bg-white border border-[#93C5FD] hover:bg-[#EFF6FF] text-[#1D4ED8] text-[10.5px] font-semibold py-1"
                         >
-                          定位 IQC 排檢佇列
+                          定位 IQC 佇列
                           <ArrowRight className="h-3 w-3" />
                         </button>
                       </div>
@@ -915,16 +638,16 @@ export function Material360Drawer({
                   })}
                 </div>
               ) : (
-                <p className="text-[11px] text-[#6B7280]">目前無待檢 IQC 批次</p>
+                <p className="text-[11px] text-[#64748B]">目前無待檢批次</p>
               )}
             </div>
           </div>
 
-          {/* 6. Alternates Snapshot */}
-          <div className="bg-white rounded-[2px] border border-[#D1D5DB] p-3 space-y-2">
-            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E5E7EB]">
-              <h3 className="text-[12.5px] font-bold text-[#1F2937]">
-                評估中與同業替代料方案 ({alternates.length})
+          {/* 5. Candidate Alternates */}
+          <div className="bg-white rounded-[2px] border border-[#CBD5E1] p-3 space-y-2">
+            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E2E8F0]">
+              <h3 className="text-[12.5px] font-bold text-[#0F172A]">
+                候選替代料方案 ({alternates.length})
               </h3>
               <button
                 type="button"
@@ -934,9 +657,9 @@ export function Material360Drawer({
                     highlightMaterialId: material.material_id,
                   });
                 }}
-                className="inline-flex items-center gap-1 rounded-[2px] bg-[#118DFF] hover:bg-[#0B74D4] text-white text-[11px] font-semibold px-2.5 py-1"
+                className="inline-flex items-center gap-1 rounded-[2px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-[11px] font-semibold px-2.5 py-1"
               >
-                完整比對
+                前往完整比對
                 <ArrowRight className="h-3 w-3" />
               </button>
             </div>
@@ -952,32 +675,28 @@ export function Material360Drawer({
                         isBlocked
                           ? 'bg-[#FEE2E2]/45 border-[#FCA5A5]'
                           : alt.switch_feasibility === 'IMMEDIATE_RESCUE'
-                            ? 'bg-[#D1FAE5]/40 border-[#A7F3D0]'
-                            : 'bg-[#FAFAFA] border-[#E5E7EB]'
+                            ? 'bg-[#D1FAE5]/35 border-[#99F6E4]'
+                            : 'bg-[#F8FAFC] border-[#E2E8F0]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2 flex-wrap">
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-mono font-bold text-[#1F2937]">
+                            <span className="font-mono font-bold text-[#0F172A]">
                               {alt.alt_material_code}
                             </span>
-                            {alt.is_peer_benchmark && (
+                            {alt.peer_reference_oem && (
                               <span className="rounded-[2px] bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E3A8A] px-1.5 py-0 text-[10px] font-semibold">
-                                同業對標
-                                {alt.peer_reference_oem
-                                  ? `：${alt.peer_reference_oem}`
-                                  : ''}
+                                同業參考：{alt.peer_reference_oem}
                               </span>
                             )}
                           </div>
-                          <div className="font-semibold text-[#1F2937] mt-0.5">
+                          <div className="font-semibold text-[#0F172A] mt-0.5">
                             {alt.alt_material_name}
                           </div>
-                          <div className="text-[10.5px] text-[#6B7280]">
+                          <div className="text-[10.5px] text-[#64748B]">
                             {alt.alt_supplier_name}（
-                            {formatCountryZh(alt.alt_supplier_country)}）·{' '}
-                            {alt.alt_brand_grade}
+                            {formatCountryZh(alt.alt_supplier_country)}）
                           </div>
                         </div>
                         <FeasibilityBadge
@@ -993,14 +712,14 @@ export function Material360Drawer({
                         </div>
                       )}
 
-                      <div className="flex items-center gap-2.5 flex-wrap text-[10.5px] font-mono text-[#4B5563] pt-0.5 tabular-nums">
+                      <div className="flex items-center gap-2.5 flex-wrap text-[10.5px] font-mono text-[#475569] pt-0.5 tabular-nums">
                         <SterilizationBadge
                           value={alt.sterilization_compatibility}
                           compact
                         />
                         <span>
-                          導入：
-                          <strong className="text-[#1F2937]">
+                          切換：
+                          <strong className="text-[#0F172A]">
                             {alt.total_switch_days != null
                               ? `${alt.total_switch_days}d`
                               : '不可切'}
@@ -1011,20 +730,26 @@ export function Material360Drawer({
                           <strong
                             className={
                               alt.unit_cost_diff_pct < 0
-                                ? 'text-[#065F46]'
+                                ? 'text-[#0F766E]'
                                 : alt.unit_cost_diff_pct > 10
-                                  ? 'text-[#C83232]'
-                                  : 'text-[#1F2937]'
+                                  ? 'text-[#B91C1C]'
+                                  : 'text-[#0F172A]'
                             }
                           >
                             {formatPct(alt.unit_cost_diff_pct, 1, true)}
                           </strong>
                         </span>
                         <span>
-                          {COMPATIBILITY_GRADE_META[alt.compatibility_grade].shortLabel}
+                          {
+                            COMPATIBILITY_GRADE_META[alt.compatibility_grade]
+                              .shortLabel
+                          }
                         </span>
                         <span>
-                          {REGULATORY_IMPACT_META[alt.regulatory_impact].shortLabel}
+                          {
+                            REGULATORY_IMPACT_META[alt.regulatory_impact]
+                              .shortLabel
+                          }
                         </span>
                       </div>
                     </div>
@@ -1032,17 +757,15 @@ export function Material360Drawer({
                 })}
               </div>
             ) : (
-              <p className="text-[11px] text-[#6B7280]">
-                尚無建置此料號之候選替代方案。
-              </p>
+              <p className="text-[11px] text-[#64748B]">尚無建置候選替代方案。</p>
             )}
           </div>
 
-          {/* 7. Historical Rework Watchpoints */}
-          <div className="bg-white rounded-[2px] border border-[#D1D5DB] p-3 space-y-2">
-            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E5E7EB]">
-              <h3 className="text-[12.5px] font-bold text-[#1F2937]">
-                歷史重工與防呆檢核警示 ({rework_history.length})
+          {/* 6. Historical Rework Watchpoints */}
+          <div className="bg-white rounded-[2px] border border-[#CBD5E1] p-3 space-y-2">
+            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E2E8F0]">
+              <h3 className="text-[12.5px] font-bold text-[#0F172A]">
+                歷史重工與防呆重點 ({rework_history.length})
               </h3>
               {rework_history.length > 0 && (
                 <button
@@ -1053,9 +776,9 @@ export function Material360Drawer({
                       highlightMaterialId: material.material_id,
                     });
                   }}
-                  className="inline-flex items-center gap-1 rounded-[2px] border border-[#D1D5DB] bg-white hover:bg-[#F3F4F6] text-[#1F2937] text-[11px] font-semibold px-2 py-0.5"
+                  className="inline-flex items-center gap-1 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#334155] text-[11px] font-semibold px-2 py-0.5"
                 >
-                  檢視重工分析
+                  檢視重工紀錄
                   <ArrowRight className="h-3 w-3" />
                 </button>
               )}
@@ -1072,14 +795,17 @@ export function Material360Drawer({
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-mono font-bold text-[#1F2937]">
+                          <span className="font-mono font-bold text-[#0F172A]">
                             {rwk.case_id}
                           </span>
-                          <span className="font-mono text-[#6B7280]">
+                          <span className="font-mono text-[#64748B]">
                             {rwk.occurred_date}
                           </span>
                           <span className="rounded-[2px] bg-white border border-[#FCD34D] px-1.5 py-0 text-[10px] font-semibold text-[#92400E]">
-                            {FAILURE_MODE_META[rwk.failure_mode_category].shortLabel}
+                            {
+                              FAILURE_MODE_META[rwk.failure_mode_category]
+                                .shortLabel
+                            }
                           </span>
                           <span
                             className={`rounded-[2px] border px-1.5 py-0 text-[10px] font-bold ${capaMeta.bgClass} ${capaMeta.textClass} ${capaMeta.borderClass}`}
@@ -1087,13 +813,13 @@ export function Material360Drawer({
                             {capaMeta.shortLabel}
                           </span>
                         </div>
-                        <span className="font-mono font-bold text-[#C83232] tabular-nums">
+                        <span className="font-mono font-bold text-[#B91C1C] tabular-nums">
                           {formatNtd(rwk.total_copq_ntd)}
                         </span>
                       </div>
 
-                      <div className="text-[#374151] leading-relaxed">
-                        <strong className="text-[#1F2937]">
+                      <div className="text-[#334155] leading-relaxed">
+                        <strong className="text-[#0F172A]">
                           根因 ({ROOT_CAUSE_META[rwk.root_cause_category].shortLabel})：
                         </strong>
                         {sanitizeDisplayText(rwk.material_spec_sensitivity)}
@@ -1102,17 +828,17 @@ export function Material360Drawer({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                         <div className="rounded-[2px] bg-white border border-[#FCA5A5] p-2">
                           <div className="text-[10px] font-bold text-[#991B1B] mb-0.5">
-                            IQC 進料防呆重點
+                            IQC 進料必檢防呆
                           </div>
-                          <div className="text-[10.5px] text-[#374151] leading-relaxed">
+                          <div className="text-[10.5px] text-[#334155] leading-relaxed">
                             {sanitizeDisplayText(rwk.iqc_watchpoint)}
                           </div>
                         </div>
                         <div className="rounded-[2px] bg-white border border-[#BFDBFE] p-2">
                           <div className="text-[10px] font-bold text-[#1E3A8A] mb-0.5">
-                            產線領料與換批防呆
+                            產線領料防呆
                           </div>
-                          <div className="text-[10.5px] text-[#374151] leading-relaxed">
+                          <div className="text-[10.5px] text-[#334155] leading-relaxed">
                             {sanitizeDisplayText(rwk.production_watchpoint)}
                           </div>
                         </div>
@@ -1122,9 +848,9 @@ export function Material360Drawer({
                 })}
               </div>
             ) : (
-              <div className="rounded-[2px] bg-[#D1FAE5]/40 border border-[#A7F3D0] px-2.5 py-2 text-[11px] text-[#065F46] flex items-center gap-1.5">
+              <div className="rounded-[2px] bg-[#D1FAE5]/35 border border-[#99F6E4] px-2.5 py-2 text-[11px] text-[#065F46] flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                近 12 個月無此料號之重大重工或 NCR 異常紀錄。
+                近 12 個月無重大重工或 NCR 紀錄。
               </div>
             )}
           </div>
@@ -1142,9 +868,9 @@ function SpecRow({
   value: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center justify-between gap-2 py-1 border-b border-[#E5E7EB] last:border-b-0">
-      <span className="text-[#6B7280] shrink-0">{label}</span>
-      <span className="font-semibold text-[#1F2937] text-right">{value}</span>
+    <div className="flex items-center justify-between gap-2 py-1.5 border-b border-[#E2E8F0] last:border-b-0">
+      <span className="text-[#64748B] shrink-0">{label}</span>
+      <span className="font-semibold text-[#0F172A] text-right">{value}</span>
     </div>
   );
 }
@@ -1160,17 +886,20 @@ function MetricMini({
 }) {
   const valClass =
     tone === 'blue'
-      ? 'text-[#118DFF]'
+      ? 'text-[#1D4ED8]'
       : tone === 'teal'
-        ? 'text-[#0D9488]'
+        ? 'text-[#0F766E]'
         : tone === 'crimson'
-          ? 'text-[#C83232]'
-          : 'text-[#1F2937]';
+          ? 'text-[#B91C1C]'
+          : 'text-[#0F172A]';
 
   return (
-    <div className="rounded-[2px] bg-[#F9FAFB] border border-[#E5E7EB] px-2 py-1">
-      <div className="text-[9.5px] text-[#6B7280]">{label}</div>
-      <div className={`text-[11.5px] font-mono font-bold tabular-nums mt-0.5 truncate ${valClass}`} title={value}>
+    <div className="rounded-[2px] bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-1.5">
+      <div className="text-[10px] text-[#64748B]">{label}</div>
+      <div
+        className={`text-[12px] font-mono font-bold tabular-nums mt-0.5 truncate ${valClass}`}
+        title={value}
+      >
         {value}
       </div>
     </div>

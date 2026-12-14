@@ -1,0 +1,37 @@
+﻿supplier_id,supplier_name,country_region,supplier_tier,avl_status,avl_grade,iso13485_certified,otd_rate_12m_pct,dppm_12m,consecutive_accepted_lots,skip_lot_eligible,scar_active_count
+SUP-001,杜邦 DuPont (醫用包材/Liveo™),USA,OEM_DIRECTED,APPROVED,B,true,84.2,420,8,false,0
+SUP-002,歐姆龍 Omron,Japan,OEM_DIRECTED,APPROVED,B,true,77.8,620,6,false,1
+SUP-003,科慕 Chemours (Teflon™),USA,OEM_DIRECTED,APPROVED,C,true,85.4,1850,3,false,2
+SUP-004,科思創 Covestro Healthcare,Germany,TIER2_RAW_MATERIAL,APPROVED,B,true,88.4,720,8,false,1
+SUP-005,奇美實業 Chi Mei,Taiwan,TIER2_RAW_MATERIAL,APPROVED,A,true,96.4,280,22,true,0
+SUP-006,泰科電子 TE Connectivity (Raychem),USA,OEM_DIRECTED,APPROVED,B,true,86.2,1320,4,false,1
+SUP-007,普蘭西 Plansee,Austria,TIER2_RAW_MATERIAL,APPROVED,B,true,79.6,360,7,false,0
+SUP-008,華新麗華 Walsin Lihwa,Taiwan,TIER2_RAW_MATERIAL,APPROVED,B,true,91.2,1420,5,false,1
+SUP-009,榮剛材料 Gloria Material (GMTC),Taiwan,TIER2_RAW_MATERIAL,APPROVED,A,true,96.8,190,18,true,0
+SUP-010,新巨企業 Zippy,Taiwan,TIER1_COMPONENT,APPROVED,A,true,97.4,210,24,true,0
+SUP-011,明基材料 SIGMA (聯和醫材),Taiwan,PACKAGING_STERILE,APPROVED,A,true,95.6,310,19,true,0
+SUP-012,安姆科 Amcor Healthcare,Switzerland,PACKAGING_STERILE,APPROVED,A,true,92.6,240,15,true,0
+SUP-013,信越化學 Shin-Etsu,Japan,TIER2_RAW_MATERIAL,APPROVED,B,true,88.2,410,11,false,0
+SUP-014,瓦克化學 Wacker,Germany,TIER2_RAW_MATERIAL,APPROVED,A,true,93.1,260,16,true,0
+SUP-015,台塑企業 Formosa Plastics,Taiwan,TIER2_RAW_MATERIAL,APPROVED,A,true,97.2,180,28,true,0
+SUP-016,南亞塑膠 Nan Ya Plastics,Taiwan,TIER2_RAW_MATERIAL,APPROVED,A,true,95.9,230,25,true,0
+SUP-017,塞拉尼斯 Celanese (Delrin®/Zytel®),USA,TIER2_RAW_MATERIAL,APPROVED,B,true,90.3,380,9,false,0
+SUP-018,泰諾亞佩斯 Teknor Apex,USA,TIER2_RAW_MATERIAL,APPROVED,B,true,88.9,520,8,false,0
+SUP-019,漢高樂泰 Henkel Loctite,Germany,TIER2_RAW_MATERIAL,APPROVED,A,true,92.8,490,12,true,0
+SUP-020,戴馬斯 Dymax,USA,TIER2_RAW_MATERIAL,APPROVED,B,true,91.4,440,9,false,0
+SUP-021,沙伯基礎 SABIC Healthcare,Netherlands,TIER2_RAW_MATERIAL,APPROVED,A,true,92.4,320,14,true,0
+SUP-022,大亞電線電纜 Ta Ya,Taiwan,TIER2_RAW_MATERIAL,APPROVED,A,true,97.8,140,32,true,0
+SUP-023,貿聯-KY BizLink,Taiwan,TIER1_COMPONENT,APPROVED,A,true,95.3,310,18,true,0
+SUP-024,萬旭電業 WanShih,Taiwan,TIER1_COMPONENT,CONDITIONAL,C,true,81.4,1920,3,false,2
+SUP-025,第一伸銅 First Copper,Taiwan,TIER2_RAW_MATERIAL,APPROVED,A,true,96.5,195,26,true,0
+SUP-026,思爾文 Solventum (原 3M),USA,PACKAGING_STERILE,APPROVED,A,true,94.5,165,21,true,0
+SUP-027,艾維特 Avient (MEVOPUR®),Switzerland,TIER2_RAW_MATERIAL,APPROVED,B,true,91.8,350,11,false,0
+SUP-028,艾利丹尼森 Avery Dennison,USA,PACKAGING_STERILE,APPROVED,A,true,96.2,150,29,true,0
+SUP-029,台聚集團 USI,Taiwan,TIER2_RAW_MATERIAL,APPROVED,A,true,97.6,175,30,true,0
+SUP-030,永豐餘包裝 YFY Packaging,Taiwan,PACKAGING_STERILE,APPROVED,A,false,98.9,85,45,true,0
+SUP-031,國巨電子 Yageo,Taiwan,TIER1_COMPONENT,APPROVED,A,true,95.4,220,22,true,0
+SUP-032,PPG Whitford 醫療塗層,USA,TIER2_RAW_MATERIAL,CONDITIONAL,B,true,89.5,620,4,false,0
+SUP-033,阿爾卑斯阿爾派 Alps Alpine,Japan,TIER1_COMPONENT,PENDING_QUALIFICATION,B,true,90.2,340,3,false,0
+SUP-034,住友電工與 A.L.M.T.,Japan,TIER2_RAW_MATERIAL,CONDITIONAL,A,true,92.8,290,6,false,0
+SUP-035,NuSil (Avantor),USA,TIER2_RAW_MATERIAL,PEER_BENCHMARK_ONLY,A,true,93.4,180,0,false,0
+SUP-036,ArjoWiggins Healthcare,France,PACKAGING_STERILE,PEER_BENCHMARK_ONLY,C,true,87.5,980,0,false,0

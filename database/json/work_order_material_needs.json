@@ -1,0 +1,3062 @@
+[
+  {
+    "need_id": "WOM-0001",
+    "wo_id": "WO-2026-001",
+    "material_id": "MAT-003",
+    "required_qty": 6.68,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-29"
+  },
+  {
+    "need_id": "WOM-0002",
+    "wo_id": "WO-2026-001",
+    "material_id": "MAT-007",
+    "required_qty": 15450.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-29"
+  },
+  {
+    "need_id": "WOM-0003",
+    "wo_id": "WO-2026-001",
+    "material_id": "MAT-016",
+    "required_qty": 15675.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-29"
+  },
+  {
+    "need_id": "WOM-0004",
+    "wo_id": "WO-2026-001",
+    "material_id": "MAT-081",
+    "required_qty": 3.1,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-29"
+  },
+  {
+    "need_id": "WOM-0005",
+    "wo_id": "WO-2026-001",
+    "material_id": "MAT-074",
+    "required_qty": 10.44,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-29"
+  },
+  {
+    "need_id": "WOM-0006",
+    "wo_id": "WO-2026-001",
+    "material_id": "MAT-011",
+    "required_qty": 15375.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-29"
+  },
+  {
+    "need_id": "WOM-0007",
+    "wo_id": "WO-2026-001",
+    "material_id": "MAT-087",
+    "required_qty": 30754.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-29"
+  },
+  {
+    "need_id": "WOM-0008",
+    "wo_id": "WO-2026-002",
+    "material_id": "MAT-003",
+    "required_qty": 2.23,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-30"
+  },
+  {
+    "need_id": "WOM-0009",
+    "wo_id": "WO-2026-002",
+    "material_id": "MAT-007",
+    "required_qty": 5150.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-30"
+  },
+  {
+    "need_id": "WOM-0010",
+    "wo_id": "WO-2026-002",
+    "material_id": "MAT-016",
+    "required_qty": 5225.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-30"
+  },
+  {
+    "need_id": "WOM-0011",
+    "wo_id": "WO-2026-002",
+    "material_id": "MAT-081",
+    "required_qty": 1.03,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-30"
+  },
+  {
+    "need_id": "WOM-0012",
+    "wo_id": "WO-2026-002",
+    "material_id": "MAT-074",
+    "required_qty": 3.48,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-30"
+  },
+  {
+    "need_id": "WOM-0013",
+    "wo_id": "WO-2026-002",
+    "material_id": "MAT-011",
+    "required_qty": 5125.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-30"
+  },
+  {
+    "need_id": "WOM-0014",
+    "wo_id": "WO-2026-002",
+    "material_id": "MAT-087",
+    "required_qty": 10252.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-04-30"
+  },
+  {
+    "need_id": "WOM-0015",
+    "wo_id": "WO-2026-003",
+    "material_id": "MAT-029",
+    "required_qty": 4.91,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-01"
+  },
+  {
+    "need_id": "WOM-0016",
+    "wo_id": "WO-2026-003",
+    "material_id": "MAT-007",
+    "required_qty": 10300.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-01"
+  },
+  {
+    "need_id": "WOM-0017",
+    "wo_id": "WO-2026-003",
+    "material_id": "MAT-009",
+    "required_qty": 10450.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-01"
+  },
+  {
+    "need_id": "WOM-0018",
+    "wo_id": "WO-2026-003",
+    "material_id": "MAT-081",
+    "required_qty": 2.3,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-01"
+  },
+  {
+    "need_id": "WOM-0019",
+    "wo_id": "WO-2026-003",
+    "material_id": "MAT-074",
+    "required_qty": 6.96,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-01"
+  },
+  {
+    "need_id": "WOM-0020",
+    "wo_id": "WO-2026-003",
+    "material_id": "MAT-011",
+    "required_qty": 10250.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-01"
+  },
+  {
+    "need_id": "WOM-0021",
+    "wo_id": "WO-2026-003",
+    "material_id": "MAT-087",
+    "required_qty": 20503.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-01"
+  },
+  {
+    "need_id": "WOM-0022",
+    "wo_id": "WO-2026-004",
+    "material_id": "MAT-029",
+    "required_qty": 1.47,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-02"
+  },
+  {
+    "need_id": "WOM-0023",
+    "wo_id": "WO-2026-004",
+    "material_id": "MAT-007",
+    "required_qty": 3090.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-02"
+  },
+  {
+    "need_id": "WOM-0024",
+    "wo_id": "WO-2026-004",
+    "material_id": "MAT-009",
+    "required_qty": 3135.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-02"
+  },
+  {
+    "need_id": "WOM-0025",
+    "wo_id": "WO-2026-004",
+    "material_id": "MAT-081",
+    "required_qty": 0.69,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-02"
+  },
+  {
+    "need_id": "WOM-0026",
+    "wo_id": "WO-2026-004",
+    "material_id": "MAT-074",
+    "required_qty": 2.09,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-02"
+  },
+  {
+    "need_id": "WOM-0027",
+    "wo_id": "WO-2026-004",
+    "material_id": "MAT-011",
+    "required_qty": 3075.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-02"
+  },
+  {
+    "need_id": "WOM-0028",
+    "wo_id": "WO-2026-004",
+    "material_id": "MAT-087",
+    "required_qty": 6151.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-02"
+  },
+  {
+    "need_id": "WOM-0029",
+    "wo_id": "WO-2026-005",
+    "material_id": "MAT-099",
+    "required_qty": 300.89,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-03"
+  },
+  {
+    "need_id": "WOM-0030",
+    "wo_id": "WO-2026-005",
+    "material_id": "MAT-018",
+    "required_qty": 3075.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-03"
+  },
+  {
+    "need_id": "WOM-0031",
+    "wo_id": "WO-2026-005",
+    "material_id": "MAT-102",
+    "required_qty": 2.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-03"
+  },
+  {
+    "need_id": "WOM-0032",
+    "wo_id": "WO-2026-005",
+    "material_id": "MAT-049",
+    "required_qty": 3060.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-03"
+  },
+  {
+    "need_id": "WOM-0033",
+    "wo_id": "WO-2026-005",
+    "material_id": "MAT-063",
+    "required_qty": 45.25,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-03"
+  },
+  {
+    "need_id": "WOM-0034",
+    "wo_id": "WO-2026-005",
+    "material_id": "MAT-068",
+    "required_qty": 152.02,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-03"
+  },
+  {
+    "need_id": "WOM-0035",
+    "wo_id": "WO-2026-005",
+    "material_id": "MAT-103",
+    "required_qty": 2.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-03"
+  },
+  {
+    "need_id": "WOM-0036",
+    "wo_id": "WO-2026-006",
+    "material_id": "MAT-007",
+    "required_qty": 6180.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-04"
+  },
+  {
+    "need_id": "WOM-0037",
+    "wo_id": "WO-2026-006",
+    "material_id": "MAT-074",
+    "required_qty": 4.18,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-04"
+  },
+  {
+    "need_id": "WOM-0038",
+    "wo_id": "WO-2026-006",
+    "material_id": "MAT-015",
+    "required_qty": 6180.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-04"
+  },
+  {
+    "need_id": "WOM-0039",
+    "wo_id": "WO-2026-006",
+    "material_id": "MAT-001",
+    "required_qty": 462.76,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-04"
+  },
+  {
+    "need_id": "WOM-0040",
+    "wo_id": "WO-2026-006",
+    "material_id": "MAT-087",
+    "required_qty": 12302.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-04"
+  },
+  {
+    "need_id": "WOM-0041",
+    "wo_id": "WO-2026-006",
+    "material_id": "MAT-002",
+    "required_qty": 12120.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-04"
+  },
+  {
+    "need_id": "WOM-0042",
+    "wo_id": "WO-2026-006",
+    "material_id": "MAT-004",
+    "required_qty": 34.21,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-04"
+  },
+  {
+    "need_id": "WOM-0043",
+    "wo_id": "WO-2026-007",
+    "material_id": "MAT-029",
+    "required_qty": 1.47,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-05"
+  },
+  {
+    "need_id": "WOM-0044",
+    "wo_id": "WO-2026-007",
+    "material_id": "MAT-007",
+    "required_qty": 3090.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-05"
+  },
+  {
+    "need_id": "WOM-0045",
+    "wo_id": "WO-2026-007",
+    "material_id": "MAT-010",
+    "required_qty": 3135.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-05"
+  },
+  {
+    "need_id": "WOM-0046",
+    "wo_id": "WO-2026-007",
+    "material_id": "MAT-074",
+    "required_qty": 2.09,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-05"
+  },
+  {
+    "need_id": "WOM-0047",
+    "wo_id": "WO-2026-007",
+    "material_id": "MAT-015",
+    "required_qty": 3090.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-05"
+  },
+  {
+    "need_id": "WOM-0048",
+    "wo_id": "WO-2026-007",
+    "material_id": "MAT-001",
+    "required_qty": 231.38,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-05"
+  },
+  {
+    "need_id": "WOM-0049",
+    "wo_id": "WO-2026-007",
+    "material_id": "MAT-087",
+    "required_qty": 6151.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-05"
+  },
+  {
+    "need_id": "WOM-0050",
+    "wo_id": "WO-2026-008",
+    "material_id": "MAT-005",
+    "required_qty": 73.54,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-06"
+  },
+  {
+    "need_id": "WOM-0051",
+    "wo_id": "WO-2026-008",
+    "material_id": "MAT-099",
+    "required_qty": 501.48,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-06"
+  },
+  {
+    "need_id": "WOM-0052",
+    "wo_id": "WO-2026-008",
+    "material_id": "MAT-043",
+    "required_qty": 5100.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-06"
+  },
+  {
+    "need_id": "WOM-0053",
+    "wo_id": "WO-2026-008",
+    "material_id": "MAT-069",
+    "required_qty": 189.11,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-06"
+  },
+  {
+    "need_id": "WOM-0054",
+    "wo_id": "WO-2026-008",
+    "material_id": "MAT-018",
+    "required_qty": 5125.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-06"
+  },
+  {
+    "need_id": "WOM-0055",
+    "wo_id": "WO-2026-008",
+    "material_id": "MAT-039",
+    "required_qty": 5100.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-06"
+  },
+  {
+    "need_id": "WOM-0056",
+    "wo_id": "WO-2026-008",
+    "material_id": "MAT-079",
+    "required_qty": 26.14,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-06"
+  },
+  {
+    "need_id": "WOM-0057",
+    "wo_id": "WO-2026-009",
+    "material_id": "MAT-019",
+    "required_qty": 21000.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-07"
+  },
+  {
+    "need_id": "WOM-0058",
+    "wo_id": "WO-2026-009",
+    "material_id": "MAT-008",
+    "required_qty": 10.21,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-07"
+  },
+  {
+    "need_id": "WOM-0059",
+    "wo_id": "WO-2026-009",
+    "material_id": "MAT-071",
+    "required_qty": 464.53,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-07"
+  },
+  {
+    "need_id": "WOM-0060",
+    "wo_id": "WO-2026-009",
+    "material_id": "MAT-099",
+    "required_qty": 2005.93,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-07"
+  },
+  {
+    "need_id": "WOM-0061",
+    "wo_id": "WO-2026-009",
+    "material_id": "MAT-018",
+    "required_qty": 20500.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-07"
+  },
+  {
+    "need_id": "WOM-0062",
+    "wo_id": "WO-2026-009",
+    "material_id": "MAT-080",
+    "required_qty": 192.69,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-07"
+  },
+  {
+    "need_id": "WOM-0063",
+    "wo_id": "WO-2026-009",
+    "material_id": "MAT-035",
+    "required_qty": 20300.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-07"
+  },
+  {
+    "need_id": "WOM-0064",
+    "wo_id": "WO-2026-010",
+    "material_id": "MAT-014",
+    "required_qty": 12360.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-08"
+  },
+  {
+    "need_id": "WOM-0065",
+    "wo_id": "WO-2026-010",
+    "material_id": "MAT-078",
+    "required_qty": 12607.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-08"
+  },
+  {
+    "need_id": "WOM-0066",
+    "wo_id": "WO-2026-010",
+    "material_id": "MAT-030",
+    "required_qty": 539.88,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-08"
+  },
+  {
+    "need_id": "WOM-0067",
+    "wo_id": "WO-2026-010",
+    "material_id": "MAT-005",
+    "required_qty": 176.5,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-08"
+  },
+  {
+    "need_id": "WOM-0068",
+    "wo_id": "WO-2026-010",
+    "material_id": "MAT-099",
+    "required_qty": 1203.56,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-08"
+  },
+  {
+    "need_id": "WOM-0069",
+    "wo_id": "WO-2026-010",
+    "material_id": "MAT-091",
+    "required_qty": 16.95,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-08"
+  },
+  {
+    "need_id": "WOM-0070",
+    "wo_id": "WO-2026-010",
+    "material_id": "MAT-052",
+    "required_qty": 12960.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-08"
+  },
+  {
+    "need_id": "WOM-0071",
+    "wo_id": "WO-2026-011",
+    "material_id": "MAT-003",
+    "required_qty": 5.34,
+    "allocated_qty": 5.34,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0072",
+    "wo_id": "WO-2026-011",
+    "material_id": "MAT-007",
+    "required_qty": 12360.0,
+    "allocated_qty": 12360.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0073",
+    "wo_id": "WO-2026-011",
+    "material_id": "MAT-016",
+    "required_qty": 12540.0,
+    "allocated_qty": 12540.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0074",
+    "wo_id": "WO-2026-011",
+    "material_id": "MAT-081",
+    "required_qty": 2.48,
+    "allocated_qty": 2.48,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0075",
+    "wo_id": "WO-2026-011",
+    "material_id": "MAT-074",
+    "required_qty": 8.36,
+    "allocated_qty": 8.36,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0076",
+    "wo_id": "WO-2026-011",
+    "material_id": "MAT-011",
+    "required_qty": 12300.0,
+    "allocated_qty": 12300.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0077",
+    "wo_id": "WO-2026-011",
+    "material_id": "MAT-087",
+    "required_qty": 24604.0,
+    "allocated_qty": 24604.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0078",
+    "wo_id": "WO-2026-012",
+    "material_id": "MAT-003",
+    "required_qty": 8.9,
+    "allocated_qty": 8.9,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0079",
+    "wo_id": "WO-2026-012",
+    "material_id": "MAT-007",
+    "required_qty": 20600.0,
+    "allocated_qty": 20600.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0080",
+    "wo_id": "WO-2026-012",
+    "material_id": "MAT-016",
+    "required_qty": 20900.0,
+    "allocated_qty": 20900.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0081",
+    "wo_id": "WO-2026-012",
+    "material_id": "MAT-081",
+    "required_qty": 4.14,
+    "allocated_qty": 4.14,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0082",
+    "wo_id": "WO-2026-012",
+    "material_id": "MAT-074",
+    "required_qty": 13.93,
+    "allocated_qty": 13.93,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0083",
+    "wo_id": "WO-2026-012",
+    "material_id": "MAT-011",
+    "required_qty": 20500.0,
+    "allocated_qty": 20500.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0084",
+    "wo_id": "WO-2026-012",
+    "material_id": "MAT-087",
+    "required_qty": 41006.0,
+    "allocated_qty": 41006.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0085",
+    "wo_id": "WO-2026-013",
+    "material_id": "MAT-029",
+    "required_qty": 4.91,
+    "allocated_qty": 4.91,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0086",
+    "wo_id": "WO-2026-013",
+    "material_id": "MAT-007",
+    "required_qty": 10300.0,
+    "allocated_qty": 10300.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0087",
+    "wo_id": "WO-2026-013",
+    "material_id": "MAT-009",
+    "required_qty": 10450.0,
+    "allocated_qty": 10450.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0088",
+    "wo_id": "WO-2026-013",
+    "material_id": "MAT-081",
+    "required_qty": 2.3,
+    "allocated_qty": 2.3,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0089",
+    "wo_id": "WO-2026-013",
+    "material_id": "MAT-074",
+    "required_qty": 6.96,
+    "allocated_qty": 6.96,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0090",
+    "wo_id": "WO-2026-013",
+    "material_id": "MAT-011",
+    "required_qty": 10250.0,
+    "allocated_qty": 10250.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0091",
+    "wo_id": "WO-2026-013",
+    "material_id": "MAT-087",
+    "required_qty": 20503.0,
+    "allocated_qty": 20503.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0092",
+    "wo_id": "WO-2026-014",
+    "material_id": "MAT-029",
+    "required_qty": 1.47,
+    "allocated_qty": 1.47,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0093",
+    "wo_id": "WO-2026-014",
+    "material_id": "MAT-007",
+    "required_qty": 3090.0,
+    "allocated_qty": 3090.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0094",
+    "wo_id": "WO-2026-014",
+    "material_id": "MAT-009",
+    "required_qty": 3135.0,
+    "allocated_qty": 3135.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0095",
+    "wo_id": "WO-2026-014",
+    "material_id": "MAT-081",
+    "required_qty": 0.69,
+    "allocated_qty": 0.69,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0096",
+    "wo_id": "WO-2026-014",
+    "material_id": "MAT-074",
+    "required_qty": 2.09,
+    "allocated_qty": 2.09,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0097",
+    "wo_id": "WO-2026-014",
+    "material_id": "MAT-011",
+    "required_qty": 3075.0,
+    "allocated_qty": 3075.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0098",
+    "wo_id": "WO-2026-014",
+    "material_id": "MAT-087",
+    "required_qty": 6151.0,
+    "allocated_qty": 6151.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0099",
+    "wo_id": "WO-2026-015",
+    "material_id": "MAT-099",
+    "required_qty": 1002.96,
+    "allocated_qty": 1002.96,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0100",
+    "wo_id": "WO-2026-015",
+    "material_id": "MAT-018",
+    "required_qty": 10250.0,
+    "allocated_qty": 10250.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0101",
+    "wo_id": "WO-2026-015",
+    "material_id": "MAT-102",
+    "required_qty": 5.0,
+    "allocated_qty": 5.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0102",
+    "wo_id": "WO-2026-015",
+    "material_id": "MAT-049",
+    "required_qty": 10200.0,
+    "allocated_qty": 10200.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0103",
+    "wo_id": "WO-2026-015",
+    "material_id": "MAT-063",
+    "required_qty": 150.85,
+    "allocated_qty": 150.85,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0104",
+    "wo_id": "WO-2026-015",
+    "material_id": "MAT-068",
+    "required_qty": 506.74,
+    "allocated_qty": 506.74,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0105",
+    "wo_id": "WO-2026-015",
+    "material_id": "MAT-103",
+    "required_qty": 6.0,
+    "allocated_qty": 6.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0106",
+    "wo_id": "WO-2026-016",
+    "material_id": "MAT-007",
+    "required_qty": 8240.0,
+    "allocated_qty": 8240.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0107",
+    "wo_id": "WO-2026-016",
+    "material_id": "MAT-074",
+    "required_qty": 5.57,
+    "allocated_qty": 5.57,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0108",
+    "wo_id": "WO-2026-016",
+    "material_id": "MAT-015",
+    "required_qty": 8240.0,
+    "allocated_qty": 8240.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0109",
+    "wo_id": "WO-2026-016",
+    "material_id": "MAT-001",
+    "required_qty": 617.01,
+    "allocated_qty": 617.01,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0110",
+    "wo_id": "WO-2026-016",
+    "material_id": "MAT-087",
+    "required_qty": 16402.0,
+    "allocated_qty": 16402.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0111",
+    "wo_id": "WO-2026-016",
+    "material_id": "MAT-002",
+    "required_qty": 16160.0,
+    "allocated_qty": 16160.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0112",
+    "wo_id": "WO-2026-016",
+    "material_id": "MAT-004",
+    "required_qty": 45.61,
+    "allocated_qty": 45.61,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0113",
+    "wo_id": "WO-2026-017",
+    "material_id": "MAT-029",
+    "required_qty": 3.93,
+    "allocated_qty": 3.93,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0114",
+    "wo_id": "WO-2026-017",
+    "material_id": "MAT-007",
+    "required_qty": 8240.0,
+    "allocated_qty": 8240.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0115",
+    "wo_id": "WO-2026-017",
+    "material_id": "MAT-010",
+    "required_qty": 8360.0,
+    "allocated_qty": 8360.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0116",
+    "wo_id": "WO-2026-017",
+    "material_id": "MAT-074",
+    "required_qty": 5.57,
+    "allocated_qty": 5.57,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0117",
+    "wo_id": "WO-2026-017",
+    "material_id": "MAT-015",
+    "required_qty": 8240.0,
+    "allocated_qty": 8240.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0118",
+    "wo_id": "WO-2026-017",
+    "material_id": "MAT-001",
+    "required_qty": 617.01,
+    "allocated_qty": 617.01,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0119",
+    "wo_id": "WO-2026-018",
+    "material_id": "MAT-005",
+    "required_qty": 117.67,
+    "allocated_qty": 117.67,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0120",
+    "wo_id": "WO-2026-018",
+    "material_id": "MAT-099",
+    "required_qty": 802.37,
+    "allocated_qty": 802.37,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0121",
+    "wo_id": "WO-2026-018",
+    "material_id": "MAT-043",
+    "required_qty": 8160.0,
+    "allocated_qty": 8160.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0122",
+    "wo_id": "WO-2026-018",
+    "material_id": "MAT-069",
+    "required_qty": 302.57,
+    "allocated_qty": 302.57,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0123",
+    "wo_id": "WO-2026-018",
+    "material_id": "MAT-018",
+    "required_qty": 8200.0,
+    "allocated_qty": 8200.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0124",
+    "wo_id": "WO-2026-018",
+    "material_id": "MAT-039",
+    "required_qty": 8160.0,
+    "allocated_qty": 8160.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-11"
+  },
+  {
+    "need_id": "WOM-0125",
+    "wo_id": "WO-2026-019",
+    "material_id": "MAT-019",
+    "required_qty": 10500.0,
+    "allocated_qty": 10500.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0126",
+    "wo_id": "WO-2026-019",
+    "material_id": "MAT-008",
+    "required_qty": 5.1,
+    "allocated_qty": 5.1,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0127",
+    "wo_id": "WO-2026-019",
+    "material_id": "MAT-071",
+    "required_qty": 232.26,
+    "allocated_qty": 232.26,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0128",
+    "wo_id": "WO-2026-019",
+    "material_id": "MAT-099",
+    "required_qty": 1002.96,
+    "allocated_qty": 1002.96,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0129",
+    "wo_id": "WO-2026-019",
+    "material_id": "MAT-018",
+    "required_qty": 10250.0,
+    "allocated_qty": 10250.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0130",
+    "wo_id": "WO-2026-019",
+    "material_id": "MAT-080",
+    "required_qty": 96.35,
+    "allocated_qty": 96.35,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-12"
+  },
+  {
+    "need_id": "WOM-0131",
+    "wo_id": "WO-2026-020",
+    "material_id": "MAT-014",
+    "required_qty": 6180.0,
+    "allocated_qty": 6180.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0132",
+    "wo_id": "WO-2026-020",
+    "material_id": "MAT-078",
+    "required_qty": 6304.0,
+    "allocated_qty": 6304.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0133",
+    "wo_id": "WO-2026-020",
+    "material_id": "MAT-030",
+    "required_qty": 269.94,
+    "allocated_qty": 269.94,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0134",
+    "wo_id": "WO-2026-020",
+    "material_id": "MAT-005",
+    "required_qty": 88.25,
+    "allocated_qty": 88.25,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0135",
+    "wo_id": "WO-2026-020",
+    "material_id": "MAT-099",
+    "required_qty": 601.78,
+    "allocated_qty": 601.78,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0136",
+    "wo_id": "WO-2026-020",
+    "material_id": "MAT-091",
+    "required_qty": 8.48,
+    "allocated_qty": 8.48,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-13"
+  },
+  {
+    "need_id": "WOM-0137",
+    "wo_id": "WO-2026-021",
+    "material_id": "MAT-003",
+    "required_qty": 1.34,
+    "allocated_qty": 1.34,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0138",
+    "wo_id": "WO-2026-021",
+    "material_id": "MAT-007",
+    "required_qty": 3090.0,
+    "allocated_qty": 3090.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0139",
+    "wo_id": "WO-2026-021",
+    "material_id": "MAT-016",
+    "required_qty": 3135.0,
+    "allocated_qty": 3135.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0140",
+    "wo_id": "WO-2026-021",
+    "material_id": "MAT-081",
+    "required_qty": 0.62,
+    "allocated_qty": 0.62,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0141",
+    "wo_id": "WO-2026-021",
+    "material_id": "MAT-074",
+    "required_qty": 2.09,
+    "allocated_qty": 2.09,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0142",
+    "wo_id": "WO-2026-021",
+    "material_id": "MAT-011",
+    "required_qty": 3075.0,
+    "allocated_qty": 3075.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-09"
+  },
+  {
+    "need_id": "WOM-0143",
+    "wo_id": "WO-2026-022",
+    "material_id": "MAT-003",
+    "required_qty": 8.9,
+    "allocated_qty": 8.9,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0144",
+    "wo_id": "WO-2026-022",
+    "material_id": "MAT-007",
+    "required_qty": 20600.0,
+    "allocated_qty": 20600.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0145",
+    "wo_id": "WO-2026-022",
+    "material_id": "MAT-016",
+    "required_qty": 20900.0,
+    "allocated_qty": 20900.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0146",
+    "wo_id": "WO-2026-022",
+    "material_id": "MAT-081",
+    "required_qty": 4.14,
+    "allocated_qty": 4.14,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0147",
+    "wo_id": "WO-2026-022",
+    "material_id": "MAT-074",
+    "required_qty": 13.93,
+    "allocated_qty": 13.93,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0148",
+    "wo_id": "WO-2026-022",
+    "material_id": "MAT-011",
+    "required_qty": 20500.0,
+    "allocated_qty": 20500.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-10"
+  },
+  {
+    "need_id": "WOM-0149",
+    "wo_id": "WO-2026-023",
+    "material_id": "MAT-029",
+    "required_qty": 3.93,
+    "allocated_qty": 3.93,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0150",
+    "wo_id": "WO-2026-023",
+    "material_id": "MAT-007",
+    "required_qty": 8240.0,
+    "allocated_qty": 8240.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0151",
+    "wo_id": "WO-2026-023",
+    "material_id": "MAT-009",
+    "required_qty": 8360.0,
+    "allocated_qty": 8360.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0152",
+    "wo_id": "WO-2026-023",
+    "material_id": "MAT-081",
+    "required_qty": 1.84,
+    "allocated_qty": 1.84,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0153",
+    "wo_id": "WO-2026-023",
+    "material_id": "MAT-074",
+    "required_qty": 5.57,
+    "allocated_qty": 5.57,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0154",
+    "wo_id": "WO-2026-023",
+    "material_id": "MAT-011",
+    "required_qty": 8200.0,
+    "allocated_qty": 8200.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0155",
+    "wo_id": "WO-2026-024",
+    "material_id": "MAT-029",
+    "required_qty": 1.47,
+    "allocated_qty": 1.47,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0156",
+    "wo_id": "WO-2026-024",
+    "material_id": "MAT-007",
+    "required_qty": 3090.0,
+    "allocated_qty": 3090.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0157",
+    "wo_id": "WO-2026-024",
+    "material_id": "MAT-009",
+    "required_qty": 3135.0,
+    "allocated_qty": 3135.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0158",
+    "wo_id": "WO-2026-024",
+    "material_id": "MAT-081",
+    "required_qty": 0.69,
+    "allocated_qty": 0.69,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0159",
+    "wo_id": "WO-2026-024",
+    "material_id": "MAT-074",
+    "required_qty": 2.09,
+    "allocated_qty": 2.09,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0160",
+    "wo_id": "WO-2026-024",
+    "material_id": "MAT-011",
+    "required_qty": 3075.0,
+    "allocated_qty": 3075.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0161",
+    "wo_id": "WO-2026-025",
+    "material_id": "MAT-099",
+    "required_qty": 802.37,
+    "allocated_qty": 802.37,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0162",
+    "wo_id": "WO-2026-025",
+    "material_id": "MAT-018",
+    "required_qty": 8200.0,
+    "allocated_qty": 8200.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0163",
+    "wo_id": "WO-2026-025",
+    "material_id": "MAT-102",
+    "required_qty": 4.0,
+    "allocated_qty": 4.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0164",
+    "wo_id": "WO-2026-025",
+    "material_id": "MAT-049",
+    "required_qty": 8160.0,
+    "allocated_qty": 8160.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0165",
+    "wo_id": "WO-2026-025",
+    "material_id": "MAT-063",
+    "required_qty": 120.68,
+    "allocated_qty": 120.68,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0166",
+    "wo_id": "WO-2026-025",
+    "material_id": "MAT-068",
+    "required_qty": 405.39,
+    "allocated_qty": 405.39,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0167",
+    "wo_id": "WO-2026-026",
+    "material_id": "MAT-007",
+    "required_qty": 5150.0,
+    "allocated_qty": 5150.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0168",
+    "wo_id": "WO-2026-026",
+    "material_id": "MAT-074",
+    "required_qty": 3.48,
+    "allocated_qty": 3.48,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0169",
+    "wo_id": "WO-2026-026",
+    "material_id": "MAT-015",
+    "required_qty": 5150.0,
+    "allocated_qty": 5150.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0170",
+    "wo_id": "WO-2026-026",
+    "material_id": "MAT-001",
+    "required_qty": 385.63,
+    "allocated_qty": 385.63,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0171",
+    "wo_id": "WO-2026-026",
+    "material_id": "MAT-087",
+    "required_qty": 10252.0,
+    "allocated_qty": 10252.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0172",
+    "wo_id": "WO-2026-026",
+    "material_id": "MAT-002",
+    "required_qty": 10100.0,
+    "allocated_qty": 10100.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0173",
+    "wo_id": "WO-2026-027",
+    "material_id": "MAT-029",
+    "required_qty": 3.93,
+    "allocated_qty": 3.93,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0174",
+    "wo_id": "WO-2026-027",
+    "material_id": "MAT-007",
+    "required_qty": 8240.0,
+    "allocated_qty": 8240.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0175",
+    "wo_id": "WO-2026-027",
+    "material_id": "MAT-010",
+    "required_qty": 8360.0,
+    "allocated_qty": 8360.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0176",
+    "wo_id": "WO-2026-027",
+    "material_id": "MAT-074",
+    "required_qty": 5.57,
+    "allocated_qty": 5.57,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0177",
+    "wo_id": "WO-2026-027",
+    "material_id": "MAT-015",
+    "required_qty": 8240.0,
+    "allocated_qty": 8240.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0178",
+    "wo_id": "WO-2026-027",
+    "material_id": "MAT-001",
+    "required_qty": 617.01,
+    "allocated_qty": 617.01,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0179",
+    "wo_id": "WO-2026-028",
+    "material_id": "MAT-005",
+    "required_qty": 147.08,
+    "allocated_qty": 147.08,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0180",
+    "wo_id": "WO-2026-028",
+    "material_id": "MAT-099",
+    "required_qty": 1002.96,
+    "allocated_qty": 1002.96,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0181",
+    "wo_id": "WO-2026-028",
+    "material_id": "MAT-043",
+    "required_qty": 10200.0,
+    "allocated_qty": 10200.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0182",
+    "wo_id": "WO-2026-028",
+    "material_id": "MAT-069",
+    "required_qty": 378.22,
+    "allocated_qty": 378.22,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0183",
+    "wo_id": "WO-2026-028",
+    "material_id": "MAT-018",
+    "required_qty": 10250.0,
+    "allocated_qty": 10250.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0184",
+    "wo_id": "WO-2026-028",
+    "material_id": "MAT-039",
+    "required_qty": 10200.0,
+    "allocated_qty": 10200.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0185",
+    "wo_id": "WO-2026-029",
+    "material_id": "MAT-019",
+    "required_qty": 10500.0,
+    "allocated_qty": 10500.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-20"
+  },
+  {
+    "need_id": "WOM-0186",
+    "wo_id": "WO-2026-029",
+    "material_id": "MAT-008",
+    "required_qty": 5.1,
+    "allocated_qty": 5.1,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-20"
+  },
+  {
+    "need_id": "WOM-0187",
+    "wo_id": "WO-2026-029",
+    "material_id": "MAT-071",
+    "required_qty": 232.26,
+    "allocated_qty": 232.26,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-20"
+  },
+  {
+    "need_id": "WOM-0188",
+    "wo_id": "WO-2026-029",
+    "material_id": "MAT-099",
+    "required_qty": 1002.96,
+    "allocated_qty": 1002.96,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-20"
+  },
+  {
+    "need_id": "WOM-0189",
+    "wo_id": "WO-2026-029",
+    "material_id": "MAT-018",
+    "required_qty": 10250.0,
+    "allocated_qty": 10250.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-20"
+  },
+  {
+    "need_id": "WOM-0190",
+    "wo_id": "WO-2026-029",
+    "material_id": "MAT-080",
+    "required_qty": 96.35,
+    "allocated_qty": 96.35,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-20"
+  },
+  {
+    "need_id": "WOM-0191",
+    "wo_id": "WO-2026-030",
+    "material_id": "MAT-014",
+    "required_qty": 8240.0,
+    "allocated_qty": 8240.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-21"
+  },
+  {
+    "need_id": "WOM-0192",
+    "wo_id": "WO-2026-030",
+    "material_id": "MAT-078",
+    "required_qty": 8405.0,
+    "allocated_qty": 8405.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-21"
+  },
+  {
+    "need_id": "WOM-0193",
+    "wo_id": "WO-2026-030",
+    "material_id": "MAT-030",
+    "required_qty": 359.92,
+    "allocated_qty": 359.92,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-21"
+  },
+  {
+    "need_id": "WOM-0194",
+    "wo_id": "WO-2026-030",
+    "material_id": "MAT-005",
+    "required_qty": 117.67,
+    "allocated_qty": 117.67,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-21"
+  },
+  {
+    "need_id": "WOM-0195",
+    "wo_id": "WO-2026-030",
+    "material_id": "MAT-099",
+    "required_qty": 802.37,
+    "allocated_qty": 802.37,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-21"
+  },
+  {
+    "need_id": "WOM-0196",
+    "wo_id": "WO-2026-030",
+    "material_id": "MAT-091",
+    "required_qty": 11.3,
+    "allocated_qty": 11.3,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-21"
+  },
+  {
+    "need_id": "WOM-0197",
+    "wo_id": "WO-2026-031",
+    "material_id": "MAT-003",
+    "required_qty": 8.9,
+    "allocated_qty": 8.9,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-22"
+  },
+  {
+    "need_id": "WOM-0198",
+    "wo_id": "WO-2026-031",
+    "material_id": "MAT-007",
+    "required_qty": 20600.0,
+    "allocated_qty": 20600.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-22"
+  },
+  {
+    "need_id": "WOM-0199",
+    "wo_id": "WO-2026-031",
+    "material_id": "MAT-016",
+    "required_qty": 20900.0,
+    "allocated_qty": 20900.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-22"
+  },
+  {
+    "need_id": "WOM-0200",
+    "wo_id": "WO-2026-031",
+    "material_id": "MAT-081",
+    "required_qty": 4.14,
+    "allocated_qty": 4.14,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-22"
+  },
+  {
+    "need_id": "WOM-0201",
+    "wo_id": "WO-2026-031",
+    "material_id": "MAT-074",
+    "required_qty": 13.93,
+    "allocated_qty": 13.93,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-22"
+  },
+  {
+    "need_id": "WOM-0202",
+    "wo_id": "WO-2026-031",
+    "material_id": "MAT-011",
+    "required_qty": 20500.0,
+    "allocated_qty": 20500.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-22"
+  },
+  {
+    "need_id": "WOM-0203",
+    "wo_id": "WO-2026-032",
+    "material_id": "MAT-003",
+    "required_qty": 5.34,
+    "allocated_qty": 5.34,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0204",
+    "wo_id": "WO-2026-032",
+    "material_id": "MAT-007",
+    "required_qty": 12360.0,
+    "allocated_qty": 12360.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0205",
+    "wo_id": "WO-2026-032",
+    "material_id": "MAT-016",
+    "required_qty": 12540.0,
+    "allocated_qty": 12540.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0206",
+    "wo_id": "WO-2026-032",
+    "material_id": "MAT-081",
+    "required_qty": 2.48,
+    "allocated_qty": 2.48,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0207",
+    "wo_id": "WO-2026-032",
+    "material_id": "MAT-074",
+    "required_qty": 8.36,
+    "allocated_qty": 8.36,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0208",
+    "wo_id": "WO-2026-032",
+    "material_id": "MAT-011",
+    "required_qty": 12300.0,
+    "allocated_qty": 12300.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0209",
+    "wo_id": "WO-2026-033",
+    "material_id": "MAT-029",
+    "required_qty": 7.37,
+    "allocated_qty": 7.37,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0210",
+    "wo_id": "WO-2026-033",
+    "material_id": "MAT-007",
+    "required_qty": 15450.0,
+    "allocated_qty": 15450.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0211",
+    "wo_id": "WO-2026-033",
+    "material_id": "MAT-009",
+    "required_qty": 15675.0,
+    "allocated_qty": 15675.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0212",
+    "wo_id": "WO-2026-033",
+    "material_id": "MAT-081",
+    "required_qty": 3.45,
+    "allocated_qty": 3.45,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0213",
+    "wo_id": "WO-2026-033",
+    "material_id": "MAT-074",
+    "required_qty": 10.44,
+    "allocated_qty": 10.44,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0214",
+    "wo_id": "WO-2026-033",
+    "material_id": "MAT-011",
+    "required_qty": 15375.0,
+    "allocated_qty": 15375.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0215",
+    "wo_id": "WO-2026-034",
+    "material_id": "MAT-029",
+    "required_qty": 2.95,
+    "allocated_qty": 2.95,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0216",
+    "wo_id": "WO-2026-034",
+    "material_id": "MAT-007",
+    "required_qty": 6180.0,
+    "allocated_qty": 6180.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0217",
+    "wo_id": "WO-2026-034",
+    "material_id": "MAT-009",
+    "required_qty": 6270.0,
+    "allocated_qty": 6270.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0218",
+    "wo_id": "WO-2026-034",
+    "material_id": "MAT-081",
+    "required_qty": 1.38,
+    "allocated_qty": 1.38,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0219",
+    "wo_id": "WO-2026-034",
+    "material_id": "MAT-074",
+    "required_qty": 4.18,
+    "allocated_qty": 4.18,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0220",
+    "wo_id": "WO-2026-034",
+    "material_id": "MAT-011",
+    "required_qty": 6150.0,
+    "allocated_qty": 6150.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-16"
+  },
+  {
+    "need_id": "WOM-0221",
+    "wo_id": "WO-2026-035",
+    "material_id": "MAT-099",
+    "required_qty": 1504.44,
+    "allocated_qty": 1504.44,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0222",
+    "wo_id": "WO-2026-035",
+    "material_id": "MAT-018",
+    "required_qty": 15375.0,
+    "allocated_qty": 15375.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0223",
+    "wo_id": "WO-2026-035",
+    "material_id": "MAT-102",
+    "required_qty": 8.0,
+    "allocated_qty": 8.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0224",
+    "wo_id": "WO-2026-035",
+    "material_id": "MAT-049",
+    "required_qty": 15300.0,
+    "allocated_qty": 15300.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0225",
+    "wo_id": "WO-2026-035",
+    "material_id": "MAT-063",
+    "required_qty": 226.27,
+    "allocated_qty": 226.27,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0226",
+    "wo_id": "WO-2026-035",
+    "material_id": "MAT-068",
+    "required_qty": 760.1,
+    "allocated_qty": 760.1,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-17"
+  },
+  {
+    "need_id": "WOM-0227",
+    "wo_id": "WO-2026-036",
+    "material_id": "MAT-007",
+    "required_qty": 20600.0,
+    "allocated_qty": 20600.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0228",
+    "wo_id": "WO-2026-036",
+    "material_id": "MAT-074",
+    "required_qty": 13.93,
+    "allocated_qty": 13.93,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0229",
+    "wo_id": "WO-2026-036",
+    "material_id": "MAT-015",
+    "required_qty": 20600.0,
+    "allocated_qty": 20600.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0230",
+    "wo_id": "WO-2026-036",
+    "material_id": "MAT-001",
+    "required_qty": 1542.53,
+    "allocated_qty": 1542.53,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0231",
+    "wo_id": "WO-2026-036",
+    "material_id": "MAT-087",
+    "required_qty": 41006.0,
+    "allocated_qty": 41006.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0232",
+    "wo_id": "WO-2026-036",
+    "material_id": "MAT-002",
+    "required_qty": 40400.0,
+    "allocated_qty": 40400.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0233",
+    "wo_id": "WO-2026-037",
+    "material_id": "MAT-029",
+    "required_qty": 5.89,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-25"
+  },
+  {
+    "need_id": "WOM-0234",
+    "wo_id": "WO-2026-037",
+    "material_id": "MAT-007",
+    "required_qty": 12360.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-25"
+  },
+  {
+    "need_id": "WOM-0235",
+    "wo_id": "WO-2026-037",
+    "material_id": "MAT-010",
+    "required_qty": 12540.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-25"
+  },
+  {
+    "need_id": "WOM-0236",
+    "wo_id": "WO-2026-037",
+    "material_id": "MAT-074",
+    "required_qty": 8.36,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-25"
+  },
+  {
+    "need_id": "WOM-0237",
+    "wo_id": "WO-2026-037",
+    "material_id": "MAT-015",
+    "required_qty": 12360.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-25"
+  },
+  {
+    "need_id": "WOM-0238",
+    "wo_id": "WO-2026-037",
+    "material_id": "MAT-001",
+    "required_qty": 925.52,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-25"
+  },
+  {
+    "need_id": "WOM-0239",
+    "wo_id": "WO-2026-038",
+    "material_id": "MAT-005",
+    "required_qty": 147.08,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-26"
+  },
+  {
+    "need_id": "WOM-0240",
+    "wo_id": "WO-2026-038",
+    "material_id": "MAT-099",
+    "required_qty": 1002.96,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-26"
+  },
+  {
+    "need_id": "WOM-0241",
+    "wo_id": "WO-2026-038",
+    "material_id": "MAT-043",
+    "required_qty": 10200.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-26"
+  },
+  {
+    "need_id": "WOM-0242",
+    "wo_id": "WO-2026-038",
+    "material_id": "MAT-069",
+    "required_qty": 378.22,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-26"
+  },
+  {
+    "need_id": "WOM-0243",
+    "wo_id": "WO-2026-038",
+    "material_id": "MAT-018",
+    "required_qty": 10250.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-26"
+  },
+  {
+    "need_id": "WOM-0244",
+    "wo_id": "WO-2026-038",
+    "material_id": "MAT-039",
+    "required_qty": 10200.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-26"
+  },
+  {
+    "need_id": "WOM-0245",
+    "wo_id": "WO-2026-039",
+    "material_id": "MAT-019",
+    "required_qty": 15750.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-27"
+  },
+  {
+    "need_id": "WOM-0246",
+    "wo_id": "WO-2026-039",
+    "material_id": "MAT-008",
+    "required_qty": 7.65,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-27"
+  },
+  {
+    "need_id": "WOM-0247",
+    "wo_id": "WO-2026-039",
+    "material_id": "MAT-071",
+    "required_qty": 348.4,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-27"
+  },
+  {
+    "need_id": "WOM-0248",
+    "wo_id": "WO-2026-039",
+    "material_id": "MAT-099",
+    "required_qty": 1504.44,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-27"
+  },
+  {
+    "need_id": "WOM-0249",
+    "wo_id": "WO-2026-039",
+    "material_id": "MAT-018",
+    "required_qty": 15375.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-27"
+  },
+  {
+    "need_id": "WOM-0250",
+    "wo_id": "WO-2026-039",
+    "material_id": "MAT-080",
+    "required_qty": 144.52,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-27"
+  },
+  {
+    "need_id": "WOM-0251",
+    "wo_id": "WO-2026-040",
+    "material_id": "MAT-014",
+    "required_qty": 20600.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-28"
+  },
+  {
+    "need_id": "WOM-0252",
+    "wo_id": "WO-2026-040",
+    "material_id": "MAT-078",
+    "required_qty": 21012.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-28"
+  },
+  {
+    "need_id": "WOM-0253",
+    "wo_id": "WO-2026-040",
+    "material_id": "MAT-030",
+    "required_qty": 899.81,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-28"
+  },
+  {
+    "need_id": "WOM-0254",
+    "wo_id": "WO-2026-040",
+    "material_id": "MAT-005",
+    "required_qty": 294.17,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-28"
+  },
+  {
+    "need_id": "WOM-0255",
+    "wo_id": "WO-2026-040",
+    "material_id": "MAT-099",
+    "required_qty": 2005.93,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-28"
+  },
+  {
+    "need_id": "WOM-0256",
+    "wo_id": "WO-2026-040",
+    "material_id": "MAT-091",
+    "required_qty": 28.25,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-28"
+  },
+  {
+    "need_id": "WOM-0257",
+    "wo_id": "WO-2026-041",
+    "material_id": "MAT-029",
+    "required_qty": 5.89,
+    "allocated_qty": 4.5,
+    "shortage_qty": 1.39,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0258",
+    "wo_id": "WO-2026-041",
+    "material_id": "MAT-007",
+    "required_qty": 12360.0,
+    "allocated_qty": 8384.0,
+    "shortage_qty": 3976.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0259",
+    "wo_id": "WO-2026-041",
+    "material_id": "MAT-010",
+    "required_qty": 12540.0,
+    "allocated_qty": 9824.0,
+    "shortage_qty": 2716.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0260",
+    "wo_id": "WO-2026-041",
+    "material_id": "MAT-074",
+    "required_qty": 8.36,
+    "allocated_qty": 6.59,
+    "shortage_qty": 1.77,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0261",
+    "wo_id": "WO-2026-041",
+    "material_id": "MAT-015",
+    "required_qty": 12360.0,
+    "allocated_qty": 2083.0,
+    "shortage_qty": 10277.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0262",
+    "wo_id": "WO-2026-041",
+    "material_id": "MAT-001",
+    "required_qty": 925.52,
+    "allocated_qty": 729.27,
+    "shortage_qty": 196.25,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0263",
+    "wo_id": "WO-2026-042",
+    "material_id": "MAT-003",
+    "required_qty": 6.68,
+    "allocated_qty": 4.9,
+    "shortage_qty": 1.78,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0264",
+    "wo_id": "WO-2026-042",
+    "material_id": "MAT-007",
+    "required_qty": 15450.0,
+    "allocated_qty": 11837.0,
+    "shortage_qty": 3613.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0265",
+    "wo_id": "WO-2026-042",
+    "material_id": "MAT-016",
+    "required_qty": 15675.0,
+    "allocated_qty": 4420.0,
+    "shortage_qty": 11255.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0266",
+    "wo_id": "WO-2026-042",
+    "material_id": "MAT-081",
+    "required_qty": 3.1,
+    "allocated_qty": 2.26,
+    "shortage_qty": 0.84,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0267",
+    "wo_id": "WO-2026-042",
+    "material_id": "MAT-074",
+    "required_qty": 10.44,
+    "allocated_qty": 7.07,
+    "shortage_qty": 3.37,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0268",
+    "wo_id": "WO-2026-042",
+    "material_id": "MAT-011",
+    "required_qty": 15375.0,
+    "allocated_qty": 10244.0,
+    "shortage_qty": 5131.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0269",
+    "wo_id": "WO-2026-043",
+    "material_id": "MAT-029",
+    "required_qty": 8.84,
+    "allocated_qty": 6.17,
+    "shortage_qty": 2.67,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0270",
+    "wo_id": "WO-2026-043",
+    "material_id": "MAT-007",
+    "required_qty": 18540.0,
+    "allocated_qty": 3780.0,
+    "shortage_qty": 14760.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0271",
+    "wo_id": "WO-2026-043",
+    "material_id": "MAT-009",
+    "required_qty": 18810.0,
+    "allocated_qty": 14343.0,
+    "shortage_qty": 4467.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0272",
+    "wo_id": "WO-2026-043",
+    "material_id": "MAT-081",
+    "required_qty": 4.14,
+    "allocated_qty": 3.37,
+    "shortage_qty": 0.77,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0273",
+    "wo_id": "WO-2026-043",
+    "material_id": "MAT-074",
+    "required_qty": 12.53,
+    "allocated_qty": 9.93,
+    "shortage_qty": 2.6,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0274",
+    "wo_id": "WO-2026-043",
+    "material_id": "MAT-011",
+    "required_qty": 18450.0,
+    "allocated_qty": 15066.0,
+    "shortage_qty": 3384.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0275",
+    "wo_id": "WO-2026-044",
+    "material_id": "MAT-029",
+    "required_qty": 6.88,
+    "allocated_qty": 4.85,
+    "shortage_qty": 2.03,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0276",
+    "wo_id": "WO-2026-044",
+    "material_id": "MAT-007",
+    "required_qty": 14420.0,
+    "allocated_qty": 10585.0,
+    "shortage_qty": 3835.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0277",
+    "wo_id": "WO-2026-044",
+    "material_id": "MAT-009",
+    "required_qty": 14630.0,
+    "allocated_qty": 9563.0,
+    "shortage_qty": 5067.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0278",
+    "wo_id": "WO-2026-044",
+    "material_id": "MAT-081",
+    "required_qty": 3.22,
+    "allocated_qty": 2.59,
+    "shortage_qty": 0.63,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0279",
+    "wo_id": "WO-2026-044",
+    "material_id": "MAT-074",
+    "required_qty": 9.75,
+    "allocated_qty": 6.37,
+    "shortage_qty": 3.38,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0280",
+    "wo_id": "WO-2026-044",
+    "material_id": "MAT-004",
+    "required_qty": 84.39,
+    "allocated_qty": 29.28,
+    "shortage_qty": 55.11,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0281",
+    "wo_id": "WO-2026-045",
+    "material_id": "MAT-005",
+    "required_qty": 294.17,
+    "allocated_qty": 72.51,
+    "shortage_qty": 221.66,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0282",
+    "wo_id": "WO-2026-045",
+    "material_id": "MAT-099",
+    "required_qty": 2005.93,
+    "allocated_qty": 2005.93,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0283",
+    "wo_id": "WO-2026-045",
+    "material_id": "MAT-043",
+    "required_qty": 20400.0,
+    "allocated_qty": 20400.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0284",
+    "wo_id": "WO-2026-045",
+    "material_id": "MAT-069",
+    "required_qty": 756.43,
+    "allocated_qty": 756.43,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0285",
+    "wo_id": "WO-2026-045",
+    "material_id": "MAT-018",
+    "required_qty": 20500.0,
+    "allocated_qty": 20500.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0286",
+    "wo_id": "WO-2026-045",
+    "material_id": "MAT-039",
+    "required_qty": 20400.0,
+    "allocated_qty": 20400.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0287",
+    "wo_id": "WO-2026-046",
+    "material_id": "MAT-003",
+    "required_qty": 4.45,
+    "allocated_qty": 3.73,
+    "shortage_qty": 0.72,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0288",
+    "wo_id": "WO-2026-046",
+    "material_id": "MAT-007",
+    "required_qty": 10300.0,
+    "allocated_qty": 7452.0,
+    "shortage_qty": 2848.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0289",
+    "wo_id": "WO-2026-046",
+    "material_id": "MAT-016",
+    "required_qty": 10450.0,
+    "allocated_qty": 8826.0,
+    "shortage_qty": 1624.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0290",
+    "wo_id": "WO-2026-046",
+    "material_id": "MAT-081",
+    "required_qty": 2.07,
+    "allocated_qty": 1.54,
+    "shortage_qty": 0.53,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0291",
+    "wo_id": "WO-2026-046",
+    "material_id": "MAT-074",
+    "required_qty": 6.96,
+    "allocated_qty": 5.73,
+    "shortage_qty": 1.23,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0292",
+    "wo_id": "WO-2026-046",
+    "material_id": "MAT-011",
+    "required_qty": 10250.0,
+    "allocated_qty": 1582.0,
+    "shortage_qty": 8668.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0293",
+    "wo_id": "WO-2026-047",
+    "material_id": "MAT-003",
+    "required_qty": 3.56,
+    "allocated_qty": 2.78,
+    "shortage_qty": 0.78,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0294",
+    "wo_id": "WO-2026-047",
+    "material_id": "MAT-007",
+    "required_qty": 8240.0,
+    "allocated_qty": 6946.0,
+    "shortage_qty": 1294.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0295",
+    "wo_id": "WO-2026-047",
+    "material_id": "MAT-016",
+    "required_qty": 8360.0,
+    "allocated_qty": 6810.0,
+    "shortage_qty": 1550.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0296",
+    "wo_id": "WO-2026-047",
+    "material_id": "MAT-081",
+    "required_qty": 1.66,
+    "allocated_qty": 1.26,
+    "shortage_qty": 0.4,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0297",
+    "wo_id": "WO-2026-047",
+    "material_id": "MAT-074",
+    "required_qty": 5.57,
+    "allocated_qty": 3.65,
+    "shortage_qty": 1.92,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0298",
+    "wo_id": "WO-2026-047",
+    "material_id": "MAT-013",
+    "required_qty": 8200.0,
+    "allocated_qty": 2252.0,
+    "shortage_qty": 5948.0,
+    "need_date": "2026-05-15"
+  },
+  {
+    "need_id": "WOM-0299",
+    "wo_id": "WO-2026-048",
+    "material_id": "MAT-029",
+    "required_qty": 4.42,
+    "allocated_qty": 3.03,
+    "shortage_qty": 1.39,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0300",
+    "wo_id": "WO-2026-048",
+    "material_id": "MAT-007",
+    "required_qty": 9270.0,
+    "allocated_qty": 6719.0,
+    "shortage_qty": 2551.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0301",
+    "wo_id": "WO-2026-048",
+    "material_id": "MAT-010",
+    "required_qty": 9405.0,
+    "allocated_qty": 2035.0,
+    "shortage_qty": 7370.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0302",
+    "wo_id": "WO-2026-048",
+    "material_id": "MAT-074",
+    "required_qty": 6.27,
+    "allocated_qty": 4.51,
+    "shortage_qty": 1.76,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0303",
+    "wo_id": "WO-2026-048",
+    "material_id": "MAT-015",
+    "required_qty": 9270.0,
+    "allocated_qty": 7159.0,
+    "shortage_qty": 2111.0,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0304",
+    "wo_id": "WO-2026-048",
+    "material_id": "MAT-001",
+    "required_qty": 694.14,
+    "allocated_qty": 581.21,
+    "shortage_qty": 112.93,
+    "need_date": "2026-05-14"
+  },
+  {
+    "need_id": "WOM-0305",
+    "wo_id": "WO-2026-049",
+    "material_id": "MAT-029",
+    "required_qty": 7.86,
+    "allocated_qty": 5.44,
+    "shortage_qty": 2.42,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0306",
+    "wo_id": "WO-2026-049",
+    "material_id": "MAT-007",
+    "required_qty": 16480.0,
+    "allocated_qty": 12716.0,
+    "shortage_qty": 3764.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0307",
+    "wo_id": "WO-2026-049",
+    "material_id": "MAT-009",
+    "required_qty": 16720.0,
+    "allocated_qty": 12202.0,
+    "shortage_qty": 4518.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0308",
+    "wo_id": "WO-2026-049",
+    "material_id": "MAT-081",
+    "required_qty": 3.68,
+    "allocated_qty": 2.8,
+    "shortage_qty": 0.88,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0309",
+    "wo_id": "WO-2026-049",
+    "material_id": "MAT-074",
+    "required_qty": 11.14,
+    "allocated_qty": 7.32,
+    "shortage_qty": 3.82,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0310",
+    "wo_id": "WO-2026-049",
+    "material_id": "MAT-002",
+    "required_qty": 32320.0,
+    "allocated_qty": 6897.0,
+    "shortage_qty": 25423.0,
+    "need_date": "2026-05-18"
+  },
+  {
+    "need_id": "WOM-0311",
+    "wo_id": "WO-2026-050",
+    "material_id": "MAT-019",
+    "required_qty": 6300.0,
+    "allocated_qty": 4461.0,
+    "shortage_qty": 1839.0,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0312",
+    "wo_id": "WO-2026-050",
+    "material_id": "MAT-008",
+    "required_qty": 3.06,
+    "allocated_qty": 0.79,
+    "shortage_qty": 2.27,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0313",
+    "wo_id": "WO-2026-050",
+    "material_id": "MAT-071",
+    "required_qty": 139.36,
+    "allocated_qty": 111.7,
+    "shortage_qty": 27.66,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0314",
+    "wo_id": "WO-2026-050",
+    "material_id": "MAT-099",
+    "required_qty": 601.78,
+    "allocated_qty": 601.78,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0315",
+    "wo_id": "WO-2026-050",
+    "material_id": "MAT-018",
+    "required_qty": 6150.0,
+    "allocated_qty": 6150.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0316",
+    "wo_id": "WO-2026-050",
+    "material_id": "MAT-080",
+    "required_qty": 57.81,
+    "allocated_qty": 57.81,
+    "shortage_qty": 0.0,
+    "need_date": "2026-05-19"
+  },
+  {
+    "need_id": "WOM-0317",
+    "wo_id": "WO-2026-051",
+    "material_id": "MAT-003",
+    "required_qty": 5.34,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-08"
+  },
+  {
+    "need_id": "WOM-0318",
+    "wo_id": "WO-2026-051",
+    "material_id": "MAT-007",
+    "required_qty": 12360.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-08"
+  },
+  {
+    "need_id": "WOM-0319",
+    "wo_id": "WO-2026-051",
+    "material_id": "MAT-016",
+    "required_qty": 12540.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-08"
+  },
+  {
+    "need_id": "WOM-0320",
+    "wo_id": "WO-2026-051",
+    "material_id": "MAT-081",
+    "required_qty": 2.48,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-08"
+  },
+  {
+    "need_id": "WOM-0321",
+    "wo_id": "WO-2026-051",
+    "material_id": "MAT-074",
+    "required_qty": 8.36,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-08"
+  },
+  {
+    "need_id": "WOM-0322",
+    "wo_id": "WO-2026-051",
+    "material_id": "MAT-011",
+    "required_qty": 12300.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-08"
+  },
+  {
+    "need_id": "WOM-0323",
+    "wo_id": "WO-2026-052",
+    "material_id": "MAT-003",
+    "required_qty": 6.68,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-09"
+  },
+  {
+    "need_id": "WOM-0324",
+    "wo_id": "WO-2026-052",
+    "material_id": "MAT-007",
+    "required_qty": 15450.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-09"
+  },
+  {
+    "need_id": "WOM-0325",
+    "wo_id": "WO-2026-052",
+    "material_id": "MAT-016",
+    "required_qty": 15675.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-09"
+  },
+  {
+    "need_id": "WOM-0326",
+    "wo_id": "WO-2026-052",
+    "material_id": "MAT-081",
+    "required_qty": 3.1,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-09"
+  },
+  {
+    "need_id": "WOM-0327",
+    "wo_id": "WO-2026-052",
+    "material_id": "MAT-074",
+    "required_qty": 10.44,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-09"
+  },
+  {
+    "need_id": "WOM-0328",
+    "wo_id": "WO-2026-052",
+    "material_id": "MAT-011",
+    "required_qty": 15375.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-09"
+  },
+  {
+    "need_id": "WOM-0329",
+    "wo_id": "WO-2026-053",
+    "material_id": "MAT-029",
+    "required_qty": 4.91,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-10"
+  },
+  {
+    "need_id": "WOM-0330",
+    "wo_id": "WO-2026-053",
+    "material_id": "MAT-007",
+    "required_qty": 10300.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-10"
+  },
+  {
+    "need_id": "WOM-0331",
+    "wo_id": "WO-2026-053",
+    "material_id": "MAT-009",
+    "required_qty": 10450.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-10"
+  },
+  {
+    "need_id": "WOM-0332",
+    "wo_id": "WO-2026-053",
+    "material_id": "MAT-081",
+    "required_qty": 2.3,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-10"
+  },
+  {
+    "need_id": "WOM-0333",
+    "wo_id": "WO-2026-053",
+    "material_id": "MAT-074",
+    "required_qty": 6.96,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-10"
+  },
+  {
+    "need_id": "WOM-0334",
+    "wo_id": "WO-2026-053",
+    "material_id": "MAT-011",
+    "required_qty": 10250.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-10"
+  },
+  {
+    "need_id": "WOM-0335",
+    "wo_id": "WO-2026-054",
+    "material_id": "MAT-029",
+    "required_qty": 1.47,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-11"
+  },
+  {
+    "need_id": "WOM-0336",
+    "wo_id": "WO-2026-054",
+    "material_id": "MAT-007",
+    "required_qty": 3090.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-11"
+  },
+  {
+    "need_id": "WOM-0337",
+    "wo_id": "WO-2026-054",
+    "material_id": "MAT-009",
+    "required_qty": 3135.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-11"
+  },
+  {
+    "need_id": "WOM-0338",
+    "wo_id": "WO-2026-054",
+    "material_id": "MAT-081",
+    "required_qty": 0.69,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-11"
+  },
+  {
+    "need_id": "WOM-0339",
+    "wo_id": "WO-2026-054",
+    "material_id": "MAT-074",
+    "required_qty": 2.09,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-11"
+  },
+  {
+    "need_id": "WOM-0340",
+    "wo_id": "WO-2026-054",
+    "material_id": "MAT-011",
+    "required_qty": 3075.0,
+    "allocated_qty": 0.0,
+    "shortage_qty": 0.0,
+    "need_date": "2026-06-11"
+  }
+]

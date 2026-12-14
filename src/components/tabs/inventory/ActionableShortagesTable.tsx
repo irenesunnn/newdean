@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Activity,
   ArrowDownUp,
   Download,
+  ExternalLink,
   Lock,
   RefreshCw,
   Zap,
@@ -22,12 +22,9 @@ import {
   PLANT_META,
   RISK_TIER_META,
   SHORTAGE_DIAGNOSIS_META,
-  formatCompactNtd,
-  formatDays,
   formatNumber,
 } from '../../../utils/formatters';
 import {
-  DataBarCell,
   EmptyState,
   PlantBadge,
   RiskBadge,
@@ -41,7 +38,7 @@ import {
   RISK_TIER_PRIORITY,
 } from './inventoryHelpers';
 
-export interface BarCrossFilter {
+export interface MatrixFilter {
   riskTier: RiskTier | null;
   inventoryStatus: InventoryStatus | null;
 }
@@ -52,8 +49,7 @@ type LocalFocusMode =
   | 'TRUE_SHORTAGE'
   | 'CRITICAL_URGENT'
   | 'WARNING'
-  | 'EXCESS'
-  | 'NEAR_EXPIRY'
+  | 'EXCESS_EXPIRY'
   | 'MRB_HOLD';
 
 type TableScopeMode = 'ACTIONABLE' | 'ALL_MATERIALS';
@@ -64,14 +60,10 @@ type SortKey =
   | 'dos_available'
   | 'dos_with_iqc'
   | 'safety_stock_days'
-  | 'risk_score'
-  | 'affected_sku_count'
-  | 'inventory_value_ntd';
+  | 'risk_score';
 
 interface EnrichedTableRow extends ActionableShortageRow {
   supplier_name: string;
-  quarantine_ncr_qty: number;
-  min_remaining_shelf_life_days: number | null;
   is_shared_elsewhere: boolean;
 }
 
@@ -80,12 +72,11 @@ interface ActionableShortagesTableProps {
   filteredMaterials: RiskMatrixPoint[];
   filters: GlobalFilterState;
   resetNonce: number;
-  crossFilter: BarCrossFilter;
+  crossFilter: MatrixFilter;
   onClearCrossFilter: () => void;
   highlightMaterialId?: string | null;
   onSelectMaterial: (materialId: string) => void;
   onNavigateTab: (tab: DashboardTabKey, opts?: NavigateTabOptions) => void;
-  onFocusTrendMaterial: (materialId: string) => void;
 }
 
 export function ActionableShortagesTable({
@@ -98,7 +89,6 @@ export function ActionableShortagesTable({
   highlightMaterialId,
   onSelectMaterial,
   onNavigateTab,
-  onFocusTrendMaterial,
 }: ActionableShortagesTableProps) {
   const [scopeMode, setScopeMode] = useState<TableScopeMode>('ACTIONABLE');
   const [focusMode, setFocusMode] = useState<LocalFocusMode>('ALL');
@@ -112,21 +102,12 @@ export function ActionableShortagesTable({
     setSortAsc(true);
   }, [resetNonce]);
 
-  // GAP-08: Automatically switch to ALL_MATERIALS when HEALTHY is selected in matrix or global filter
   useEffect(() => {
-    if (
-      crossFilter.inventoryStatus === 'HEALTHY' ||
-      filters.inventoryStatuses.includes('HEALTHY')
-    ) {
+    if (crossFilter.inventoryStatus === 'HEALTHY') {
       setScopeMode('ALL_MATERIALS');
       setFocusMode('ALL');
     }
-  }, [crossFilter.inventoryStatus, filters.inventoryStatuses]);
-
-  const trackedSet = useMemo(
-    () => new Set(bundle.inventory_view.tracked_history_material_ids),
-    [bundle.inventory_view.tracked_history_material_ids],
-  );
+  }, [crossFilter.inventoryStatus]);
 
   const actionableById = useMemo(() => {
     const map = new Map<string, ActionableShortageRow>();
@@ -136,7 +117,6 @@ export function ActionableShortagesTable({
     return map;
   }, [bundle.inventory_view.actionable_shortages]);
 
-  // Build unified enriched rows from filteredMaterials (supports both 59 actionable and all 108 materials!)
   const unifiedRows = useMemo<EnrichedTableRow[]>(() => {
     const list: EnrichedTableRow[] = [];
     for (const pt of filteredMaterials) {
@@ -151,9 +131,6 @@ export function ActionableShortagesTable({
         list.push({
           ...existing,
           supplier_name: rec.supplier_name,
-          quarantine_ncr_qty: rec.inventory.quarantine_ncr_qty,
-          min_remaining_shelf_life_days:
-            rec.inventory.min_remaining_shelf_life_days,
           is_shared_elsewhere: isSharedElsewhere,
         });
       } else {
@@ -182,15 +159,15 @@ export function ActionableShortagesTable({
           allocated_qty: inv.allocated_qty,
           available_qty: inv.available_qty,
           in_iqc_qty: inv.in_iqc_qty,
+          quarantine_ncr_qty: inv.quarantine_ncr_qty,
           on_order_qty: inv.on_order_qty,
           safety_stock_qty: inv.safety_stock_qty,
           safety_stock_days: inv.safety_stock_days,
           rop_qty: inv.rop_qty,
           dos_available: inv.dos_available,
           dos_with_iqc: inv.dos_with_iqc,
-          dos_total_supply: inv.dos_total_supply,
-          estimated_stockout_date: inv.estimated_stockout_date,
           nearest_po_eta_days: inv.nearest_po_eta_days,
+          min_remaining_shelf_life_days: inv.min_remaining_shelf_life_days,
           inventory_status: inv.inventory_status,
           shortage_diagnosis: inv.shortage_diagnosis,
           substitutability_status: mat.substitutability_status,
@@ -201,15 +178,13 @@ export function ActionableShortagesTable({
           best_alternate_feasibility: bestAlt?.switch_feasibility ?? null,
           recommended_action_zh:
             inv.inventory_status === 'HEALTHY'
-              ? '庫存水位健康，例行滾動監控'
+              ? '庫存水位正常，例行追蹤'
               : SHORTAGE_DIAGNOSIS_META[inv.shortage_diagnosis].label,
           applicable_plants: rec.filter_tags.plants,
           product_ids: rec.filter_tags.product_ids,
           oem_customers: rec.filter_tags.oem_customers,
           sterilization_methods: rec.filter_tags.sterilization_methods,
           supplier_name: rec.supplier_name,
-          quarantine_ncr_qty: inv.quarantine_ncr_qty,
-          min_remaining_shelf_life_days: inv.min_remaining_shelf_life_days,
           is_shared_elsewhere: isSharedElsewhere,
         });
       }
@@ -227,8 +202,7 @@ export function ActionableShortagesTable({
     let trueShort = 0;
     let urgent = 0;
     let warn = 0;
-    let excess = 0;
-    let nearExpiry = 0;
+    let excessExpiry = 0;
     let mrbHold = 0;
     for (const r of scopedRows) {
       if (r.shortage_diagnosis === 'IQC_BOTTLENECK_RESCUABLE') iqc += 1;
@@ -240,25 +214,26 @@ export function ActionableShortagesTable({
       )
         urgent += 1;
       if (r.inventory_status === 'WARNING') warn += 1;
-      if (r.inventory_status === 'EXCESS') excess += 1;
       if (
-        r.min_remaining_shelf_life_days !== null &&
-        r.min_remaining_shelf_life_days < 180
-      )
-        nearExpiry += 1;
+        r.inventory_status === 'EXCESS' ||
+        (r.min_remaining_shelf_life_days !== null &&
+          r.min_remaining_shelf_life_days < 180)
+      ) {
+        excessExpiry += 1;
+      }
       if (r.quarantine_ncr_qty > 0) mrbHold += 1;
     }
     return {
       all: scopedRows.length,
-      actionableTotal: unifiedRows.filter((r) => r.inventory_status !== 'HEALTHY')
-        .length,
+      actionableTotal: unifiedRows.filter(
+        (r) => r.inventory_status !== 'HEALTHY',
+      ).length,
       allTotal: unifiedRows.length,
       iqc,
       trueShort,
       urgent,
       warn,
-      excess,
-      nearExpiry,
+      excessExpiry,
       mrbHold,
     };
   }, [scopedRows, unifiedRows]);
@@ -277,12 +252,11 @@ export function ActionableShortagesTable({
           );
         case 'WARNING':
           return r.inventory_status === 'WARNING';
-        case 'EXCESS':
-          return r.inventory_status === 'EXCESS';
-        case 'NEAR_EXPIRY':
+        case 'EXCESS_EXPIRY':
           return (
-            r.min_remaining_shelf_life_days !== null &&
-            r.min_remaining_shelf_life_days < 180
+            r.inventory_status === 'EXCESS' ||
+            (r.min_remaining_shelf_life_days !== null &&
+              r.min_remaining_shelf_life_days < 180)
           );
         case 'MRB_HOLD':
           return r.quarantine_ncr_qty > 0;
@@ -324,10 +298,6 @@ export function ActionableShortagesTable({
         cmp =
           RISK_TIER_PRIORITY[a.risk_tier] - RISK_TIER_PRIORITY[b.risk_tier] ||
           b.risk_score - a.risk_score;
-      } else if (sortKey === 'affected_sku_count') {
-        cmp = b.affected_sku_count - a.affected_sku_count;
-      } else if (sortKey === 'inventory_value_ntd') {
-        cmp = b.inventory_value_ntd - a.inventory_value_ntd;
       }
       return sortAsc ? cmp : -cmp;
     });
@@ -342,28 +312,6 @@ export function ActionableShortagesTable({
     }
   };
 
-  const totals = useMemo(() => {
-    const totalInvVal = displayedRows.reduce(
-      (s, r) => s + r.inventory_value_ntd,
-      0,
-    );
-    const avgDos =
-      displayedRows.length > 0
-        ? displayedRows.reduce((s, r) => s + r.dos_available, 0) /
-          displayedRows.length
-        : 0;
-    const avgDosIqc =
-      displayedRows.length > 0
-        ? displayedRows.reduce((s, r) => s + r.dos_with_iqc, 0) /
-          displayedRows.length
-        : 0;
-    const maxInvVal = displayedRows.reduce(
-      (m, r) => Math.max(m, r.inventory_value_ntd),
-      1,
-    );
-    return { totalInvVal, avgDos, avgDosIqc, maxInvVal };
-  }, [displayedRows]);
-
   const handleExportCsv = () => {
     exportRowsToCsv(
       `dalong_inventory_alerts_${bundle.meta.snapshot_date}.csv`,
@@ -375,15 +323,13 @@ export function ActionableShortagesTable({
         '倉儲廠區',
         '風險分級',
         '風險分',
-        '庫存燈號',
+        '庫存狀態',
         '可用DOS(天)',
         '含IQC_DOS(天)',
         '安全天數',
         '可用量',
         '待檢量',
         'MRB隔離量',
-        '最短餘效(天)',
-        '庫存金額(NTD)',
         '缺料診斷',
         '處置建議',
       ],
@@ -402,8 +348,6 @@ export function ActionableShortagesTable({
         r.available_qty,
         r.in_iqc_qty,
         r.quarantine_ncr_qty,
-        r.min_remaining_shelf_life_days ?? '',
-        Math.round(r.inventory_value_ntd),
         SHORTAGE_DIAGNOSIS_META[r.shortage_diagnosis].shortLabel,
         r.recommended_action_zh,
       ]),
@@ -440,16 +384,10 @@ export function ActionableShortagesTable({
       tone: 'danger',
     },
     { key: 'WARNING', label: '觸及 ROP', count: counts.warn, tone: 'amber' },
-    { key: 'EXCESS', label: '超儲', count: counts.excess },
-    {
-      key: 'NEAR_EXPIRY',
-      label: '近效期 <180天 (FEFO)',
-      count: counts.nearExpiry,
-      tone: 'amber',
-    },
+    { key: 'EXCESS_EXPIRY', label: '超儲 / 近效期', count: counts.excessExpiry },
     {
       key: 'MRB_HOLD',
-      label: 'MRB 隔離凍結',
+      label: 'MRB 隔離',
       count: counts.mrbHold,
       tone: 'danger',
     },
@@ -460,30 +398,29 @@ export function ActionableShortagesTable({
 
   return (
     <SectionCard
-      title="安全庫存預警與雙口徑診斷明細表 (Safety Stock Alert Table)"
-      subtitle="並列對比「可用 DOS」與「含待檢 DOS」，整合 MRB 隔離、近效期 FEFO 警示與跨頁急排/換料按鈕"
-      metaRight={`共 ${displayedRows.length} 筆 · 點擊欄標排序`}
+      title="待辦物料預警與缺料診斷清單"
+      metaRight={`共 ${displayedRows.length} 筆`}
       action={
-        <div className="flex items-center gap-1.5 flex-wrap">
-          <div className="inline-flex border border-[#D1D5DB] rounded-[2px] overflow-hidden text-[11px]">
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="inline-flex border border-[#CBD5E1] rounded-[2px] overflow-hidden text-[11px]">
             <button
               type="button"
               onClick={() => setScopeMode('ACTIONABLE')}
-              className={`px-2 py-0.5 font-semibold transition-colors tabular-nums ${
+              className={`px-2.5 py-1 font-semibold transition-colors tabular-nums ${
                 scopeMode === 'ACTIONABLE'
-                  ? 'bg-[#1F2937] text-white'
-                  : 'bg-[#F9FAFB] text-[#4B5563] hover:bg-[#F3F4F6]'
+                  ? 'bg-[#1E293B] text-white'
+                  : 'bg-white text-[#475569] hover:bg-[#F8FAFC]'
               }`}
             >
-              關注料 ({counts.actionableTotal})
+              待關注 ({counts.actionableTotal})
             </button>
             <button
               type="button"
               onClick={() => setScopeMode('ALL_MATERIALS')}
-              className={`px-2 py-0.5 font-semibold transition-colors tabular-nums ${
+              className={`px-2.5 py-1 font-semibold transition-colors tabular-nums ${
                 scopeMode === 'ALL_MATERIALS'
-                  ? 'bg-[#1F2937] text-white'
-                  : 'bg-[#F9FAFB] text-[#4B5563] hover:bg-[#F3F4F6]'
+                  ? 'bg-[#1E293B] text-white'
+                  : 'bg-white text-[#475569] hover:bg-[#F8FAFC]'
               }`}
             >
               全部料號 ({counts.allTotal})
@@ -493,8 +430,7 @@ export function ActionableShortagesTable({
             type="button"
             onClick={handleExportCsv}
             disabled={displayedRows.length === 0}
-            className="inline-flex items-center gap-1 rounded-[2px] border border-[#D1D5DB] bg-white hover:bg-[#F3F4F6] disabled:opacity-40 text-[#374151] px-2 py-0.5 text-[11px] font-semibold transition-colors"
-            title="匯出目前篩選明細為 UTF-8 CSV 檔"
+            className="inline-flex items-center gap-1 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] disabled:opacity-40 text-[#334155] px-2.5 py-1 text-[11px] font-semibold transition-colors"
           >
             <Download className="h-3 w-3" />
             匯出 CSV
@@ -503,9 +439,9 @@ export function ActionableShortagesTable({
       }
       noPadding
     >
-      {/* Focus Filter Toolbar */}
-      <div className="px-3 py-2 border-b border-[#E5E7EB] bg-[#F9FAFB] flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1">
+      {/* Quick Focus Toolbar */}
+      <div className="px-3 py-2 border-b border-[#E2E8F0] bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {pills.map((pill) => {
             const active = focusMode === pill.key;
             return (
@@ -513,10 +449,10 @@ export function ActionableShortagesTable({
                 key={pill.key}
                 type="button"
                 onClick={() => setFocusMode(pill.key)}
-                className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold transition-colors tabular-nums ${
+                className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold transition-colors tabular-nums ${
                   active
-                    ? 'bg-[#118DFF] text-white border-[#118DFF]'
-                    : 'bg-white text-[#374151] border-[#D1D5DB] hover:border-[#118DFF]'
+                    ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                    : 'bg-white text-[#334155] border-[#CBD5E1] hover:border-[#1D4ED8]'
                 }`}
               >
                 <span>{pill.label}</span>
@@ -528,7 +464,7 @@ export function ActionableShortagesTable({
                         ? 'bg-[#FEE2E2] text-[#991B1B]'
                         : pill.tone === 'amber' && pill.count > 0
                           ? 'bg-[#FEF3C7] text-[#92400E]'
-                          : 'bg-[#F3F4F6] text-[#4B5563]'
+                          : 'bg-[#F1F5F9] text-[#475569]'
                   }`}
                 >
                   {pill.count}
@@ -537,16 +473,16 @@ export function ActionableShortagesTable({
             );
           })}
         </div>
-        <span className="text-[10.5px] text-[#6B7280]">
-          點擊料號開啟 360° 全景抽屜
+        <span className="text-[11px] text-[#64748B]">
+          點選料號查看完整資料與 BOM
         </span>
       </div>
 
       {displayedRows.length === 0 ? (
         <div className="p-4">
           <EmptyState
-            title="查無符合條件的庫存料號"
-            description="請調整上方診斷條件、切換「全部料號」或清除視覺交叉篩選。"
+            title="查無符合條件的料號"
+            description="請調整篩選標籤、切換「全部料號」或重設篩選條件。"
             action={
               <div className="flex items-center gap-2">
                 {scopeMode === 'ACTIONABLE' && counts.allTotal > 0 && (
@@ -556,25 +492,25 @@ export function ActionableShortagesTable({
                       setScopeMode('ALL_MATERIALS');
                       setFocusMode('ALL');
                     }}
-                    className="rounded-[2px] bg-[#118DFF] px-3 py-1 text-[11.5px] font-semibold text-white hover:bg-[#0B74D4]"
+                    className="rounded-[2px] bg-[#1D4ED8] px-3 py-1 text-[11.5px] font-semibold text-white hover:bg-[#1E40AF]"
                   >
-                    切換至全部料號 ({counts.allTotal})
+                    顯示全部料號 ({counts.allTotal})
                   </button>
                 )}
                 {hasCrossFilter && (
                   <button
                     type="button"
                     onClick={onClearCrossFilter}
-                    className="rounded-[2px] border border-[#D1D5DB] bg-white px-3 py-1 text-[11.5px] font-semibold text-[#374151] hover:bg-[#F3F4F6]"
+                    className="rounded-[2px] border border-[#CBD5E1] bg-white px-3 py-1 text-[11.5px] font-semibold text-[#334155] hover:bg-[#F8FAFC]"
                   >
-                    清除交叉篩選
+                    清除矩陣篩選
                   </button>
                 )}
                 {focusMode !== 'ALL' && (
                   <button
                     type="button"
                     onClick={() => setFocusMode('ALL')}
-                    className="rounded-[2px] border border-[#D1D5DB] bg-white px-3 py-1 text-[11.5px] font-semibold text-[#374151] hover:bg-[#F3F4F6]"
+                    className="rounded-[2px] border border-[#CBD5E1] bg-white px-3 py-1 text-[11.5px] font-semibold text-[#334155] hover:bg-[#F8FAFC]"
                   >
                     顯示全部
                   </button>
@@ -584,15 +520,15 @@ export function ActionableShortagesTable({
           />
         </div>
       ) : (
-        <div className="overflow-auto max-h-[380px]">
-          <table className="rpt-table min-w-[1140px]">
+        <div className="overflow-auto max-h-[420px]">
+          <table className="rpt-table min-w-[980px]">
             <thead>
               <tr>
                 <th
                   onClick={() => handleSort('material_code')}
                   className="cursor-pointer select-none"
                 >
-                  料號 / 名稱{sortArrow('material_code')}
+                  料號 / 品名{sortArrow('material_code')}
                 </th>
                 <th>廠區 / 滅菌</th>
                 <th
@@ -607,14 +543,14 @@ export function ActionableShortagesTable({
                 >
                   <span className="inline-flex items-center gap-1 justify-end">
                     可用 DOS{sortArrow('dos_available')}
-                    <ArrowDownUp className="h-2.5 w-2.5 opacity-60" />
+                    <ArrowDownUp className="h-3 w-3 opacity-50" />
                   </span>
                 </th>
                 <th
                   onClick={() => handleSort('dos_with_iqc')}
                   className="cursor-pointer select-none text-right"
                 >
-                  含 IQC DOS{sortArrow('dos_with_iqc')}
+                  含待檢 DOS{sortArrow('dos_with_iqc')}
                 </th>
                 <th
                   onClick={() => handleSort('safety_stock_days')}
@@ -622,14 +558,8 @@ export function ActionableShortagesTable({
                 >
                   安全天數{sortArrow('safety_stock_days')}
                 </th>
-                <th
-                  onClick={() => handleSort('inventory_value_ntd')}
-                  className="cursor-pointer select-none text-right"
-                >
-                  庫存金額 (NTD){sortArrow('inventory_value_ntd')}
-                </th>
-                <th>跨痛點診斷與處置建議</th>
-                <th className="text-right">即時行動</th>
+                <th>缺料診斷</th>
+                <th className="text-right">待辦行動</th>
               </tr>
             </thead>
             <tbody>
@@ -640,91 +570,63 @@ export function ActionableShortagesTable({
                 const isTrueShortage =
                   row.shortage_diagnosis ===
                   'TRUE_SHORTAGE_NEEDS_ALT_OR_EXPEDITE';
-                const hasTrend = trackedSet.has(row.material_id);
                 const isNearExpiry =
                   row.min_remaining_shelf_life_days !== null &&
                   row.min_remaining_shelf_life_days < 180;
-
-                const dosBarColor =
-                  row.dos_available < 7
-                    ? '#C83232'
-                    : row.dos_available < row.safety_stock_days
-                      ? '#D97706'
-                      : '#118DFF';
 
                 return (
                   <tr
                     key={row.material_id}
                     className={
                       isHighlighted
-                        ? '!bg-[#EFF6FF] ring-1 ring-inset ring-[#118DFF]'
+                        ? '!bg-[#EFF6FF] ring-1 ring-inset ring-[#1D4ED8]'
                         : ''
                     }
                   >
-                    {/* Material Identity */}
-                    <td className="max-w-[260px]">
+                    <td className="max-w-[280px]">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <button
                           type="button"
                           onClick={() => onSelectMaterial(row.material_id)}
-                          className="font-mono font-bold text-[#1E40AF] hover:text-[#118DFF] hover:underline text-left"
+                          className="font-mono font-bold text-[#1D4ED8] hover:underline text-left"
                         >
                           {row.material_code}
                         </button>
-                        <span className="text-[10px] font-mono text-[#6B7280]">
+                        <span className="text-[10.5px] font-mono text-[#64748B]">
                           {row.material_id}
                         </span>
-                        {isHighlighted && (
-                          <span className="rounded-[2px] bg-[#118DFF] px-1 py-0 text-[9.5px] font-bold text-white">
-                            焦點
-                          </span>
-                        )}
-                        {hasTrend && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onFocusTrendMaterial(row.material_id)
-                            }
-                            title="於上方趨勢圖檢視此料號"
-                            className="inline-flex items-center gap-0.5 rounded-[2px] border border-[#D1D5DB] bg-white px-1 py-0 text-[9.5px] font-semibold text-[#4B5563] hover:border-[#118DFF] hover:text-[#1E40AF]"
-                          >
-                            <Activity className="h-2.5 w-2.5" />
-                            趨勢
-                          </button>
-                        )}
                       </div>
                       <button
                         type="button"
                         onClick={() => onSelectMaterial(row.material_id)}
-                        className="text-[11.5px] font-medium text-[#1F2937] hover:text-[#1E40AF] text-left line-clamp-1 mt-0.5"
+                        className="text-[12px] font-medium text-[#0F172A] hover:text-[#1D4ED8] text-left line-clamp-1 mt-0.5"
                         title={row.material_name}
                       >
                         {row.material_name}
                       </button>
-                      <div className="flex flex-wrap items-center gap-1 mt-0.5 text-[10px] text-[#6B7280]">
-                        <span className="truncate max-w-[140px]">
+                      <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10.5px] text-[#64748B]">
+                        <span className="truncate max-w-[150px]">
                           {row.supplier_name.split(' ')[0]}
                         </span>
                         {row.oem_customer_lock && (
-                          <span className="inline-flex items-center gap-0.5 rounded-[2px] bg-[#FEE2E2] text-[#991B1B] px-1 py-0 font-bold">
+                          <span className="inline-flex items-center gap-0.5 rounded-[2px] bg-[#FEE2E2] text-[#991B1B] px-1 py-0 font-semibold">
                             <Lock className="h-2.5 w-2.5" />
-                            OEM鎖
+                            OEM 鎖定
                           </span>
                         )}
                         {isNearExpiry && (
-                          <span className="rounded-[2px] bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] px-1 py-0 font-bold tabular-nums">
-                            近效期 {row.min_remaining_shelf_life_days}d (FEFO)
+                          <span className="rounded-[2px] bg-[#FEF3C7] text-[#92400E] px-1 py-0 font-semibold tabular-nums">
+                            餘效 {row.min_remaining_shelf_life_days}d
                           </span>
                         )}
                         {row.quarantine_ncr_qty > 0 && (
                           <span className="rounded-[2px] bg-[#FEE2E2] text-[#991B1B] px-1 py-0 font-semibold tabular-nums">
-                            MRB隔離 {formatNumber(row.quarantine_ncr_qty)}
+                            MRB {formatNumber(row.quarantine_ncr_qty)}
                           </span>
                         )}
                       </div>
                     </td>
 
-                    {/* Plant & Sterilization */}
                     <td>
                       <div className="flex flex-col items-start gap-1">
                         <PlantBadge plant={row.warehouse_plant_code} compact />
@@ -733,14 +635,13 @@ export function ActionableShortagesTable({
                           compact
                         />
                         {row.is_shared_elsewhere && (
-                          <span className="text-[9.5px] font-semibold text-[#1E40AF] bg-[#EFF6FF] border border-[#BFDBFE] px-1 rounded-[2px]">
-                            雙廠共用·主倉土城
+                          <span className="text-[10px] font-semibold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-1 rounded-[2px]">
+                            雙廠共用
                           </span>
                         )}
                       </div>
                     </td>
 
-                    {/* Risk & Status */}
                     <td>
                       <div className="flex flex-col items-start gap-1">
                         <RiskBadge tier={row.risk_tier} compact />
@@ -748,147 +649,99 @@ export function ActionableShortagesTable({
                       </div>
                     </td>
 
-                    {/* Available DOS with Conditional Data Bar */}
-                    <td className="text-right">
-                      <DataBarCell
-                        value={Math.min(60, row.dos_available)}
-                        maxValue={60}
-                        barColor={dosBarColor}
-                        label={`${row.dos_available.toFixed(1)} d`}
-                        valueClassName={
+                    <td className="text-right font-mono tabular-nums whitespace-nowrap">
+                      <span
+                        className={`font-bold ${
                           row.dos_available <= 3
-                            ? 'text-[#C83232]'
+                            ? 'text-[#B91C1C]'
                             : row.dos_available < row.safety_stock_days
-                              ? 'text-[#D97706]'
-                              : 'text-[#1F2937]'
-                        }
-                      />
+                              ? 'text-[#B45309]'
+                              : 'text-[#0F172A]'
+                        }`}
+                      >
+                        {row.dos_available.toFixed(1)} 天
+                      </span>
                     </td>
 
-                    {/* DOS With IQC */}
                     <td className="text-right font-mono tabular-nums whitespace-nowrap">
                       <span
                         className={`font-bold ${
                           isIqcRescuable
-                            ? 'text-[#0D9488]'
+                            ? 'text-[#0F766E]'
                             : row.dos_with_iqc > row.dos_available
-                              ? 'text-[#118DFF]'
-                              : 'text-[#4B5563]'
+                              ? 'text-[#1D4ED8]'
+                              : 'text-[#64748B]'
                         }`}
                       >
-                        {row.dos_with_iqc.toFixed(1)} d
+                        {row.dos_with_iqc.toFixed(1)} 天
                       </span>
                       {isIqcRescuable && (
-                        <div className="text-[10px] text-[#065F46] font-bold">
-                          +{(row.dos_with_iqc - row.dos_available).toFixed(1)}d
+                        <div className="text-[10px] text-[#0F766E] font-bold">
+                          +{(row.dos_with_iqc - row.dos_available).toFixed(1)} 天
                         </div>
                       )}
                     </td>
 
-                    {/* Safety Stock Days */}
-                    <td className="text-right font-mono tabular-nums text-[#4B5563] whitespace-nowrap">
-                      {row.safety_stock_days.toFixed(1)} d
+                    <td className="text-right font-mono tabular-nums text-[#475569] whitespace-nowrap">
+                      {row.safety_stock_days.toFixed(1)} 天
                     </td>
 
-                    {/* Inventory Value with Conditional Data Bar */}
-                    <td className="text-right">
-                      <DataBarCell
-                        value={row.inventory_value_ntd}
-                        maxValue={totals.maxInvVal}
-                        barColor="#12239E"
-                        label={formatNumber(Math.round(row.inventory_value_ntd))}
+                    <td className="max-w-[230px]">
+                      <ShortageDiagnosisBadge
+                        diagnosis={row.shortage_diagnosis}
+                        compact
                       />
-                    </td>
-
-                    {/* Diagnosis & Recommended Action */}
-                    <td className="max-w-[240px]">
-                      <div className="flex flex-col items-start gap-1">
-                        <ShortageDiagnosisBadge
-                          diagnosis={row.shortage_diagnosis}
-                          compact
-                        />
-                        <span className="text-[11px] text-[#4B5563] leading-snug line-clamp-2">
-                          {row.recommended_action_zh}
-                        </span>
+                      <div
+                        className="text-[11px] text-[#475569] mt-0.5 line-clamp-1"
+                        title={row.recommended_action_zh}
+                      >
+                        {row.recommended_action_zh}
                       </div>
                     </td>
 
-                    {/* Immediate Action */}
                     <td className="text-right whitespace-nowrap">
-                      <div className="flex flex-col items-end gap-1">
-                        {isIqcRescuable ? (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onNavigateTab('iqc_triage', {
-                                highlightMaterialId: row.material_id,
-                                highlightLotId: row.urgent_iqc_lot_id,
-                              })
-                            }
-                            className="inline-flex items-center gap-1 rounded-[2px] bg-[#118DFF] hover:bg-[#0B74D4] text-white px-2 py-1 text-[11px] font-semibold transition-colors"
-                          >
-                            <Zap className="h-3 w-3" />
-                            IQC 急排
-                          </button>
-                        ) : isTrueShortage ? (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onNavigateTab('risk_alternates', {
-                                highlightMaterialId: row.material_id,
-                              })
-                            }
-                            className="inline-flex items-center gap-1 rounded-[2px] bg-[#C83232] hover:bg-[#A62626] text-white px-2 py-1 text-[11px] font-semibold transition-colors"
-                          >
-                            <RefreshCw className="h-3 w-3" />
-                            快查替代
-                          </button>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onNavigateTab('risk_alternates', {
-                                highlightMaterialId: row.material_id,
-                              })
-                            }
-                            className="inline-flex items-center gap-1 rounded-[2px] border border-[#D1D5DB] bg-white hover:border-[#118DFF] hover:text-[#1E40AF] text-[#374151] px-2 py-1 text-[11px] font-semibold transition-colors"
-                          >
-                            替代料
-                          </button>
-                        )}
-                        {row.best_alternate_feasibility === 'IMMEDIATE_RESCUE' &&
-                          row.best_alternate_code && (
-                            <span className="text-[10px] font-mono font-bold text-[#065F46] bg-[#D1FAE5] px-1 rounded-[2px]">
-                              AVL:{row.best_alternate_code}
-                            </span>
-                          )}
-                      </div>
+                      {isIqcRescuable ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onNavigateTab('iqc_triage', {
+                              highlightMaterialId: row.material_id,
+                              highlightLotId: row.urgent_iqc_lot_id,
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-[2px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                        >
+                          <Zap className="h-3 w-3" />
+                          急排 IQC
+                        </button>
+                      ) : isTrueShortage ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onNavigateTab('risk_alternates', {
+                              highlightMaterialId: row.material_id,
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-[2px] bg-[#B91C1C] hover:bg-[#991B1B] text-white px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                        >
+                          <RefreshCw className="h-3 w-3" />
+                          查替代料
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onSelectMaterial(row.material_id)}
+                          className="inline-flex items-center gap-1 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#334155] px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                        >
+                          明細
+                          <ExternalLink className="h-3 w-3" />
+                        </button>
+                      )}
                     </td>
                   </tr>
                 );
               })}
             </tbody>
-            <tfoot>
-              <tr>
-                <td colSpan={3}>
-                  總計 / 平均（{displayedRows.length} 料號）
-                </td>
-                <td className="text-right font-mono tabular-nums">
-                  {totals.avgDos.toFixed(1)} d
-                </td>
-                <td className="text-right font-mono tabular-nums">
-                  {totals.avgDosIqc.toFixed(1)} d
-                </td>
-                <td className="text-right font-mono">—</td>
-                <td className="text-right font-mono tabular-nums">
-                  {formatCompactNtd(totals.totalInvVal)}
-                </td>
-                <td colSpan={2} className="text-right text-[10.5px] font-normal text-[#4B5563]">
-                  合計在庫 {formatNumber(Math.round(totals.totalInvVal))} NTD ·
-                  平均可用 {formatDays(totals.avgDos)}
-                </td>
-              </tr>
-            </tfoot>
           </table>
         </div>
       )}

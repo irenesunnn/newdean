@@ -13,12 +13,10 @@ import type {
   ModuleCode,
   MrbDisposition,
   OemCustomerGroup,
-  PatientContactLevel,
   PlantCode,
   PlantScopeFilter,
   PoStatus,
   PriorityBand,
-  ProcurementType,
   QueueStatus,
   RegulatoryImpact,
   RiskTier,
@@ -540,15 +538,6 @@ export const PRIORITY_BAND_META: Record<PriorityBand, EnumMeta> = {
     textClass: 'text-[#1E40AF]',
     borderClass: 'border-[#93C5FD]',
     dotClass: 'bg-[#118DFF]',
-  },
-  P3_LOW: {
-    label: 'P3 低急迫緩衝',
-    shortLabel: 'P3 低急',
-    color: '#64748B',
-    bgClass: 'bg-[#E5E7EB]',
-    textClass: 'text-[#374151]',
-    borderClass: 'border-[#D1D5DB]',
-    dotClass: 'bg-[#64748B]',
   },
 };
 
@@ -1155,75 +1144,6 @@ export const AVL_GRADE_META: Record<AvlGrade, EnumMeta> = {
   },
 };
 
-export const PROCUREMENT_TYPE_META: Record<ProcurementType, EnumMeta> = {
-  PURCHASED: {
-    label: '外購件 / 原物料',
-    shortLabel: '外購',
-    color: '#118DFF',
-    bgClass: 'bg-[#DBEAFE]',
-    textClass: 'text-[#1E40AF]',
-    borderClass: 'border-[#93C5FD]',
-    dotClass: 'bg-[#118DFF]',
-  },
-  IN_HOUSE_MOLDED: {
-    label: '廠內自製射出',
-    shortLabel: '廠內射出',
-    color: '#0D9488',
-    bgClass: 'bg-[#D1FAE5]',
-    textClass: 'text-[#065F46]',
-    borderClass: 'border-[#A7F3D0]',
-    dotClass: 'bg-[#0D9488]',
-  },
-  SUBCONTRACTED: {
-    label: '委外代工塗層 / 加工',
-    shortLabel: '委外加工',
-    color: '#475569',
-    bgClass: 'bg-[#F1F5F9]',
-    textClass: 'text-[#334155]',
-    borderClass: 'border-[#CBD5E1]',
-    dotClass: 'bg-[#475569]',
-  },
-};
-
-export const PATIENT_CONTACT_META: Record<PatientContactLevel, EnumMeta> = {
-  DIRECT_TISSUE_BLOOD: {
-    label: '直接接觸組織 / 血液',
-    shortLabel: '直接接觸組織',
-    color: '#C83232',
-    bgClass: 'bg-[#FEE2E2]',
-    textClass: 'text-[#991B1B]',
-    borderClass: 'border-[#FCA5A5]',
-    dotClass: 'bg-[#C83232]',
-  },
-  INDIRECT_BARRIER_OR_GAS: {
-    label: '間接無菌屏障 / 排煙氣路',
-    shortLabel: '間接屏障/氣路',
-    color: '#D97706',
-    bgClass: 'bg-[#FEF3C7]',
-    textClass: 'text-[#92400E]',
-    borderClass: 'border-[#FCD34D]',
-    dotClass: 'bg-[#D97706]',
-  },
-  OPERATOR_HANDHELD: {
-    label: '醫師手持接觸面',
-    shortLabel: '手持接觸',
-    color: '#118DFF',
-    bgClass: 'bg-[#DBEAFE]',
-    textClass: 'text-[#1E40AF]',
-    borderClass: 'border-[#93C5FD]',
-    dotClass: 'bg-[#118DFF]',
-  },
-  NON_CONTACT: {
-    label: '非人體接觸件',
-    shortLabel: '非接觸',
-    color: '#64748B',
-    bgClass: 'bg-[#E5E7EB]',
-    textClass: 'text-[#374151]',
-    borderClass: 'border-[#D1D5DB]',
-    dotClass: 'bg-[#64748B]',
-  },
-};
-
 export const MODULE_CODE_META: Record<ModuleCode, EnumMeta> = {
   M1_HOUSING: {
     label: 'M1 上下殼體與結構',
@@ -1297,12 +1217,6 @@ export const MODULE_CODE_META: Record<ModuleCode, EnumMeta> = {
     borderClass: 'border-[#CBD5E1]',
     dotClass: 'bg-[#1E293B]',
   },
-};
-
-export const PAIN_POINT_LABELS: Record<string, string> = {
-  PAIN_1_MATERIAL_REWORK: '痛點 1｜材料防呆與重工',
-  PAIN_2_IQC_CONGESTION: '痛點 2｜IQC 集中塞車排檢',
-  PAIN_3_SHORTAGE_ALT: '痛點 3｜缺料與替代料快查',
 };
 
 const COUNTRY_ZH_MAP: Record<string, string> = {

@@ -152,8 +152,7 @@ export function ReworkParetoChart({
 
   return (
     <SectionCard
-      title="不良模式 / 根因 Pareto 柏拉圖 (COPQ 與累積 %)"
-      subtitle="80/20 關鍵防呆焦點；點擊柱體交叉篩選 KPI、月趨勢與案例知識庫"
+      title="重工損失 80/20 柏拉圖 (Pareto)"
       action={
         <div
           className="inline-flex border border-[#D1D5DB] rounded-[2px] overflow-hidden text-[11px]"

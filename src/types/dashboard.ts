@@ -1,14 +1,11 @@
 /**
- * Auto-generated TypeScript data contract for:
- *   大瓏企業股份有限公司 (New Deantronics) 電燒刀筆物料模擬資料庫
- *   Frontend Stack: React + Tailwind CSS + Recharts
- *   Target Payload: data/dashboard_bundle.json (schema_version: 1.0.0)
- *
- * Zero external dependencies. Fully compatible with TypeScript `strict: true`.
+ * Auto-generated TypeScript data contract (v2.0.0)
+ * 大瓏企業電燒刀筆 — 物料與 IQC 管理系統（課程模擬資料）
+ * Zero external dependencies. Compatible with TypeScript `strict: true`.
  */
 
 // ============================================================================
-// 1. Canonical Enum Union Types (17 Required + Supporting Enums)
+// 1. Canonical Enum Union Types
 // ============================================================================
 
 export type PlantCode = 'TU_CHENG' | 'CHIAYI_MACHOUHOU';
@@ -25,6 +22,8 @@ export type SterilizationCompatibility =
   | 'BOTH_R_AND_EO'
   | 'AUTOCLAVE_134C'
   | 'NON_STERILE';
+
+export type SterilizationFilterValue = SterilizationMethod | 'AUTOCLAVE_134C';
 
 export type OemCustomerGroup =
   | 'MEDTRONIC_VALLEYLAB'
@@ -68,11 +67,7 @@ export type InspectionType =
   | 'AQL_NORMAL'
   | 'SKIP_LOT_DTS';
 
-export type PriorityBand =
-  | 'P0_EMERGENCY'
-  | 'P1_HIGH'
-  | 'P2_NORMAL'
-  | 'P3_LOW';
+export type PriorityBand = 'P0_EMERGENCY' | 'P1_HIGH' | 'P2_NORMAL';
 
 export type InventoryStatus =
   | 'STOCKOUT'
@@ -111,14 +106,6 @@ export type QueueStatus =
   | 'IN_PROGRESS'
   | 'COMPLETED_PASS'
   | 'COMPLETED_REJECT';
-
-export type ProcurementType = 'PURCHASED' | 'IN_HOUSE_MOLDED' | 'SUBCONTRACTED';
-
-export type PatientContactLevel =
-  | 'DIRECT_TISSUE_BLOOD'
-  | 'INDIRECT_BARRIER_OR_GAS'
-  | 'OPERATOR_HANDHELD'
-  | 'NON_CONTACT';
 
 export type CompatibilityGrade =
   | 'EXACT_DROP_IN'
@@ -181,12 +168,6 @@ export type ModuleCode =
   | 'M7_ACCESSORY'
   | 'M8_PACKAGING';
 
-export type DashboardTabId =
-  | 'executive_overview'
-  | 'risk_and_alternates'
-  | 'iqc_triage'
-  | 'rework_analytics';
-
 // ============================================================================
 // 2. Meta & Global Filter State Interfaces
 // ============================================================================
@@ -197,49 +178,28 @@ export interface FilterOption {
   label_en: string;
 }
 
-export interface DemoScenarioCard {
-  scenario_id: string;
-  title_zh: string;
-  pain_point: string;
-  pain_points: string[];
-  target_tab: DashboardTabId;
-  highlight_material_id: string;
-  highlight_lot_id: string | null;
-  highlight_case_id: string | null;
-  summary_zh: string;
-  kpi_highlight: string;
-}
-
 export interface DashboardMeta {
   schema_version: string;
   company_name_zh: string;
   company_name_en: string;
+  is_simulated_data: boolean;
+  simulation_notice_zh: string;
   snapshot_date: string;
   snapshot_datetime: string;
   plant_iqc_capacity_hours: Record<PlantScopeFilter, number>;
   filters: {
     plants: FilterOption[];
     sterilization_methods: FilterOption[];
-    oem_customers: FilterOption[];
-    products: FilterOption[];
     categories: FilterOption[];
     risk_tiers: FilterOption[];
-    inventory_statuses: FilterOption[];
   };
-  demo_scenarios: DemoScenarioCard[];
 }
 
-export type SterilizationFilterValue = SterilizationMethod | 'AUTOCLAVE_134C';
-
 export interface GlobalFilterState {
-  plant: PlantCode | 'ALL';
+  plant: PlantScopeFilter;
   includeSharedPlantMaterials: boolean;
   sterilization: SterilizationFilterValue | 'ALL';
-  oemCustomer: OemCustomerGroup | 'ALL';
-  productId: string | 'ALL';
-  category: MaterialCategory | 'ALL';
-  riskTiers: RiskTier[];
-  inventoryStatuses: InventoryStatus[];
+  riskTier: RiskTier | 'ALL';
   searchQuery: string;
 }
 
@@ -266,11 +226,12 @@ export interface ExecutiveKpiSet {
   rework_case_count_12m: number;
   rework_total_copq_12m_ntd: number;
   rework_total_hours_12m: number;
-  material_gap_share_pct: number;
+  material_gap_count_share_pct: number;
+  material_gap_copq_share_pct: number;
 }
 
 // ============================================================================
-// 4. Tab 1: Inventory View Interfaces
+// 4. Tab 1: Overview & Inventory Alerts Interfaces
 // ============================================================================
 
 export interface RiskStatusBarPoint {
@@ -300,15 +261,15 @@ export interface ActionableShortageRow {
   allocated_qty: number;
   available_qty: number;
   in_iqc_qty: number;
+  quarantine_ncr_qty: number;
   on_order_qty: number;
   safety_stock_qty: number;
   safety_stock_days: number;
   rop_qty: number;
   dos_available: number;
   dos_with_iqc: number;
-  dos_total_supply: number;
-  estimated_stockout_date: string;
   nearest_po_eta_days: number | null;
+  min_remaining_shelf_life_days: number | null;
   inventory_status: InventoryStatus;
   shortage_diagnosis: ShortageDiagnosis;
   substitutability_status: SubstitutabilityStatus;
@@ -322,21 +283,6 @@ export interface ActionableShortageRow {
   product_ids: string[];
   oem_customers: OemCustomerGroup[];
   sterilization_methods: SterilizationMethod[];
-}
-
-export interface DailyHistoryPoint {
-  record_date: string;
-  on_hand_qty: number;
-  available_qty: number;
-  in_iqc_qty: number;
-  available_plus_iqc: number;
-  daily_consumed_qty: number;
-  po_received_qty: number;
-  safety_stock_qty: number;
-  rop_qty: number;
-  dos_available: number;
-  inventory_status: InventoryStatus;
-  event_annotation: string | null;
 }
 
 // ============================================================================
@@ -354,7 +300,6 @@ export interface RiskMatrixPoint {
   supply_vulnerability_score: number;
   regulatory_quality_impact_score: number;
   affected_sku_count: number;
-  annual_spend_ntd: number;
   inventory_status: InventoryStatus;
   shortage_diagnosis: ShortageDiagnosis;
   substitutability_status: SubstitutabilityStatus;
@@ -386,20 +331,16 @@ export interface EnrichedAlternateRow {
   primary_material_id: string;
   alt_material_code: string;
   alt_material_name: string;
-  alt_brand_grade: string;
   alt_supplier_id: string;
   alt_supplier_name: string;
   alt_supplier_country: string;
   alt_supplier_avl_status: AvlStatus;
   alt_supplier_avl_grade: AvlGrade;
-  linked_internal_material_id: string | null;
-  is_peer_benchmark: boolean;
   peer_reference_oem: string | null;
   alternate_status: SubstitutabilityStatus;
   sterilization_compatibility: SterilizationCompatibility;
   is_sterilization_compatible: boolean;
   oem_customer_lock_blocked: boolean;
-  latex_free_certified: boolean;
   cmr_cobalt_nickel_change: boolean;
   switch_lead_time_days: number | null;
   alt_procurement_lt_days: number;
@@ -417,7 +358,7 @@ export interface EnrichedAlternateRow {
 }
 
 // ============================================================================
-// 6. Tab 3: IQC Priority Triage View Interfaces
+// 6. Tab 3: IQC Triage View Interfaces
 // ============================================================================
 
 export interface DailyIqcLoadPoint {
@@ -461,7 +402,7 @@ export interface UrgentLotComparisonPoint {
   material_name: string;
   plant_code: PlantCode;
   priority_band: PriorityBand;
-  urgency_score: number;
+  days_to_line_down: number;
   linked_wo_id: string | null;
   fifo_wait_hours: number;
   smart_wait_hours: number;
@@ -494,35 +435,23 @@ export interface IqcLotBaseRecord {
   lot_qty: number;
   uom: string;
   inspection_type: InspectionType;
-  aql_plan: string;
   sample_size: number;
   est_inspection_hours: number;
   skip_lot_revoked_flag: boolean;
   rework_watchpoint_count: number;
-  has_rework_watchpoint: boolean;
   linked_wo_id: string | null;
   linked_wo_deadline_datetime: string | null;
   days_to_line_down: number;
-  is_line_down_override: boolean;
   waiting_days: number;
-  sla_breach_flag: boolean;
-  u_linedown: number;
-  u_inventory: number;
-  u_risk: number;
-  u_efficiency: number;
-  u_aging: number;
-  urgency_score: number;
+  aging_guard_triggered: boolean;
+  dispatch_rule_reason: string;
   priority_band: PriorityBand;
   queue_status: QueueStatus;
-  fifo_rank: number | null;
   fifo_plant_rank: number | null;
-  fifo_est_start_datetime: string | null;
   fifo_est_complete_datetime: string | null;
   fifo_wait_hours: number | null;
   fifo_causes_line_down: boolean | null;
-  smart_rank: number | null;
   smart_plant_rank: number | null;
-  smart_est_start_datetime: string | null;
   smart_est_complete_datetime: string | null;
   smart_wait_hours: number | null;
   smart_causes_line_down: boolean | null;
@@ -562,20 +491,9 @@ export interface ParetoPoint {
   is_material_mastery_gap?: boolean;
 }
 
-export interface MonthlyReworkTrendPoint {
-  month: string;
-  case_count: number;
-  material_gap_case_count: number;
-  material_gap_copq_ntd: number;
-  other_copq_ntd: number;
-  total_copq_ntd: number;
-  rework_hours: number;
-}
-
 export interface SupplierScorecardPoint {
   supplier_id: string;
   supplier_name: string;
-  supplier_name_en: string;
   country_region: string;
   supplier_tier: SupplierTier;
   avl_status: AvlStatus;
@@ -597,7 +515,6 @@ export interface EnrichedReworkCaseRow {
   ncr_no: string;
   capa_scar_no: string | null;
   occurred_date: string;
-  occurred_month: string;
   plant_code: PlantCode;
   sterilization_method: SterilizationMethod;
   material_id: string;
@@ -619,34 +536,28 @@ export interface EnrichedReworkCaseRow {
   root_cause_category: RootCauseCategory;
   root_cause_label_zh: string;
   is_material_mastery_gap: boolean;
-  is_unverified_substitution: boolean;
   mrb_disposition: MrbDisposition;
-  rework_wi_no: string;
-  reverification_passed: boolean;
   capa_status: CapaStatus;
-  affected_qty: number;
-  reworked_qty: number;
   scrapped_qty: number;
   rework_hours: number;
-  line_stoppage_hours: number;
   rework_labor_and_test_cost_ntd: number;
   scrap_cost_ntd: number;
   total_copq_ntd: number;
   material_spec_sensitivity: string;
-  capa_action_summary: string;
   iqc_watchpoint: string;
   production_watchpoint: string;
 }
 
 // ============================================================================
-// 8. Drill-Down View 5: Material 360° Index Interfaces
+// 8. Drill-Down View: Material Detail Drawer Interfaces
 // ============================================================================
 
-export interface RadarAxisPoint {
-  axis: 'sourcing' | 'regulatory' | 'leadtime' | 'quality' | 'volatility';
+export interface RiskFactorItem {
+  key: 'sourcing' | 'leadtime' | 'regulatory' | 'quality';
+  axis: 'X' | 'Y';
   label_zh: string;
+  weight_pct: number;
   score: number;
-  full_mark: number;
 }
 
 export interface BomWhereUsedItem {
@@ -676,33 +587,25 @@ export interface MaterialMasterRecord {
   material_id: string;
   material_code: string;
   material_name: string;
-  material_name_en: string;
   material_category: MaterialCategory;
   bom_level: 1 | 2;
-  procurement_type: ProcurementType;
   uom: string;
   primary_plant_code: MaterialPlantScope;
   sterilization_compatibility: SterilizationCompatibility;
   oem_customer_lock: boolean;
-  oem_locked_customer: OemCustomerGroup | null;
   is_single_source: boolean;
-  patient_contact_level: PatientContactLevel;
   iso10993_required: boolean;
   cmr_cobalt_nickel_flag: boolean;
-  latex_free_certified: boolean;
   pfas_regulated_flag: boolean;
   critical_spec_tolerance: string;
   shelf_life_months: number | null;
   primary_supplier_id: string;
   unit_cost_ntd: number;
-  price_volatility_12m_pct: number;
   moq: number;
   lead_time_days: number;
   lead_time_std_days: number;
   std_iqc_turnaround_days: number;
-  annual_spend_ntd: number;
   std_inspection_type: InspectionType;
-  std_aql_level: string;
   std_inspection_hours: number;
   dppm_12m: number;
   rework_case_count_12m: number;
@@ -710,7 +613,6 @@ export interface MaterialMasterRecord {
   score_regulatory: number;
   score_leadtime: number;
   score_quality: number;
-  score_volatility: number;
   risk_score: number;
   risk_tier_override_flag: boolean;
   risk_tier: RiskTier;
@@ -720,13 +622,12 @@ export interface MaterialMasterRecord {
   affected_sku_count: number;
 }
 
-export interface InventoryLevelRecord {
+export interface InventorySnapshotRecord {
   material_id: string;
   snapshot_date: string;
   warehouse_plant_code: PlantCode;
   on_hand_qty: number;
   allocated_qty: number;
-  net_balance_qty: number;
   available_qty: number;
   in_iqc_qty: number;
   quarantine_ncr_qty: number;
@@ -743,8 +644,6 @@ export interface InventoryLevelRecord {
   max_stock_qty: number;
   dos_available: number;
   dos_with_iqc: number;
-  dos_total_supply: number;
-  estimated_stockout_date: string;
   min_remaining_shelf_life_days: number | null;
   inventory_status: InventoryStatus;
   shortage_diagnosis: ShortageDiagnosis;
@@ -756,14 +655,12 @@ export interface PurchaseOrderRecord {
   material_id: string;
   supplier_id: string;
   plant_code: PlantCode;
-  order_date: string;
   original_eta_date: string;
   expected_delivery_date: string;
   actual_arrival_date: string | null;
   order_qty: number;
   received_qty: number;
   open_qty: number;
-  unit_price_ntd: number;
   po_amount_ntd: number;
   po_status: PoStatus;
   is_delayed: boolean;
@@ -781,21 +678,21 @@ export interface MaterialFilterTags {
 export interface Material360Record {
   material: MaterialMasterRecord;
   supplier_name: string;
-  radar_5d_data: RadarAxisPoint[];
+  risk_4d_breakdown: RiskFactorItem[];
   where_used_products: BomWhereUsedItem[];
   parent_components: BomMaterialRelationItem[];
   child_raw_materials: BomMaterialRelationItem[];
-  inventory: InventoryLevelRecord;
+  inventory: InventorySnapshotRecord;
   open_pos: PurchaseOrderRecord[];
   active_iqc_lots: IqcLotBaseRecord[];
   alternates: EnrichedAlternateRow[];
   rework_history: EnrichedReworkCaseRow[];
-  has_60d_history: boolean;
+  shortage_wo_ids: string[];
   filter_tags: MaterialFilterTags;
 }
 
 // ============================================================================
-// 9. Root Dashboard Bundle Contract
+// 9. Root Bundle Interface
 // ============================================================================
 
 export interface DashboardBundle {
@@ -804,8 +701,6 @@ export interface DashboardBundle {
   inventory_view: {
     risk_status_matrix: RiskStatusBarPoint[];
     actionable_shortages: ActionableShortageRow[];
-    history_60d_by_material: Record<string, DailyHistoryPoint[]>;
-    tracked_history_material_ids: string[];
   };
   risk_and_alternates_view: {
     scatter_points: RiskMatrixPoint[];
@@ -821,7 +716,6 @@ export interface DashboardBundle {
   rework_analytics_view: {
     pareto_by_failure_mode: ParetoPoint[];
     pareto_by_root_cause: ParetoPoint[];
-    monthly_trend_12m: MonthlyReworkTrendPoint[];
     supplier_scorecards: SupplierScorecardPoint[];
     cases: EnrichedReworkCaseRow[];
   };
